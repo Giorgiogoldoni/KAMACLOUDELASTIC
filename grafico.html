@@ -35,11 +35,18 @@ const dataUrl="data/prices/predictor/"+file;
 let chart,widthChart,candle,upper,lower,band,bandVisible=true,edgeVisible=true,events=[],rows=[],cloud=[];
 $("title").textContent=ticker+" · KAMA Cloud Elastic 2.0";
 $("tv").href="https://www.tradingview.com/chart/?symbol="+encodeURIComponent((suffix==="MI"?"MIL:":suffix==="DE"?"XETR:":suffix==="PA"?"EURONEXT:":"")+base);
-fetch(dataUrl,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Serie storica non presente: "+dataUrl);return r.text()}).then(parseCSV).then(data=>{
+fetch("data/sources/predictor/data_coverage.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Registro qualità dati non disponibile.");return r.text()}).then(txt=>{
+ const line=txt.trim().split(/\r?\n/).slice(1).find(x=>x.split(",")[1]===ticker);
+ if(!line)throw Error("Ticker assente dal registro qualità.");
+ const f=line.split(","),status=f[4],quality=f[5],flags=f[6];
+ if(!["downloaded","downloaded_with_gaps"].includes(status))throw Error("Serie esclusa dal motore: "+quality+" (flag: "+flags+"). Nessun segnale viene calcolato.");
+ $("health").textContent="Qualità dati: "+quality+" · flag "+flags+" · verifica prima del calcolo.";
+ return fetch(dataUrl,{cache:"no-store"});
+}).then(r=>{if(!r.ok)throw Error("Serie storica non presente: "+dataUrl);return r.text()}).then(parseCSV).then(data=>{
  rows=data; if(rows.length<150)throw Error("Storico insufficiente: "+rows.length+" righe");
  cloud=calcCloud(rows);events=buildEntries(rows,cloud);
  render(data);
-}).catch(e=>{$("title").textContent=ticker+" · dati non disponibili";$("health").textContent=e.message+" · Il ticker potrebbe non appartenere ancora ai 38 strumenti importati.";});
+}).catch(e=>{$("title").textContent=ticker+" · dati non disponibili";$("health").textContent=e.message+" · Il ticker potrebbe non essere abilitato all'analisi.";});
 function parseCSV(txt){
  const lines=txt.trim().split(/\r?\n/),out=[];
  for(let i=1;i<lines.length;i++){const a=lines[i].split(",");if(a.length<5)continue;const d=a[0],o=+a[1],h=+a[2],l=+a[3],c=+a[4];if(!d||![o,h,l,c].every(Number.isFinite)||Math.min(o,h,l,c)<=0)continue;out.push({date:d,open:o,high:h,low:l,close:c,volume:+a[5]||0,time:d});}
@@ -58,7 +65,7 @@ function calcCloud(data){
   if(i>=5){for(const k of ks){const a=k[i],b=k[i-5];if(Number.isFinite(a)&&Number.isFinite(b)&&a>0&&b>0){const slope=Math.log(a/b);valid++;breadth+=Math.sign(slope);}}}
   breadth=valid?breadth/valid:0;
   const state=valid>=15&&breadth>=.60?"VERDE":valid>=15&&breadth<=-.60?"ROSSO":"NEUTRO";
-  return{upper:hi,lower:lo,width,state,breadth:valid?Math.max(up,down)/valid:0};
+  return{upper:hi,lower:lo,width,state,breadth:valid?breadth:0};
  });
  return out;
 }
