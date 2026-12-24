@@ -23,16 +23,16 @@ Repository autonomo per la replica, l'audit e il monitoraggio del modello KAMA C
 
 Il censimento dei file sorgente è stato verificato e i conteggi sono registrati in [import_counts.csv](data/universe/import_counts.csv). Il registro Factor/Predictor e i relativi 38 file prezzi sono stati copiati; la normalizzazione completa delle 2.309 righe BIG nel catalogo versionato è ancora da pubblicare. I ticker geografici non verificati restano candidati, non strumenti abilitati al backtest.
 
-## Struttura prevista
+## Struttura effettiva
 
-- `docs/`: protocollo, decisioni e registro delle modifiche.
-- `data/`: catalogo ETF, dati OHLC e metadati di aggiornamento.
-- `engine/`: calcolo KAMA, cloud, breadth e larghezza.
-- `signals/`: generazione dei segnali e costruzione progressiva della posizione.
-- `audit/`: backtest, confronto Buy & Hold, drawdown e controlli.
-- `reports/`: CSV e rapporti riproducibili.
-- `charts/`: dashboard e pagine dedicate ai singoli ETF.
-- `.github/workflows/`: aggiornamento dati, test e pubblicazione.
+- `src/predictorchatgpt/`: replica del calcolo KAMA e controlli qualità dati importati dal master.
+- `scripts/backtest_kama_cloud_red_contraction_tranches.py`: confronto riproducibile `single_50`, `two_25` e `three_equal`.
+- `tests/`: test unitari della logica di ingresso e delle tranche.
+- `data/prices/predictor/`: 38 serie OHLC importate; non sono automaticamente aggiornate.
+- `reports/`: output CSV e Markdown prodotti dal workflow di audit.
+- `grafico.html`: pagina singola per ticker; grafico e ledger partono dal 01/01/2026, mentre lo storico precedente serve solo al warm-up KAMA.
+- `.github/workflows/audit.yml`: test e audit manuale/ad ogni modifica rilevante.
+- `.github/workflows/pages.yml`: pubblicazione della dashboard quando GitHub Pages è abilitato.
 
 ## Regole di lavoro
 
@@ -44,7 +44,7 @@ Il censimento dei file sorgente è stato verificato e i conteggi sono registrati
 
 ## Avvio
 
-Il repository è stato inizializzato con la sola documentazione di progetto. Motore, feed e dashboard verranno aggiunti dopo l'ispezione e la replica verificata degli script e dei workflow master.
+Il motore KAMA e lo script di confronto ingressi sono stati replicati dal master. Il workflow `KAMA Cloud Elastic audit` esegue i test e genera report come artifact. La parità numerica giorno per giorno con il master e la verifica visiva della dashboard restano controlli da completare.
 
 
 ## Dashboard grafico
@@ -52,4 +52,4 @@ Il repository è stato inizializzato con la sola documentazione di progetto. Mot
 - [Universo ETF e collegamenti ai grafici](index.html)
 - [Grafico KAMA Cloud Elastic 2.0](grafico.html?t=IWMO.MI) — sostituire il ticker nel parametro `t` per aprire un altro strumento.
 
-La pagina grafica usa i file OHLC importati in `data/prices/predictor/`. I segnali sono di ricerca; le uscite sono disattivate all'apertura e non costituiscono ordini operativi. Il workflow di pubblicazione Pages è presente in `.github/workflows/pages.yml`; per rendere raggiungibile il sito occorre abilitare una sola volta **Settings → Pages → Build and deployment → Source: GitHub Actions**. La proprietà `has_pages` del repository risulta ancora disattivata all'ultima verifica.
+La pagina grafica usa i file OHLC importati in `data/prices/predictor/`; mostra dal 01/01/2026, usando il periodo precedente soltanto per inizializzare le KAMA. I segnali sono di ricerca; le uscite sono disattivate all'apertura e non costituiscono ordini operativi. Il workflow di pubblicazione Pages è presente in `.github/workflows/pages.yml`; per rendere raggiungibile il sito occorre abilitare una sola volta **Settings → Pages → Build and deployment → Source: GitHub Actions**. La proprietà `has_pages` del repository risulta ancora disattivata all'ultima verifica.
