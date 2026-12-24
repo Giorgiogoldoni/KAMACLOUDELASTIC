@@ -19,12 +19,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check whether Pages is enabled
+        id: pages
+        run: |
+          enabled=$(curl -fsSL "https://api.github.com/repos/$GITHUB_REPOSITORY" | python -c "import json,sys; print(str(json.load(sys.stdin).get('has_pages', False)).lower())")
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [ "$enabled" != "true" ]; then
+            echo "GitHub Pages is not enabled yet. Skipping deployment; enable Settings > Pages > GitHub Actions."
+          fi
       - name: Configure Pages
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/configure-pages@v5
       - name: Upload site
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - name: Deploy
+        if: steps.pages.outputs.enabled == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
