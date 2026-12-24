@@ -18,6 +18,12 @@ Aggiornato il 24/12/2026 dopo lettura diretta dei due file originali.
 - File conservato in `data/sources/geografia_index_user_53.csv`.
 - Lo stato di verifica è mantenuto come fornito; non equivale a verifica indipendente.
 
+## Import da PREDICTORCHATGPT e FactorChatGPT
+- Importati nel repository i file sorgente `universe_registry.csv`, `factor_universe.csv`, `research_supplement.csv` e `data_coverage.csv`, sotto `data/sources/predictor/`.
+- Importati tutti i 38 file CSV di prezzi storici presenti in `PREDICTORCHATGPT/data/prices/`, sotto `data/prices/predictor/`. Verifica effettuata confrontando l'elenco completo dei file sorgente con quello copiato: 38 su 38, nessun file mancante.
+- Il registro contiene 38 strumenti; questo è un universo specializzato Factor/Predictor, non sostituisce il catalogo BIG di 2.020 candidati core.
+- I prezzi sono una copia delle fonti presenti nel repository master al momento dell'importazione: non sono stati ricalcolati né aggiornati durante la copia. La copertura e la data dell'ultima osservazione vanno controllate per ciascun ticker prima del backtest.
+
 ## Criterio di consolidamento
 ISIN è la chiave primaria; in assenza di ISIN si usa ticker + borsa. Non deduplicare strumenti diversi solo perché replicano lo stesso indice. Prima dell'inclusione nel motore saranno controllati esistenza dello strumento, mercato, valuta, storico prezzi, continuità e sufficienza delle sedute.
 
