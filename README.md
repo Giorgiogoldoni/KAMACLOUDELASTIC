@@ -13,6 +13,13 @@ Repository autonomo per la replica, l'audit e il monitoraggio del modello KAMA C
 - I segnali sono teorici; segnale a chiusura ed esecuzione simulata all'apertura successiva.
 - Le uscite restano sperimentali e non sono promosse.
 
+## Catalogo strumenti
+
+- [Registro delle fonti e conteggi](docs/SOURCES.md)
+- [Lista geografica candidata (53 ticker)](data/sources/geografia_index_user_53.csv)
+
+Il catalogo è provvisorio: la lista completa del foglio BIG deve ancora essere importata e normalizzata. I ticker geografici non verificati restano candidati, non strumenti abilitati al backtest.
+
 ## Struttura prevista
 
 - `docs/`: protocollo, decisioni e registro delle modifiche.
