@@ -12,7 +12,7 @@ on:
       - "pyproject.toml"
       - ".github/workflows/audit.yml"
 permissions:
-  contents: read
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -30,6 +30,17 @@ jobs:
         run: pytest
       - name: Run staged-entry audit
         run: python scripts/backtest_kama_cloud_red_contraction_tranches.py
+      - name: Publish concise reports in repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/KAMA_CLOUD_RED_CONTRACTION_TRANCHES.md reports/kama_cloud_red_contraction_tranches_by_etf.csv reports/kama_cloud_red_contraction_tranches_summary.csv
+          if git diff --cached --quiet; then
+            echo "No report changes to publish."
+          else
+            git commit -m "Publish KAMA Cloud Elastic audit reports"
+            git push
+          fi
       - name: Upload audit reports
         uses: actions/upload-artifact@v4
         with:
