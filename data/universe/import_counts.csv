@@ -12,3 +12,10 @@ big_segnali_11.xlsx,core_candidates,2020,ETF_equity_bond_excluding_leverage_inve
 geografia_index_user_53.csv,all_tickers,53,source_rows
 geografia_index_user_53.csv,overlap_with_big,34,already_present
 geografia_index_user_53.csv,additional_tickers,19,append_candidates
+big_segnali_11.xlsx,last_bar_2026_12_23,15,source_freshness
+big_segnali_11.xlsx,last_bar_2026_12_22,1919,source_freshness
+big_segnali_11.xlsx,last_bar_2026_12_17,151,source_freshness
+big_segnali_11.xlsx,last_bar_2026_12_16,66,source_freshness
+big_segnali_11.xlsx,last_bar_2026_12_15,65,source_freshness
+big_segnali_11.xlsx,last_bar_2026_12_14,17,source_freshness
+big_segnali_11.xlsx,last_bar_before_2026_12_14,75,source_freshness
