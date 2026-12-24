@@ -7,6 +7,8 @@ on:
       - "scripts/**"
       - "src/**"
       - "tests/**"
+      - "grafico.html"
+      - "index.html"
       - "data/prices/predictor/**"
       - "data/sources/predictor/data_coverage.csv"
       - "pyproject.toml"
