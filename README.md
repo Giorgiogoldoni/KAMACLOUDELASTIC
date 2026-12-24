@@ -17,8 +17,11 @@ Repository autonomo per la replica, l'audit e il monitoraggio del modello KAMA C
 
 - [Registro delle fonti e conteggi](docs/SOURCES.md)
 - [Lista geografica candidata (53 ticker)](data/sources/geografia_index_user_53.csv)
+- [Registro ETF Predictor/Factor importato (38 strumenti)](data/sources/predictor/universe_registry.csv)
+- [Prezzi storici importati (38 file)](data/prices/predictor/)
+- [Registro importazioni e limiti](docs/SOURCES.md)
 
-Il censimento dei due file è stato verificato e i conteggi sono registrati in [import_counts.csv](data/universe/import_counts.csv). La normalizzazione completa delle 2.309 righe BIG nel catalogo versionato è ancora da pubblicare. I ticker geografici non verificati restano candidati, non strumenti abilitati al backtest.
+Il censimento dei file sorgente è stato verificato e i conteggi sono registrati in [import_counts.csv](data/universe/import_counts.csv). Il registro Factor/Predictor e i relativi 38 file prezzi sono stati copiati; la normalizzazione completa delle 2.309 righe BIG nel catalogo versionato è ancora da pubblicare. I ticker geografici non verificati restano candidati, non strumenti abilitati al backtest.
 
 ## Struttura prevista
 
