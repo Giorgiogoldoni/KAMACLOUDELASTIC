@@ -1,0 +1,37 @@
+# KAMA CLOUD ELASTIC 2.0
+
+Repository autonomo per la replica, l'audit e il monitoraggio del modello KAMA Cloud Elastic 2.0.
+
+**Stato iniziale: ricerca e validazione. Nessun segnale operativo è promosso.**
+
+## Principi
+
+- Il protocollo normativo è mantenuto in [PredictorChatGPT](https://github.com/Giorgiogoldoni/PREDICTORCHATGPT/blob/main/docs/KAMA_CLOUD_ELASTIC_2_0.md).
+- Questo repository ospita una replica verificabile: non introduce varianti autonome e non modifica il master.
+- Dati, calcolo degli indicatori, segnali, ledger, audit e interfaccia sono separati.
+- Nessun risultato viene pubblicato senza indicare fonte, valuta, data dell'ultima seduta e controlli qualità.
+- I segnali sono teorici; segnale a chiusura ed esecuzione simulata all'apertura successiva.
+- Le uscite restano sperimentali e non sono promosse.
+
+## Struttura prevista
+
+- `docs/`: protocollo, decisioni e registro delle modifiche.
+- `data/`: catalogo ETF, dati OHLC e metadati di aggiornamento.
+- `engine/`: calcolo KAMA, cloud, breadth e larghezza.
+- `signals/`: generazione dei segnali e costruzione progressiva della posizione.
+- `audit/`: backtest, confronto Buy & Hold, drawdown e controlli.
+- `reports/`: CSV e rapporti riproducibili.
+- `charts/`: dashboard e pagine dedicate ai singoli ETF.
+- `.github/workflows/`: aggiornamento dati, test e pubblicazione.
+
+## Regole di lavoro
+
+1. Prima si replica il master e si testano i risultati su casi campione.
+2. Non si aggiungono ottimizzazioni finché la replica non supera i test di parità.
+3. Ogni modifica al modello richiede versione, motivazione e confronto con la versione precedente.
+4. Nessuna selezione ex post dei soli ETF vincenti.
+5. Le finestre di validazione e holdout vengono congelate prima di leggere i risultati.
+
+## Avvio
+
+Il repository è stato inizializzato con la sola documentazione di progetto. Motore, feed e dashboard verranno aggiunti dopo l'ispezione e la replica verificata degli script e dei workflow master.
