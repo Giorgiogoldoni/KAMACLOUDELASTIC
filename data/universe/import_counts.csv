@@ -1,0 +1,14 @@
+source,category,count,status
+big_segnali_11.xlsx,all_instruments,2309,read_directly
+big_segnali_11.xlsx,ETF,2181,source_type
+big_segnali_11.xlsx,ETP,77,separate_group
+big_segnali_11.xlsx,ETC,51,separate_group
+big_segnali_11.xlsx,equity_class,1607,source_class
+big_segnali_11.xlsx,bond_class,416,source_class
+big_segnali_11.xlsx,leverage_short,204,separate_group
+big_segnali_11.xlsx,commodities,76,separate_group
+big_segnali_11.xlsx,crypto,6,separate_group
+big_segnali_11.xlsx,core_candidates,2020,ETF_equity_bond_excluding_leverage_inverse
+geografia_index_user_53.csv,all_tickers,53,source_rows
+geografia_index_user_53.csv,overlap_with_big,34,already_present
+geografia_index_user_53.csv,additional_tickers,19,append_candidates
