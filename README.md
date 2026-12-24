@@ -52,4 +52,4 @@ Il repository è stato inizializzato con la sola documentazione di progetto. Mot
 - [Universo ETF e collegamenti ai grafici](index.html)
 - [Grafico KAMA Cloud Elastic 2.0](grafico.html?t=IWMO.MI) — sostituire il ticker nel parametro `t` per aprire un altro strumento.
 
-La pagina grafica usa i file OHLC importati in `data/prices/predictor/`. I segnali sono di ricerca; le uscite sono disattivate all'apertura e non costituiscono ordini operativi.
+La pagina grafica usa i file OHLC importati in `data/prices/predictor/`. I segnali sono di ricerca; le uscite sono disattivate all'apertura e non costituiscono ordini operativi. Il workflow di pubblicazione Pages è presente in `.github/workflows/pages.yml`; per rendere raggiungibile il sito occorre abilitare una sola volta **Settings → Pages → Build and deployment → Source: GitHub Actions**. La proprietà `has_pages` del repository risulta ancora disattivata all'ultima verifica.
