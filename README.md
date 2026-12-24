@@ -45,3 +45,11 @@ Il censimento dei file sorgente è stato verificato e i conteggi sono registrati
 ## Avvio
 
 Il repository è stato inizializzato con la sola documentazione di progetto. Motore, feed e dashboard verranno aggiunti dopo l'ispezione e la replica verificata degli script e dei workflow master.
+
+
+## Dashboard grafico
+
+- [Universo ETF e collegamenti ai grafici](index.html)
+- [Grafico KAMA Cloud Elastic 2.0](grafico.html?t=IWMO.MI) — sostituire il ticker nel parametro `t` per aprire un altro strumento.
+
+La pagina grafica usa i file OHLC importati in `data/prices/predictor/`. I segnali sono di ricerca; le uscite sono disattivate all'apertura e non costituiscono ordini operativi.
