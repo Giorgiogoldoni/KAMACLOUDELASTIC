@@ -8,8 +8,9 @@ Aggiornato il 24/12/2026 dopo lettura diretta dei due file originali.
 - Tipo: 2.181 ETF, 77 ETP, 51 ETC.
 - Classe: 1.607 azionari, 416 obbligazionari, 204 leva/short, 76 materie prime, 6 cripto.
 - Candidati core dopo esclusione di leva e inversi: 2.020 ETF azionari/obbligazionari.
-- Ultima barra dichiarata: 22/12/2026 per 1.919 righe; gli altri strumenti hanno date precedenti.
-- Il foglio contiene segnali di altri sistemi. Sono esclusi dal motore KAMA Cloud Elastic.
+- Freschezza del campo `Ultima barra`: 1.919 righe al 22/12/2026; 15 al 23/12/2026; 151 al 17/12; 66 al 16/12; 65 al 15/12; 17 al 14/12; 75 precedenti al 14/12. Nessuna data mancante.
+- Quindi il dataset non è sincronizzato: la maggioranza ha barra al 22/12, ma non tutti. La data più recente presente è 23/12/2026.
+- Il foglio contiene segnali di altri sistemi. Sono esclusi dal motore KAMA Cloud Elastic: vengono conservati soltanto i metadati anagrafici e i campi di classificazione necessari.
 
 ## Fonte 2 — geografia_index_user_53.csv
 - Righe e ticker univoci: 53.
@@ -21,4 +22,4 @@ Aggiornato il 24/12/2026 dopo lettura diretta dei due file originali.
 ISIN è la chiave primaria; in assenza di ISIN si usa ticker + borsa. Non deduplicare strumenti diversi solo perché replicano lo stesso indice. Prima dell'inclusione nel motore saranno controllati esistenza dello strumento, mercato, valuta, storico prezzi, continuità e sufficienza delle sedute.
 
 ## Stato
-Censimento e riconciliazione iniziale completati. Il catalogo è ancora candidato: non è stata completata la verifica dei ticker né l'importazione dei prezzi storici. Nessun backtest è stato avviato.
+Censimento e riconciliazione iniziale completati. Il catalogo normalizzato delle 2.309 righe è stato generato localmente, ma non è ancora pubblicato integralmente in questo repository. I 53 ticker geografici sono presenti come file sorgente; i ticker non verificati restano candidati. Non è stata completata la verifica strumento per strumento né l'importazione degli storici prezzi. Nessun backtest è stato avviato.
