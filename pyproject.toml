@@ -1,0 +1,11 @@
+[project]
+name = "kama-cloud-elastic"
+version = "0.1.0"
+description = "Standalone KAMA Cloud Elastic 2.0 research engine"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
