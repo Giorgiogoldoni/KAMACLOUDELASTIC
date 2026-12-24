@@ -35,11 +35,11 @@ jobs:
           from pathlib import Path
           for source, target in [("grafico.html", "/tmp/grafico.js"), ("index.html", "/tmp/index.js")]:
               html = Path(source).read_text(encoding="utf-8")
-              scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, flags=re.S)
+              scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, flags=re.S)
               inline = [item for item in scripts if item.strip()]
               if not inline:
                   raise SystemExit(f"No inline JavaScript found in {source}")
-              Path(target).write_text("\\n".join(inline), encoding="utf-8")
+              Path(target).write_text("\n".join(inline), encoding="utf-8")
           PY
           node --check /tmp/grafico.js
           node --check /tmp/index.js
