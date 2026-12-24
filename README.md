@@ -18,7 +18,7 @@ Repository autonomo per la replica, l'audit e il monitoraggio del modello KAMA C
 - [Registro delle fonti e conteggi](docs/SOURCES.md)
 - [Lista geografica candidata (53 ticker)](data/sources/geografia_index_user_53.csv)
 
-Il catalogo è provvisorio: la lista completa del foglio BIG deve ancora essere importata e normalizzata. I ticker geografici non verificati restano candidati, non strumenti abilitati al backtest.
+Il censimento dei due file è stato verificato e i conteggi sono registrati in [import_counts.csv](data/universe/import_counts.csv). La normalizzazione completa delle 2.309 righe BIG nel catalogo versionato è ancora da pubblicare. I ticker geografici non verificati restano candidati, non strumenti abilitati al backtest.
 
 ## Struttura prevista
 
