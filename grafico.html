@@ -18,10 +18,10 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;p
 <div class="p top"><a class="btn" href="index.html">← Elenco ETF</a><a class="btn" id="tv" target="_blank" rel="noopener">TradingView</a><span class="sub">KAMA CLOUD ELASTIC 2.0 · grafico per ticker</span></div>
 <div class="p" style="padding-top:0"><h1 id="title">Caricamento…</h1><div class="sub" id="meta">Lettura serie storica OHLC</div><div class="status" id="health">Verifica dati in corso…</div></div>
 <div class="p kpis"><div class="kpi"><span class="sub">Ultima chiusura</span><b id="last">—</b></div><div class="kpi"><span class="sub">Nuvola</span><b id="state">—</b></div><div class="kpi"><span class="sub">Larghezza</span><b id="width">—</b></div><div class="kpi"><span class="sub">Posizione teorica</span><b id="allocation">0%</b></div></div>
-<div class="p controls"><label><input type="checkbox" id="cloud" checked> Nuvola KAMA</label><label><input type="checkbox" id="edges" checked> Bordi nuvola</label><label><input type="checkbox" id="markers" checked> Segnali 25/25/50</label><label><input type="checkbox" id="widthToggle" checked> Pannello larghezza</label><button class="btn" id="fit">Adatta grafico</button></div>
+<div class="p controls"><label><input type="checkbox" id="cloud" checked> Nuvola KAMA</label><label><input type="checkbox" id="edges" checked> Bordi nuvola</label><label><input type="checkbox" id="markers" checked> Ingressi 25/25/50</label><label><input type="checkbox" id="exitResearch"> Uscite ricerca (sperimentali)</label><label><input type="checkbox" id="widthToggle" checked> Pannello larghezza</label><button class="btn" id="fit">Adatta grafico</button></div>
 <div class="p" style="padding-top:0"><div id="chart"></div></div>
 <div class="p" style="padding-top:0"><div class="section">LARGHEZZA DELLA NUVOLA · log(max KAMA / min KAMA)</div><div id="widthChart"></div></div>
-<div class="p"><div class="section">INGRESSI ELASTIC 2.0 · simulazione didattica</div><div class="sub">Segnale calcolato alla chiusura; prezzo teorico di esecuzione all'apertura successiva. Le uscite non sono rappresentate: restano sperimentali e non abilitate.</div></div>
+<div class="p"><div class="section">INGRESSI ELASTIC 2.0 · simulazione didattica</div><div class="sub">Segnale calcolato alla chiusura; prezzo teorico di esecuzione all'apertura successiva. Le uscite sono mostrate soltanto come ricerca sperimentale e restano disattivate sul grafico.</div></div>
 <div class="p scroll"><table><thead><tr><th>Segnale</th><th>Esecuzione</th><th>Tranche</th><th>Prezzo teorico</th><th>Posizione dopo</th><th>Nuvola</th></tr></thead><tbody id="ledger"><tr><td colspan="6">In attesa dei dati…</td></tr></tbody></table></div>
 <div class="p sub" id="foot"></div>
 <nav class="nav"><a href="index.html">Universo</a><a class="active" href="grafico.html">Grafico</a><a href="https://github.com/Giorgiogoldoni/KAMACLOUDELASTIC" target="_blank">Repository</a><a href="https://github.com/Giorgiogoldoni/PREDICTORCHATGPT" target="_blank">Master Predictor</a></nav>
@@ -54,24 +54,39 @@ function calcCloud(data){
  const close=data.map(x=>x.close),periods=Array.from({length:19},(_,i)=>(i+1)*5),ks=periods.map(n=>kama(close,n));
  const out=data.map((r,i)=>{const vals=ks.map(k=>k[i]).filter(Number.isFinite);if(vals.length!==19)return{upper:null,lower:null,width:null,state:"NEUTRO",breadth:0};
   const hi=Math.max(...vals),lo=Math.min(...vals),width=Math.log(hi/lo);let up=0,down=0,valid=0;
-  if(i>=5){for(const k of ks){const a=k[i],b=k[i-5];if(Number.isFinite(a)&&Number.isFinite(b)&&a>0&&b>0){const slope=Math.log(a/b);valid++;if(slope>0)up++;else if(slope<0)down++;}}}
-  const state=valid>=15&&up/valid>=.60?"VERDE":valid>=15&&down/valid>=.60?"ROSSO":"NEUTRO";
+  let breadth=0;
+  if(i>=5){for(const k of ks){const a=k[i],b=k[i-5];if(Number.isFinite(a)&&Number.isFinite(b)&&a>0&&b>0){const slope=Math.log(a/b);valid++;breadth+=Math.sign(slope);}}}
+  breadth=valid?breadth/valid:0;
+  const state=valid>=15&&breadth>=.60?"VERDE":valid>=15&&breadth<=-.60?"ROSSO":"NEUTRO";
   return{upper:hi,lower:lo,width,state,breadth:valid?Math.max(up,down)/valid:0};
  });
  return out;
 }
 function buildEntries(data,cl){
- let allocation=0,redTranches=0,phase="idle",rising=false,prevWidth=null,prevState="NEUTRO";const ev=[];
- for(let i=1;i<cl.length-1;i++){
-  const w=cl[i].width,pw=cl[i-1].width;if(w==null||pw==null)continue;
-  if(w>pw)rising=true;
-  const contraction=w<pw&&rising;
-  if(contraction){rising=false;
-   if(cl[i].state==="ROSSO"&&redTranches<2){const tranche=25;ev.push({signal:i,exec:i+1,tranche,allocation:allocation+tranche,state:cl[i].state});allocation+=tranche;redTranches++;}
+ let position=0,trancheCount=0,phaseActive=false,greenSellUsed=false;const ev=[];
+ for(let i=2;i<cl.length-1;i++){
+  const w=cl[i].width,p1=cl[i-1].width,p2=cl[i-2].width;if(w==null||p1==null||p2==null)continue;
+  const firstNarrow=p1>p2&&w<p1,narrowing=w<p1;
+  const greenTransition=cl[i].state==="VERDE"&&cl[i-1].state!=="VERDE";
+  const redTransition=cl[i].state==="ROSSO"&&cl[i-1].state!=="ROSSO";
+  let reason=null,target=position,tranche=0,kind="BUY";
+  if(greenTransition){
+   phaseActive=false;trancheCount=2;greenSellUsed=false;
+   target=Math.min(1,position+.5);tranche=Math.round((target-position)*100);reason="Conferma verde +50%";
+  }else if(redTransition){
+   phaseActive=false;trancheCount=0;greenSellUsed=false;
+   if(position>0){target=0;tranche=-Math.round(position*100);reason="Cambio rosso · uscita ricerca";kind="SELL";}
+  }else{
+   if(cl[i].state==="ROSSO"&&firstNarrow&&position<.5)phaseActive=true;
+   if(phaseActive&&cl[i].state==="ROSSO"&&narrowing&&trancheCount<2){
+    trancheCount++;target=Math.min(.5,trancheCount*.25);tranche=Math.round((target-position)*100);
+    reason="Contrazione rossa "+trancheCount+"/2";phaseActive=trancheCount<2;
+   }
+   if(cl[i].state==="VERDE"&&firstNarrow&&position>=1&&!greenSellUsed){
+    target=.5;tranche=-50;reason="Restringimento verde · vendita ricerca 50%";kind="SELL";greenSellUsed=true;
+   }
   }
-  if(cl[i].state==="VERDE"&&prevState!=="VERDE"){const tranche=Math.min(50,100-allocation);if(tranche>0){ev.push({signal:i,exec:i+1,tranche,allocation:allocation+tranche,state:"VERDE"});allocation+=tranche;}redTranches=0;rising=false;}
-  if(cl[i].state==="ROSSO"&&prevState==="VERDE"){/* no automatic exit: exits not enabled */}
-  prevState=cl[i].state;prevWidth=w;
+  if(reason&&target!==position){ev.push({signal:i,exec:i+1,tranche,allocation:target*100,state:cl[i].state,reason,kind});position=target;}
  }
  return ev;
 }
@@ -97,16 +112,17 @@ function render(data){
  widthChart=LightweightCharts.createChart($("widthChart"),{width:$("widthChart").clientWidth,height:$("widthChart").clientHeight,layout:{background:{color:"#fff"},textColor:"#667085"},grid:{vertLines:{color:"#f2f4f7"},horzLines:{color:"#f2f4f7"}},rightPriceScale:{borderColor:"#d0d5dd"},timeScale:{visible:false,borderColor:"#d0d5dd"}});
  const wseries=widthChart.addLineSeries({color:"#475467",lineWidth:2,priceLineVisible:false,lastValueVisible:true});
  wseries.setData(times.map((time,i)=>cloud[i].width==null?null:{time,value:cloud[i].width}).filter(Boolean));
- const markers=events.map(e=>({time:data[e.signal].time,position:"belowBar",color:e.tranche===50?"#15803d":"#2563eb",shape:"arrowUp",text:"+"+e.tranche+"%"}));
- candle.setMarkers(markers);
+ const markers=()=>events.filter(e=>e.kind==="BUY"||$("exitResearch").checked).map(e=>({time:data[e.signal].time,position:e.kind==="BUY"?"belowBar":"aboveBar",color:e.kind==="BUY"?(e.tranche===50?"#15803d":"#2563eb"):"#c0392b",shape:e.kind==="BUY"?"arrowUp":"arrowDown",text:e.kind==="BUY"?"+"+e.tranche+"%":e.tranche+"%"}));
+ candle.setMarkers(markers());
  chart.timeScale().fitContent();widthChart.timeScale().fitContent();
  $("cloud").onchange=()=>{band.setVisible($("cloud").checked);};
  $("edges").onchange=()=>{upper.applyOptions({visible:$("edges").checked});lower.applyOptions({visible:$("edges").checked});};
- $("markers").onchange=()=>candle.setMarkers($("markers").checked?markers:[]);
+ $("markers").onchange=()=>candle.setMarkers($("markers").checked?markers():[]);
+ $("exitResearch").onchange=()=>candle.setMarkers($("markers").checked?markers():[]);
  $("widthToggle").onchange=()=>{$("widthChart").parentElement.style.display=$("widthToggle").checked?"block":"none";chart.applyOptions({height:$("chart").clientHeight});};
  $("fit").onclick=()=>{chart.timeScale().fitContent();widthChart.timeScale().fitContent();};
- $("ledger").innerHTML=events.slice().reverse().map(e=>{const s=data[e.signal],x=data[e.exec];return"<tr><td>"+s.date+"</td><td>"+x.date+"</td><td>+"+e.tranche+"%</td><td>"+x.open.toFixed(3)+"</td><td>"+e.allocation+"%</td><td>"+e.state+"</td></tr>";}).join("")||'<tr><td colspan="6">Nessun ingresso rilevato nel campione.</td></tr>';
- $("foot").textContent="KAMA 5–95 (passo 5). Nuvola: minimo/massimo delle 19 KAMA; colore dal breadth delle pendenze logaritmiche a 5 sedute (soglia 60%, minimo 15 componenti). Le frecce mostrano la logica d'ingresso sperimentale, con esecuzione teorica alla seduta successiva. Nessun segnale di vendita abilitato. Il motore grafico è una visualizzazione locale e deve superare il test di parità con il master PredictorChatGPT.";
+ $("ledger").innerHTML=events.slice().reverse().map(e=>{const s=data[e.signal],x=data[e.exec];return"<tr><td>"+s.date+"</td><td>"+x.date+"</td><td>"+(e.tranche>0?"+":"")+e.tranche+"%</td><td>"+x.open.toFixed(3)+"</td><td>"+e.allocation+"%</td><td>"+e.reason+"</td></tr>";}).join("")||'<tr><td colspan="6">Nessun ingresso rilevato nel campione.</td></tr>';
+ $("foot").textContent="KAMA 5–95 (passo 5). Nuvola: minimo/massimo delle 19 KAMA; colore dal breadth delle pendenze logaritmiche a 5 sedute (soglia 60%, minimo 15 componenti). Le frecce blu/verdi mostrano gli ingressi; le frecce rosse, se abilitate, mostrano la variante di uscita E a fini di audit e non sono ordini operativi. Il motore grafico è una visualizzazione locale e deve superare il test di parità con il master PredictorChatGPT.";
  new ResizeObserver(()=>{chart.applyOptions({width:$("chart").clientWidth});widthChart.applyOptions({width:$("widthChart").clientWidth});}).observe($("chart"));
 }
 </script></body></html>
