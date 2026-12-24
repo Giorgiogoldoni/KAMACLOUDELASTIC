@@ -19,3 +19,6 @@ big_segnali_11.xlsx,last_bar_2026_12_16,66,source_freshness
 big_segnali_11.xlsx,last_bar_2026_12_15,65,source_freshness
 big_segnali_11.xlsx,last_bar_2026_12_14,17,source_freshness
 big_segnali_11.xlsx,last_bar_before_2026_12_14,75,source_freshness
+predictor_universe_registry,rows,38,imported_from_PREDICTORCHATGPT
+predictor_price_history,files,38,all_source_files_copied_verified
+factor_universe,rows,38,imported_from_PREDICTORCHATGPT_and_FactorChatGPT
