@@ -15,6 +15,9 @@ on:
       - ".github/workflows/audit.yml"
 permissions:
   contents: write
+concurrency:
+  group: kama-cloud-elastic-audit
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -56,7 +59,15 @@ jobs:
             echo "No report changes to publish."
           else
             git commit -m "Publish KAMA Cloud Elastic audit reports"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              sleep 2
+            done
           fi
       - name: Upload audit reports
         uses: actions/upload-artifact@v4
