@@ -32,7 +32,7 @@ const suffix=ticker.includes(".")?ticker.split(".").pop():"MI";
 const base=ticker.replace(/\.[^.]+$/,"");
 const file=base+"_"+suffix+".csv";
 const dataUrl="data/prices/predictor/"+file;
-let chart,widthChart,candle,upper,lower,band,bandVisible=true,edgeVisible=true,events=[],rows=[],cloud=[];
+let chart,widthChart,candle,upper,lower,band,bandVisible=true,edgeVisible=true,events=[],rows=[],cloud=[],dataQualityLabel="";
 $("title").textContent=ticker+" · KAMA Cloud Elastic 2.0";
 $("tv").href="https://www.tradingview.com/chart/?symbol="+encodeURIComponent((suffix==="MI"?"MIL:":suffix==="DE"?"XETR:":suffix==="PA"?"EURONEXT:":"")+base);
 fetch("data/sources/predictor/data_coverage.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Registro qualità dati non disponibile.");return r.text()}).then(txt=>{
@@ -40,7 +40,7 @@ fetch("data/sources/predictor/data_coverage.csv",{cache:"no-store"}).then(r=>{if
  if(!line)throw Error("Ticker assente dal registro qualità.");
  const f=line.split(","),status=f[4],quality=f[5],flags=f[6];
  if(!["downloaded","downloaded_with_gaps"].includes(status))throw Error("Serie esclusa dal motore: "+quality+" (flag: "+flags+"). Nessun segnale viene calcolato.");
- $("health").textContent="Qualità dati: "+quality+" · flag "+flags+" · verifica prima del calcolo.";
+ dataQualityLabel=quality+" · flag "+flags;
  return fetch(dataUrl,{cache:"no-store"});
 }).then(r=>{if(!r.ok)throw Error("Serie storica non presente: "+dataUrl);return r.text()}).then(parseCSV).then(data=>{
  rows=data; if(rows.length<150)throw Error("Storico insufficiente: "+rows.length+" righe");
@@ -110,7 +110,7 @@ function render(data){
  $("width").textContent=cc.width==null?"—":(cc.width*100).toFixed(3)+"%";
  const lastEvent=events[events.length-1];$("allocation").textContent=(lastEvent?lastEvent.allocation:0)+"%";
  $("meta").textContent="OHLC dal 01/01/2026 · "+visibleData.length.toLocaleString("it-IT")+" sedute visibili · warm-up KAMA dal "+data[0].date+" · ultima barra "+date+" · file "+file;
- $("health").innerHTML="<b>CONTROLLO SERIE</b> · "+(visibleData.length>=200?"Serie 2026 ampia":"Serie 2026 breve")+" · grafico/ledger "+visibleData[0].date+" → "+date+" · warm-up indicatori precedente incluso · "+events.filter(e=>e.kind==="BUY").length+" ingressi teorici · prezzi importati da PredictorChatGPT.";
+ $("health").innerHTML="<b>CONTROLLO SERIE</b> · "+(visibleData.length>=200?"Serie 2026 ampia":"Serie 2026 breve")+" · grafico/ledger "+visibleData[0].date+" → "+date+" · warm-up indicatori precedente incluso · "+events.filter(e=>e.kind==="BUY").length+" ingressi teorici · qualità dati: "+dataQualityLabel+" · prezzi importati da PredictorChatGPT.";
  chart=LightweightCharts.createChart($("chart"),{width:$("chart").clientWidth,height:$("chart").clientHeight,layout:{background:{color:"#fff"},textColor:"#344054"},grid:{vertLines:{color:"#f0f2f5"},horzLines:{color:"#f0f2f5"}},rightPriceScale:{borderColor:"#d0d5dd"},timeScale:{borderColor:"#d0d5dd",timeVisible:false},crosshair:{mode:1}});
  candle=chart.addCandlestickSeries({upColor:"#16803c",downColor:"#c0392b",borderVisible:false,wickUpColor:"#16803c",wickDownColor:"#c0392b"});
  candle.setData(heikin(visibleData));
