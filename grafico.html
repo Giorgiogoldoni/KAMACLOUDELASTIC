@@ -46,8 +46,8 @@ function parseCSV(txt){
  return out;
 }
 function kama(values,n,fast=2,slow=30){
- const out=Array(values.length).fill(null),f=2/(fast+1),s=2/(slow+1);if(values.length<=n)return out;out[n]=values[n];
- for(let i=n+1;i<values.length;i++){const change=Math.abs(values[i]-values[i-n]);let vol=0;for(let j=i-n+1;j<=i;j++)vol+=Math.abs(values[j]-values[j-1]);const er=vol?change/vol:0,sc=Math.pow(er*(f-s)+s,2);out[i]=out[i-1]+sc*(values[i]-out[i-1]);}
+ const out=Array(values.length).fill(null),f=2/(fast+1),s=2/(slow+1);if(!values.length)return out;out[0]=values[0];
+ for(let i=1;i<values.length;i++){let er=0;if(i>=n){const change=Math.abs(values[i]-values[i-n]);let vol=0;for(let j=i-n+1;j<=i;j++)vol+=Math.abs(values[j]-values[j-1]);er=vol?change/vol:0;}const sc=Math.pow(er*(f-s)+s,2);out[i]=out[i-1]+sc*(values[i]-out[i-1]);}
  return out;
 }
 function calcCloud(data){
@@ -64,7 +64,8 @@ function calcCloud(data){
 }
 function buildEntries(data,cl){
  let position=0,trancheCount=0,phaseActive=false,greenSellUsed=false;const ev=[];
- for(let i=2;i<cl.length-1;i++){
+ const firstVisible=data.findIndex(x=>x.date>="2026-01-01");
+ for(let i=Math.max(2,firstVisible);i<cl.length-1;i++){
   const w=cl[i].width,p1=cl[i-1].width,p2=cl[i-2].width;if(w==null||p1==null||p2==null)continue;
   const firstNarrow=p1>p2&&w<p1,narrowing=w<p1;
   const greenTransition=cl[i].state==="VERDE"&&cl[i-1].state!=="VERDE";
@@ -93,17 +94,20 @@ function buildEntries(data,cl){
 function heikin(data){let po=null,pc=null;return data.map(r=>{const close=(r.open+r.high+r.low+r.close)/4,open=po==null?(r.open+r.close)/2:(po+pc)/2,high=Math.max(r.high,open,close),low=Math.min(r.low,open,close);po=open;pc=close;return{time:r.time,open,high,low,close}});}
 function cloudPrimitive(ts,ser,upperArr,lowerArr,states){let visible=true,req=null;const renderer={draw(target){if(!visible)return;target.useBitmapCoordinateSpace(({context, horizontalPixelRatio:hr,verticalPixelRatio:vr})=>{let prev=null;for(let i=0;i<ts.length;i++){const a=upperArr[i],b=lowerArr[i];if(a==null||b==null){prev=null;continue;}const x=chart.timeScale().timeToCoordinate(ts[i]),y1=ser.priceToCoordinate(a),y2=ser.priceToCoordinate(b);if(x==null||y1==null||y2==null){prev=null;continue;}if(prev){context.fillStyle=states[i]==="VERDE"?"rgba(34,197,94,.22)":states[i]==="ROSSO"?"rgba(239,68,68,.22)":"rgba(148,163,184,.16)";context.beginPath();context.moveTo(prev.x*hr,prev.y1*vr);context.lineTo(x*hr,y1*vr);context.lineTo(x*hr,y2*vr);context.lineTo(prev.x*hr,prev.y2*vr);context.closePath();context.fill();}prev={x,y1,y2};}});}},view={zOrder:()=>"bottom",renderer:()=>renderer};return{attached(p){req=p.requestUpdate;},detached(){req=null;},paneViews:()=>[view],updateAllViews(){},setVisible(v){visible=v;if(req)req();}};}
 function render(data){
+ const firstVisible=data.findIndex(x=>x.date>="2026-01-01");
+ if(firstVisible<0)throw Error("Nessuna barra disponibile dal 01/01/2026.");
+ const visibleData=data.slice(firstVisible),visibleCloud=cloud.slice(firstVisible);
  const last=data[data.length-1],prev=data[data.length-2],v=(last.close/prev.close-1)*100,cc=cloud[cloud.length-1],date=last.date;
  $("last").textContent=last.close.toFixed(2)+" ("+(v>=0?"+":"")+v.toFixed(2)+"%)";
  $("state").textContent=cc.state;$("state").className=cc.state==="VERDE"?"green":cc.state==="ROSSO"?"red":"neutral";
  $("width").textContent=cc.width==null?"—":(cc.width*100).toFixed(3)+"%";
  const lastEvent=events[events.length-1];$("allocation").textContent=(lastEvent?lastEvent.allocation:0)+"%";
- $("meta").textContent="OHLC · "+data.length.toLocaleString("it-IT")+" sedute · ultima barra "+date+" · file "+file;
- $("health").innerHTML="<b>CONTROLLO SERIE</b> · "+(data.length>=250?"Storico ampio":"Storico breve")+" · "+data[0].date+" → "+date+" · "+events.length+" ingressi teorici · prezzi importati da PredictorChatGPT.";
+ $("meta").textContent="OHLC dal 01/01/2026 · "+visibleData.length.toLocaleString("it-IT")+" sedute visibili · warm-up KAMA dal "+data[0].date+" · ultima barra "+date+" · file "+file;
+ $("health").innerHTML="<b>CONTROLLO SERIE</b> · "+(visibleData.length>=200?"Serie 2026 ampia":"Serie 2026 breve")+" · grafico/ledger "+visibleData[0].date+" → "+date+" · warm-up indicatori precedente incluso · "+events.filter(e=>e.kind==="BUY").length+" ingressi teorici · prezzi importati da PredictorChatGPT.";
  chart=LightweightCharts.createChart($("chart"),{width:$("chart").clientWidth,height:$("chart").clientHeight,layout:{background:{color:"#fff"},textColor:"#344054"},grid:{vertLines:{color:"#f0f2f5"},horzLines:{color:"#f0f2f5"}},rightPriceScale:{borderColor:"#d0d5dd"},timeScale:{borderColor:"#d0d5dd",timeVisible:false},crosshair:{mode:1}});
  candle=chart.addCandlestickSeries({upColor:"#16803c",downColor:"#c0392b",borderVisible:false,wickUpColor:"#16803c",wickDownColor:"#c0392b"});
- candle.setData(heikin(data));
- const times=data.map(x=>x.time),hi=cloud.map(x=>x.upper),lo=cloud.map(x=>x.lower),states=cloud.map(x=>x.state);
+ candle.setData(heikin(visibleData));
+ const times=visibleData.map(x=>x.time),hi=visibleCloud.map(x=>x.upper),lo=visibleCloud.map(x=>x.lower),states=visibleCloud.map(x=>x.state);
  upper=chart.addLineSeries({color:"#64748b",lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
  lower=chart.addLineSeries({color:"#64748b",lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
  upper.setData(times.map((time,i)=>hi[i]==null?null:{time,value:hi[i]}).filter(Boolean));
@@ -111,18 +115,19 @@ function render(data){
  band=cloudPrimitive(times,candle,hi,lo,states);candle.attachPrimitive(band);
  widthChart=LightweightCharts.createChart($("widthChart"),{width:$("widthChart").clientWidth,height:$("widthChart").clientHeight,layout:{background:{color:"#fff"},textColor:"#667085"},grid:{vertLines:{color:"#f2f4f7"},horzLines:{color:"#f2f4f7"}},rightPriceScale:{borderColor:"#d0d5dd"},timeScale:{visible:false,borderColor:"#d0d5dd"}});
  const wseries=widthChart.addLineSeries({color:"#475467",lineWidth:2,priceLineVisible:false,lastValueVisible:true});
- wseries.setData(times.map((time,i)=>cloud[i].width==null?null:{time,value:cloud[i].width}).filter(Boolean));
+ wseries.setData(times.map((time,i)=>visibleCloud[i].width==null?null:{time,value:visibleCloud[i].width}).filter(Boolean));
  const markers=()=>events.filter(e=>e.kind==="BUY"||$("exitResearch").checked).map(e=>({time:data[e.signal].time,position:e.kind==="BUY"?"belowBar":"aboveBar",color:e.kind==="BUY"?(e.tranche===50?"#15803d":"#2563eb"):"#c0392b",shape:e.kind==="BUY"?"arrowUp":"arrowDown",text:e.kind==="BUY"?"+"+e.tranche+"%":e.tranche+"%"}));
  candle.setMarkers(markers());
  chart.timeScale().fitContent();widthChart.timeScale().fitContent();
  $("cloud").onchange=()=>{band.setVisible($("cloud").checked);};
  $("edges").onchange=()=>{upper.applyOptions({visible:$("edges").checked});lower.applyOptions({visible:$("edges").checked});};
  $("markers").onchange=()=>candle.setMarkers($("markers").checked?markers():[]);
- $("exitResearch").onchange=()=>candle.setMarkers($("markers").checked?markers():[]);
+ $("exitResearch").onchange=()=>{candle.setMarkers($("markers").checked?markers():[]);renderLedger();};
  $("widthToggle").onchange=()=>{$("widthChart").parentElement.style.display=$("widthToggle").checked?"block":"none";chart.applyOptions({height:$("chart").clientHeight});};
  $("fit").onclick=()=>{chart.timeScale().fitContent();widthChart.timeScale().fitContent();};
- $("ledger").innerHTML=events.slice().reverse().map(e=>{const s=data[e.signal],x=data[e.exec];return"<tr><td>"+s.date+"</td><td>"+x.date+"</td><td>"+(e.tranche>0?"+":"")+e.tranche+"%</td><td>"+x.open.toFixed(3)+"</td><td>"+e.allocation+"%</td><td>"+e.reason+"</td></tr>";}).join("")||'<tr><td colspan="6">Nessun ingresso rilevato nel campione.</td></tr>';
- $("foot").textContent="KAMA 5–95 (passo 5). Nuvola: minimo/massimo delle 19 KAMA; colore dal breadth delle pendenze logaritmiche a 5 sedute (soglia 60%, minimo 15 componenti). Le frecce blu/verdi mostrano gli ingressi; le frecce rosse, se abilitate, mostrano la variante di uscita E a fini di audit e non sono ordini operativi. Il motore grafico è una visualizzazione locale e deve superare il test di parità con il master PredictorChatGPT.";
+ function renderLedger(){const visibleEvents=events.filter(e=>e.kind==="BUY"||$("exitResearch").checked);$("ledger").innerHTML=visibleEvents.slice().reverse().map(e=>{const s=data[e.signal],x=data[e.exec];return"<tr><td>"+s.date+"</td><td>"+x.date+"</td><td>"+(e.tranche>0?"+":"")+e.tranche+"%</td><td>"+x.open.toFixed(3)+"</td><td>"+e.allocation+"%</td><td>"+e.reason+"</td></tr>";}).join("")||"<tr><td colspan='6'>Nessun ingresso rilevato dal 01/01/2026.</td></tr>";}
+ renderLedger();
+ $("foot").textContent="Grafico e ledger dal 01/01/2026; le sedute precedenti sono usate esclusivamente per inizializzare gli indicatori. KAMA 5–95 (passo 5). Nuvola: minimo/massimo delle 19 KAMA; colore dal breadth delle pendenze logaritmiche a 5 sedute (soglia 60%, minimo 15 componenti). Le frecce blu/verdi mostrano gli ingressi; le frecce rosse, se abilitate, mostrano la variante di uscita E a fini di audit e non sono ordini operativi. Il motore grafico è una visualizzazione locale e deve superare il test di parità con il master PredictorChatGPT.";
  new ResizeObserver(()=>{chart.applyOptions({width:$("chart").clientWidth});widthChart.applyOptions({width:$("widthChart").clientWidth});}).observe($("chart"));
 }
 </script></body></html>
