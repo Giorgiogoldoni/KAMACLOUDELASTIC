@@ -2,7 +2,7 @@ name: KAMA Cloud Elastic prospective shadow
 on:
   workflow_dispatch:
   schedule:
-    - cron: "30 11 * * 1-5"
+    - cron: "30 17 * * 1-5"
 permissions:
   contents: write
 concurrency:
