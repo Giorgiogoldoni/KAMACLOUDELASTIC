@@ -130,7 +130,8 @@ function render(data){
  $("last").textContent=last.close.toFixed(2)+" ("+(v>=0?"+":"")+v.toFixed(2)+"%)";
  $("state").textContent=cc.state;$("state").className=cc.state==="VERDE"?"green":cc.state==="ROSSO"?"red":"neutral";
  $("width").textContent=cc.width==null?"—":(cc.width*100).toFixed(3)+"%";
- const lastEvent=events[events.length-1];$("allocation").textContent=(lastEvent?lastEvent.allocation:0)+"%";\n const resultEl=$("result");resultEl.textContent=(accounting.total>=0?"+":"")+accounting.total.toFixed(2)+"%";resultEl.className=accounting.total>=0?"green":"red";
+ const lastEvent=events[events.length-1];$("allocation").textContent=(lastEvent?lastEvent.allocation:0)+"%";
+ const resultEl=$("result");resultEl.textContent=(accounting.total>=0?"+":"")+accounting.total.toFixed(2)+"%";resultEl.className=accounting.total>=0?"green":"red";
  $("meta").textContent="OHLC dal 01/01/2026 · "+visibleData.length.toLocaleString("it-IT")+" sedute visibili · warm-up KAMA dal "+data[0].date+" · ultima barra "+date+" · file "+file;
  $("health").innerHTML="<b>CONTROLLO SERIE</b> · "+(visibleData.length>=200?"Serie 2026 ampia":"Serie 2026 breve")+" · grafico/ledger "+visibleData[0].date+" → "+date+" · warm-up indicatori precedente incluso · "+events.filter(e=>e.kind==="BUY").length+" ingressi teorici · qualità dati: "+dataQualityLabel+" · prezzi importati da PredictorChatGPT.";
  chart=LightweightCharts.createChart($("chart"),{width:$("chart").clientWidth,height:$("chart").clientHeight,layout:{background:{color:"#fff"},textColor:"#344054"},grid:{vertLines:{color:"#f0f2f5"},horzLines:{color:"#f0f2f5"}},rightPriceScale:{borderColor:"#d0d5dd"},timeScale:{borderColor:"#d0d5dd",timeVisible:false},crosshair:{mode:1}});
