@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/KAMA_CLOUD_RED_CONTRACTION_TRANCHES.md reports/kama_cloud_red_contraction_tranches_by_etf.csv reports/kama_cloud_red_contraction_tranches_summary.csv reports/KAMA_CLOUD_EXIT_AUDIT.md reports/kama_cloud_exit_effectiveness.csv reports/DAILY_MONITOR.md
+          git add reports/KAMA_CLOUD_RED_CONTRACTION_TRANCHES.md reports/kama_cloud_red_contraction_tranches_by_etf.csv reports/kama_cloud_red_contraction_tranches_summary.csv reports/KAMA_CLOUD_EXIT_AUDIT.md reports/kama_cloud_exit_effectiveness.csv reports/KAMA_CLOUD_EXIT_POLICY_COMPARISON.md reports/kama_cloud_exit_policy_by_etf.csv reports/kama_cloud_exit_policy_events.csv reports/kama_cloud_exit_policy_summary.csv
           if git diff --cached --quiet; then
             echo "No report changes to publish."
           else
