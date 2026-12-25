@@ -54,6 +54,8 @@ jobs:
         run: python scripts/backtest_kama_cloud_red_contraction_tranches.py
       - name: Audit exit effectiveness
         run: python scripts/audit_exit_effectiveness.py
+      - name: Compare exit policies
+        run: python scripts/compare_exit_policies.py
       - name: Check data freshness and exclusions
         run: python scripts/monitor_data_freshness.py
       - name: Publish concise reports in repository
