@@ -36,7 +36,7 @@ def add_exit_features(frame: pd.DataFrame, signals: pd.DataFrame) -> pd.DataFram
     return out
 
 
-def simulate_exit_policy(s: pd.DataFrame, ticker: str, policy: str):
+def simulate_exit_policy(s: pd.DataFrame, ticker: str, policy: str, start_date=None):
     position = 0.0
     tranche_count = 0
     phase_active = False
@@ -46,8 +46,10 @@ def simulate_exit_policy(s: pd.DataFrame, ticker: str, policy: str):
     red_stage2_done = False
     returns, positions, events = [], [], []
     dates = list(s.index)
+    # Use pre-cutoff bars only to warm up indicators; the holdout portfolio starts flat.
+    start_i = max(2, int(s.index.searchsorted(pd.Timestamp(start_date)))) if start_date is not None else 2
 
-    for i in range(2, len(s) - 1):
+    for i in range(start_i, len(s) - 1):
         row = s.iloc[i]
         old = position
         target = position
@@ -127,10 +129,11 @@ def simulate_exit_policy(s: pd.DataFrame, ticker: str, policy: str):
         return None, pd.DataFrame(events)
     r = pd.Series(returns, dtype=float)
     equity = (1.0 + r).cumprod()
-    years = max((pd.Timestamp(dates[-2]) - pd.Timestamp(dates[2])).days, 1) / 365.25
+    years = max((pd.Timestamp(dates[-2]) - pd.Timestamp(dates[start_i])).days, 1) / 365.25
     drawdown = equity / equity.cummax() - 1.0
     stats = {
-        "ticker": ticker, "policy": policy, "total_return": float(equity.iloc[-1] - 1.0),
+        "ticker": ticker, "policy": policy, "start_date": pd.Timestamp(dates[start_i]).date().isoformat(),
+        "end_date": pd.Timestamp(dates[-2]).date().isoformat(), "total_return": float(equity.iloc[-1] - 1.0),
         "cagr": float(equity.iloc[-1] ** (1.0 / years) - 1.0) if equity.iloc[-1] > 0 else np.nan,
         "max_drawdown": float(drawdown.min()), "exposure": float(np.mean(positions)),
         "transactions": len(events), "observations": len(r),
@@ -146,7 +149,7 @@ def main():
     reports.mkdir(parents=True, exist_ok=True)
     paths = eligible_price_paths(prices, root / "data/sources/predictor/data_coverage.csv")
     policies = ("full_red", "half_then_confirm", "25_25_50")
-    all_stats, all_events = [], []
+    all_stats, all_events, oos_stats = [], [], []
 
     for path in paths:
         ticker = path.stem.replace("_", ".")
@@ -157,16 +160,44 @@ def main():
         if base.empty:
             continue
         signals = add_exit_features(frame, base)
+        split_idx = int(len(signals) * 0.70)
+        split_date = signals.index[split_idx] if split_idx >= 260 and len(signals) - split_idx >= 260 else None
         for policy in policies:
             stats, events = simulate_exit_policy(signals, ticker, policy)
             if stats:
                 all_stats.append(stats)
+            if split_date is not None:
+                holdout_stats, _ = simulate_exit_policy(signals, ticker, policy, start_date=split_date)
+                if holdout_stats:
+                    oos_stats.append(holdout_stats)
             if not events.empty:
                 all_events.append(events)
 
     detail = pd.DataFrame(all_stats)
     events = pd.concat(all_events, ignore_index=True) if all_events else pd.DataFrame()
     detail.to_csv(reports / "kama_cloud_exit_policy_by_etf.csv", index=False)
+    oos = pd.DataFrame(oos_stats)
+    oos.to_csv(reports / "kama_cloud_exit_policy_pseudo_oos_by_etf.csv", index=False)
+    oos_summary = (oos.groupby("policy", as_index=False)
+        .agg(etfs=("ticker", "nunique"), mean_cagr=("cagr", "mean"),
+             median_cagr=("cagr", "median"), mean_total_return=("total_return", "mean"),
+             mean_max_drawdown=("max_drawdown", "mean"), mean_exposure=("exposure", "mean"),
+             mean_transactions=("transactions", "mean")))
+    oos_summary.to_csv(reports / "kama_cloud_exit_policy_pseudo_oos_summary.csv", index=False)
+    oos_lines = [
+        "# KAMA Cloud Elastic 2.0 — holdout cronologico esplorativo", "",
+        "Split per ETF: primo 70% delle barre per warm-up, ultimo 30% come test. Il portafoglio test parte da liquidità al cutoff; i dati precedenti servono solo al warm-up degli indicatori. Sono inclusi ETF con almeno 260 barre in entrambi i segmenti.", "",
+        "**Avvertenza:** non è un test indipendente cieco: l'analisi precedente aveva già esaminato i risultati sull'intera storia. È un controllo cronologico esplorativo, non una validazione fuori campione definitiva. La validazione indipendente sarà prospettica, con regole congelate.", "",
+        "| Politica | ETF | CAGR medio | CAGR mediano | Rendimento totale medio | Drawdown medio | Esposizione media | Operazioni medie |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|"
+    ]
+    for row in oos_summary.itertuples(index=False):
+        oos_lines.append(f"| {labels[row.policy]} | {row.etfs} | {row.mean_cagr:.2%} | {row.median_cagr:.2%} | {row.mean_total_return:.2%} | {row.mean_max_drawdown:.2%} | {row.mean_exposure:.2%} | {row.mean_transactions:.1f} |")
+    oos_lines += ["", "## Risultati per ETF", "", "| ETF | Periodo test | Policy | CAGR | Rendimento | Drawdown | Esposizione | Operazioni |", "|---|---|---|---:|---:|---:|---:|---:|"]
+    for row in oos.sort_values(["ticker", "policy"]).itertuples(index=False):
+        oos_lines.append(f"| {row.ticker} | {row.start_date}–{row.end_date} | {labels[row.policy]} | {row.cagr:.2%} | {row.total_return:.2%} | {row.max_drawdown:.2%} | {row.exposure:.2%} | {row.transactions} |")
+    oos_lines += ["", "## Protocollo prospettico", "", "Le tre regole restano congelate. Si registrano segnali, prezzi di esecuzione, posizione residua e P&L di ciascuna regola in modalità shadow. Nessuna regola viene promossa sulla base di questo holdout esplorativo.", ""]
+    (reports / "KAMA_CLOUD_EXIT_POLICY_PSEUDO_OOS.md").write_text("\n".join(oos_lines), encoding="utf-8")
     events.to_csv(reports / "kama_cloud_exit_policy_events.csv", index=False)
 
     summary = (detail.groupby("policy", as_index=False)
