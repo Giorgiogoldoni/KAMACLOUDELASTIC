@@ -1,6 +1,6 @@
 # Monitor giornaliero KAMA CLOUD ELASTIC 2.0
 
-- Controllo UTC: 2026-12-25T11:15+00:00
+- Controllo UTC: 2026-12-25T18:47+00:00
 - Ultima data presente nel registro qualità: **2026-12-23**
 - Serie registrate: **38**; idonee: **34**; escluse: **4**
 - Serie idonee con gap ordinari: **10**
