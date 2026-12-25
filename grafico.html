@@ -17,12 +17,12 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;p
 </style></head><body>
 <div class="p top"><a class="btn" href="index.html">← Elenco ETF</a><a class="btn" id="tv" target="_blank" rel="noopener">TradingView</a><span class="sub">KAMA CLOUD ELASTIC 2.0 · grafico per ticker</span></div>
 <div class="p" style="padding-top:0"><h1 id="title">Caricamento…</h1><div class="sub" id="meta">Lettura serie storica OHLC</div><div class="status" id="health">Verifica dati in corso…</div></div>
-<div class="p kpis"><div class="kpi"><span class="sub">Ultima chiusura</span><b id="last">—</b></div><div class="kpi"><span class="sub">Nuvola</span><b id="state">—</b></div><div class="kpi"><span class="sub">Larghezza</span><b id="width">—</b></div><div class="kpi"><span class="sub">Posizione teorica</span><b id="allocation">0%</b></div></div>
+<div class="p kpis"><div class="kpi"><span class="sub">Ultima chiusura</span><b id="last">—</b></div><div class="kpi"><span class="sub">Nuvola</span><b id="state">—</b></div><div class="kpi"><span class="sub">Larghezza</span><b id="width">—</b></div><div class="kpi"><span class="sub">Posizione teorica</span><b id="allocation">0%</b></div><div class="kpi"><span class="sub">Risultato simulato*</span><b id="result">—</b></div></div>
 <div class="p controls"><label><input type="checkbox" id="cloud" checked> Nuvola KAMA</label><label><input type="checkbox" id="edges" checked> Bordi nuvola</label><label><input type="checkbox" id="markers" checked> Ingressi 25/25/50</label><label><input type="checkbox" id="exitResearch"> Uscite ricerca (sperimentali)</label><label><input type="checkbox" id="widthToggle" checked> Pannello larghezza</label><button class="btn" id="fit">Adatta grafico</button></div>
 <div class="p" style="padding-top:0"><div id="chart"></div></div>
 <div class="p" style="padding-top:0"><div class="section">LARGHEZZA DELLA NUVOLA · log(max KAMA / min KAMA)</div><div id="widthChart"></div></div>
 <div class="p"><div class="section">INGRESSI ELASTIC 2.0 · simulazione didattica</div><div class="sub">Segnale calcolato alla chiusura; prezzo teorico di esecuzione all'apertura successiva. Le uscite sono mostrate soltanto come ricerca sperimentale e restano disattivate sul grafico.</div></div>
-<div class="p scroll"><table><thead><tr><th>Segnale</th><th>Esecuzione</th><th>Tranche</th><th>Prezzo teorico</th><th>Posizione dopo</th><th>Nuvola</th></tr></thead><tbody id="ledger"><tr><td colspan="6">In attesa dei dati…</td></tr></tbody></table></div>
+<div class="p scroll"><table><thead><tr><th>Segnale</th><th>Esecuzione</th><th>Verso</th><th>Tranche</th><th>Prezzo teorico</th><th>Posizione dopo</th><th>Risultato uscita</th><th>P&amp;L realizzato cumulato</th></tr></thead><tbody id="ledger"><tr><td colspan="8">In attesa dei dati…</td></tr></tbody></table></div>
 <div class="p sub" id="foot"></div>
 <nav class="nav"><a href="index.html">Universo</a><a class="active" href="grafico.html">Grafico</a><a href="https://github.com/Giorgiogoldoni/KAMACLOUDELASTIC" target="_blank">Repository</a><a href="https://github.com/Giorgiogoldoni/PREDICTORCHATGPT" target="_blank">Master Predictor</a></nav>
 <script>
@@ -32,7 +32,7 @@ const suffix=ticker.includes(".")?ticker.split(".").pop():"MI";
 const base=ticker.replace(/\.[^.]+$/,"");
 const file=base+"_"+suffix+".csv";
 const dataUrl="data/prices/predictor/"+file;
-let chart,widthChart,candle,upper,lower,band,bandVisible=true,edgeVisible=true,events=[],rows=[],cloud=[],dataQualityLabel="";
+let chart,widthChart,candle,upper,lower,band,bandVisible=true,edgeVisible=true,events=[],rows=[],cloud=[],dataQualityLabel="",accounting={realized:0,unrealized:0,total:0,openPosition:0};
 $("title").textContent=ticker+" · KAMA Cloud Elastic 2.0";
 $("tv").href="https://www.tradingview.com/chart/?symbol="+encodeURIComponent((suffix==="MI"?"MIL:":suffix==="DE"?"XETR:":suffix==="PA"?"EURONEXT:":"")+base);
 fetch("data/sources/predictor/data_coverage.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Registro qualità dati non disponibile.");return r.text()}).then(txt=>{
@@ -94,8 +94,30 @@ function buildEntries(data,cl){
     target=.5;tranche=-50;reason="Restringimento verde · vendita ricerca 50%";kind="SELL";greenSellUsed=true;
    }
   }
-  if(reason&&target!==position){ev.push({signal:i,exec:i+1,tranche,allocation:target*100,state:cl[i].state,reason,kind});position=target;}
+  if(reason&&target!==position){ev.push({signal:i,exec:i+1,tranche,allocation:target*100,state:cl[i].state,reason,kind,oldPosition:position,executionPrice:data[i+1].open});position=target;}
  }
+ // Contabilità per tranche: costo medio ponderato, realizzi sulle sole quantità vendute.
+ let units=0,avgCost=0,realized=0;
+ for(const e of ev){
+  const delta=e.allocation/100-e.oldPosition;
+  if(delta>0){
+   const addUnits=delta/e.executionPrice;
+   avgCost=units+addUnits>0?((units*avgCost)+(addUnits*e.executionPrice))/(units+addUnits):0;
+   units+=addUnits;
+   e.exitResult=null;
+  }else if(delta<0&&units>0){
+   const fraction=Math.min(1,(e.oldPosition-e.allocation/100)/Math.max(e.oldPosition,1e-12));
+   const soldUnits=units*fraction;
+   const pnl=soldUnits*(e.executionPrice-avgCost);
+   e.exitResult=(e.executionPrice/avgCost-1)*100;
+   realized+=pnl*100;
+   e.realizedPnl=realized;
+   units-=soldUnits;
+   if(units<1e-12){units=0;avgCost=0;}
+  }
+ }
+ const last=data[data.length-1];
+ accounting={realized,unrealized:units*(last.close-avgCost)*100,total:realized+units*(last.close-avgCost)*100,openPosition:position};
  return ev;
 }
 function heikin(data){let po=null,pc=null;return data.map(r=>{const close=(r.open+r.high+r.low+r.close)/4,open=po==null?(r.open+r.close)/2:(po+pc)/2,high=Math.max(r.high,open,close),low=Math.min(r.low,open,close);po=open;pc=close;return{time:r.time,open,high,low,close}});}
@@ -108,7 +130,7 @@ function render(data){
  $("last").textContent=last.close.toFixed(2)+" ("+(v>=0?"+":"")+v.toFixed(2)+"%)";
  $("state").textContent=cc.state;$("state").className=cc.state==="VERDE"?"green":cc.state==="ROSSO"?"red":"neutral";
  $("width").textContent=cc.width==null?"—":(cc.width*100).toFixed(3)+"%";
- const lastEvent=events[events.length-1];$("allocation").textContent=(lastEvent?lastEvent.allocation:0)+"%";
+ const lastEvent=events[events.length-1];$("allocation").textContent=(lastEvent?lastEvent.allocation:0)+"%";\n const resultEl=$("result");resultEl.textContent=(accounting.total>=0?"+":"")+accounting.total.toFixed(2)+"%";resultEl.className=accounting.total>=0?"green":"red";
  $("meta").textContent="OHLC dal 01/01/2026 · "+visibleData.length.toLocaleString("it-IT")+" sedute visibili · warm-up KAMA dal "+data[0].date+" · ultima barra "+date+" · file "+file;
  $("health").innerHTML="<b>CONTROLLO SERIE</b> · "+(visibleData.length>=200?"Serie 2026 ampia":"Serie 2026 breve")+" · grafico/ledger "+visibleData[0].date+" → "+date+" · warm-up indicatori precedente incluso · "+events.filter(e=>e.kind==="BUY").length+" ingressi teorici · qualità dati: "+dataQualityLabel+" · prezzi importati da PredictorChatGPT.";
  chart=LightweightCharts.createChart($("chart"),{width:$("chart").clientWidth,height:$("chart").clientHeight,layout:{background:{color:"#fff"},textColor:"#344054"},grid:{vertLines:{color:"#f0f2f5"},horzLines:{color:"#f0f2f5"}},rightPriceScale:{borderColor:"#d0d5dd"},timeScale:{borderColor:"#d0d5dd",timeVisible:false},crosshair:{mode:1}});
@@ -134,7 +156,7 @@ function render(data){
  $("fit").onclick=()=>{chart.timeScale().fitContent();widthChart.timeScale().fitContent();};
  function renderLedger(){const visibleEvents=events.filter(e=>e.kind==="BUY"||$("exitResearch").checked);$("ledger").innerHTML=visibleEvents.slice().reverse().map(e=>{const s=data[e.signal],x=data[e.exec];return"<tr><td>"+s.date+"</td><td>"+x.date+"</td><td>"+(e.tranche>0?"+":"")+e.tranche+"%</td><td>"+x.open.toFixed(3)+"</td><td>"+e.allocation+"%</td><td>"+e.reason+"</td></tr>";}).join("")||"<tr><td colspan='6'>Nessun ingresso rilevato dal 01/01/2026.</td></tr>";}
  renderLedger();
- $("foot").textContent="Grafico e ledger dal 01/01/2026; le sedute precedenti sono usate esclusivamente per inizializzare gli indicatori. KAMA 5–95 (passo 5). Nuvola: minimo/massimo delle 19 KAMA; colore dal breadth delle pendenze logaritmiche a 5 sedute (soglia 60%, minimo 15 componenti). Le frecce blu/verdi mostrano gli ingressi; le frecce rosse, se abilitate, mostrano la variante di uscita E a fini di audit e non sono ordini operativi. Il motore grafico è una visualizzazione locale e deve superare il test di parità con il master PredictorChatGPT.";
+ $("foot").textContent="Grafico e ledger dal 01/01/2026; le sedute precedenti sono usate esclusivamente per inizializzare gli indicatori. KAMA 5–95 (passo 5). Nuvola: minimo/massimo delle 19 KAMA; colore dal breadth delle pendenze logaritmiche a 5 sedute (soglia 60%, minimo 15 componenti). La tabella mostra sempre ingressi e uscite. Il risultato uscita confronta il prezzo di vendita con il costo medio ponderato delle tranche ancora contabilizzate; il P&L cumulato è espresso in punti percentuali del capitale iniziale. Il KPI Risultato simulato somma P&L realizzato e non realizzato della posizione residua, senza costi, interessi o fiscalità; non sostituisce il backtest di portafoglio. Le frecce rosse restano opzionali sul grafico. Il motore grafico è una visualizzazione locale e deve superare il test di parità con il master PredictorChatGPT.";
  new ResizeObserver(()=>{chart.applyOptions({width:$("chart").clientWidth});widthChart.applyOptions({width:$("widthChart").clientWidth});}).observe($("chart"));
 }
 </script></body></html>
