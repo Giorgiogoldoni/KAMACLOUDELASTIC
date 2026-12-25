@@ -82,7 +82,9 @@ def main() -> None:
     if not old_events.empty:
         seen = set(old_events.apply(lambda r: (r["ticker"], r["policy"], r["execution_date"], r["reason"]), axis=1))
     new_events, snapshots = [], []
-    run_time = pd.Timestamp.now(tz="UTC").isoformat(timespec="minutes")
+    run_now = pd.Timestamp.now(tz="UTC")
+    run_day = run_now.date().isoformat()
+    run_time = run_now.isoformat(timespec="minutes")
 
     for path in paths:
         ticker = path.stem.replace("_", ".")
@@ -102,6 +104,10 @@ def main() -> None:
                 continue
             if not events.empty:
                 for event in events.to_dict("records"):
+                    # Only events whose simulated execution date is on/after launch day
+                    # enter the prospective ledger; older trades remain historical context.
+                    if str(event["execution_date"]) < run_day:
+                        continue
                     key = (event["ticker"], event["policy"], event["execution_date"], event["reason"])
                     if key not in seen:
                         event["policy_label"] = LABELS[policy]
@@ -116,8 +122,9 @@ def main() -> None:
                 "breadth_accel": float(latest["breadth_accel"]) if pd.notna(latest["breadth_accel"]) else None,
                 "cloud_width_falling": bool(latest["width_falling"]),
                 "position_pct": stats["final_position_pct"],
-                "latest_policy_event": events.iloc[-1]["reason"] if not events.empty else "nessun nuovo evento storico",
-                "last_execution_date": events.iloc[-1]["execution_date"] if not events.empty else "",
+                "latest_policy_event": next((e["reason"] for e in reversed(new_events) if e["ticker"] == ticker and e["policy"] == policy), "nessun nuovo evento prospettico"),
+                "last_execution_date": next((e["execution_date"] for e in reversed(new_events) if e["ticker"] == ticker and e["policy"] == policy), ""),
+                "shadow_start_date": run_day,
                 "data_through": stats["end_date"],
             })
 
