@@ -69,7 +69,7 @@ jobs:
             git commit -m "Publish KAMA Cloud Elastic audit reports"
             for attempt in 1 2 3; do
               git fetch origin main
-              git rebase origin/main
+              git -c rebase.autoStash=true rebase origin/main
               if git push origin HEAD:main; then
                 break
               fi
