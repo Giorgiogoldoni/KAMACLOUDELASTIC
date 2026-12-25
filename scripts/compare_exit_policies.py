@@ -149,6 +149,11 @@ def main():
     reports.mkdir(parents=True, exist_ok=True)
     paths = eligible_price_paths(prices, root / "data/sources/predictor/data_coverage.csv")
     policies = ("full_red", "half_then_confirm", "25_25_50")
+    labels = {
+        "full_red": "Uscita totale al primo rosso",
+        "half_then_confirm": "50% al primo rosso + 50% dopo 3 sedute rosse",
+        "25_25_50": "25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione",
+    }
     all_stats, all_events, oos_stats = [], [], []
 
     for path in paths:
@@ -216,11 +221,6 @@ def main():
         "| Politica | ETF | CAGR medio | CAGR mediano | Rendimento totale medio | Drawdown medio | Esposizione media | Operazioni medie |",
         "|---|---:|---:|---:|---:|---:|---:|---:|"
     ]
-    labels = {
-        "full_red": "Uscita totale al primo rosso",
-        "half_then_confirm": "50% al primo rosso + 50% dopo 3 sedute rosse",
-        "25_25_50": "25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione",
-    }
     for row in summary.itertuples(index=False):
         lines.append(
             f"| {labels[row.policy]} | {row.etfs} | {row.mean_cagr:.2%} | {row.median_cagr:.2%} | "
