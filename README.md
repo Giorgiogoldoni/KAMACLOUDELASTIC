@@ -50,9 +50,20 @@ Il censimento dei file sorgente è stato verificato e i conteggi sono registrati
 Il motore KAMA e lo script di confronto ingressi sono stati replicati dal master. Il workflow `KAMA Cloud Elastic audit` esegue i test e genera report come artifact. La parità numerica giorno per giorno con il master e la verifica visiva della dashboard restano controlli da completare.
 
 
+## Monitor prospettico shadow
+
+Il workflow `KAMA Cloud Elastic prospective shadow` aggiorna le serie OHLCV ammesse da Yahoo Finance nei giorni feriali e registra gli eventi e gli snapshot delle tre politiche di uscita congelate. Non invia ordini e non promuove una regola.
+
+- [Monitor shadow](reports/KAMA_CLOUD_SHADOW_MONITOR.md)
+- [Registro giornaliero per ETF e politica](reports/KAMA_CLOUD_SHADOW_DAILY.csv)
+- [Registro eventi di esecuzione simulata](reports/KAMA_CLOUD_SHADOW_EVENTS.csv)
+
+Il primo run operativo deve riuscire prima che il registro possa essere considerato inizializzato. Se il provider non restituisce nuove barre, il report lo segnala: non vengono inventati prezzi o sedute.
+
+
 ## Dashboard grafico
 
 - [Universo ETF e collegamenti ai grafici](index.html)
 - [Grafico KAMA Cloud Elastic 2.0](grafico.html?t=IWMO.MI) — sostituire il ticker nel parametro `t` per aprire un altro strumento.
 
-La pagina grafica usa i file OHLC importati in `data/prices/predictor/`; mostra dal 01/01/2026, usando il periodo precedente soltanto per inizializzare le KAMA. I segnali sono di ricerca; le uscite sono disattivate all'apertura e non costituiscono ordini operativi. Il workflow di pubblicazione Pages è presente in `.github/workflows/pages.yml`; per rendere raggiungibile il sito occorre abilitare una sola volta **Settings → Pages → Build and deployment → Source: GitHub Actions**. La proprietà `has_pages` del repository risulta ancora disattivata all'ultima verifica.
+La pagina grafica usa i file OHLC importati in `data/prices/predictor/`; mostra dal 01/01/2026, usando il periodo precedente soltanto per inizializzare le KAMA. I segnali sono di ricerca; le uscite sono disattivate all'apertura e non costituiscono ordini operativi. Il workflow di pubblicazione Pages è presente in `.github/workflows/pages.yml`.
