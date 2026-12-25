@@ -1,0 +1,158 @@
+from __future__ import annotations
+
+"""Prospective, non-executing shadow monitor for the three frozen exit policies.
+
+Refreshes eligible Yahoo Finance OHLCV series, recalculates the three policy
+paths using the existing engine, and appends only newly observed execution
+events plus one daily state snapshot. No orders are sent.
+"""
+from pathlib import Path
+import pandas as pd
+import yfinance as yf
+
+from predictorchatgpt.data_quality import eligible_price_paths
+from backtest_kama_cloud_red_contraction_tranches import build_signals
+from compare_exit_policies import add_exit_features, simulate_exit_policy
+
+ROOT = Path(__file__).resolve().parents[1]
+PRICES = ROOT / "data/prices/predictor"
+COVERAGE = ROOT / "data/sources/predictor/data_coverage.csv"
+REPORTS = ROOT / "reports"
+POLICIES = ("full_red", "half_then_confirm", "25_25_50")
+LABELS = {
+    "full_red": "Uscita totale al primo rosso",
+    "half_then_confirm": "50% al primo rosso + saldo dopo 3 sedute rosse",
+    "25_25_50": "25% + 25% + saldo su pendenza/accelerazione",
+}
+
+
+def refresh_prices() -> tuple[list[Path], list[str]]:
+    coverage = pd.read_csv(COVERAGE)
+    refreshed, errors = [], []
+    eligible = coverage[coverage["status"].isin(["downloaded", "downloaded_with_gaps"])]
+    for row in eligible.itertuples(index=False):
+        ticker = str(row.yahoo_symbol)
+        path = PRICES / f"{ticker.replace('.', '_')}.csv"
+        if not path.exists():
+            errors.append(f"{ticker}: file storico assente")
+            continue
+        try:
+            old = pd.read_csv(path, parse_dates=["Date"])
+            new = yf.download(ticker, period="10d", interval="1d", auto_adjust=False,
+                              actions=False, progress=False, threads=False,
+                              multi_level_index=False)
+            if new is None or new.empty:
+                errors.append(f"{ticker}: provider senza nuove barre")
+                continue
+            if isinstance(new.columns, pd.MultiIndex):
+                new.columns = new.columns.get_level_values(0)
+            new = new.reset_index()
+            if "Date" not in new.columns:
+                new = new.rename(columns={new.columns[0]: "Date"})
+            wanted = ["Date", "Open", "High", "Low", "Close", "Volume"]
+            if not set(wanted).issubset(new.columns):
+                errors.append(f"{ticker}: schema OHLCV inatteso")
+                continue
+            new = new[wanted]
+            old["Date"] = pd.to_datetime(old["Date"]).dt.tz_localize(None)
+            new["Date"] = pd.to_datetime(new["Date"]).dt.tz_localize(None)
+            merged = pd.concat([old, new], ignore_index=True)
+            merged = merged.drop_duplicates("Date", keep="last").sort_values("Date")
+            merged.to_csv(path, index=False)
+            refreshed.append(path)
+            mask = coverage["yahoo_symbol"].eq(ticker)
+            coverage.loc[mask, "bars"] = len(merged)
+            coverage.loc[mask, "first_date"] = merged["Date"].min().date().isoformat()
+            coverage.loc[mask, "last_date"] = merged["Date"].max().date().isoformat()
+        except Exception as exc:
+            errors.append(f"{ticker}: {type(exc).__name__}: {exc}")
+    coverage.to_csv(COVERAGE, index=False)
+    return refreshed, errors
+
+
+def main() -> None:
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    refreshed, errors = refresh_prices()
+    paths = eligible_price_paths(PRICES, COVERAGE)
+    event_path = REPORTS / "KAMA_CLOUD_SHADOW_EVENTS.csv"
+    daily_path = REPORTS / "KAMA_CLOUD_SHADOW_DAILY.csv"
+    old_events = pd.read_csv(event_path) if event_path.exists() else pd.DataFrame()
+    old_daily = pd.read_csv(daily_path) if daily_path.exists() else pd.DataFrame()
+    seen = set()
+    if not old_events.empty:
+        seen = set(old_events.apply(lambda r: (r["ticker"], r["policy"], r["execution_date"], r["reason"]), axis=1))
+    new_events, snapshots = [], []
+    run_time = pd.Timestamp.now(tz="UTC").isoformat(timespec="minutes")
+
+    for path in paths:
+        ticker = path.stem.replace("_", ".")
+        frame = pd.read_csv(path, index_col=0, parse_dates=True)
+        if not {"Open", "High", "Low", "Close"}.issubset(frame.columns):
+            continue
+        base = build_signals(frame)
+        if base.empty:
+            continue
+        signals = add_exit_features(frame, base)
+        latest_date = pd.Timestamp(signals.index[-1]).date().isoformat()
+        latest = signals.iloc[-1]
+        close = float(latest["close"])
+        for policy in POLICIES:
+            stats, events = simulate_exit_policy(signals, ticker, policy)
+            if stats is None:
+                continue
+            if not events.empty:
+                for event in events.to_dict("records"):
+                    key = (event["ticker"], event["policy"], event["execution_date"], event["reason"])
+                    if key not in seen:
+                        event["policy_label"] = LABELS[policy]
+                        event["observed_at_utc"] = run_time
+                        new_events.append(event)
+                        seen.add(key)
+            snapshots.append({
+                "observed_at_utc": run_time, "signal_date": latest_date,
+                "ticker": ticker, "policy": policy, "policy_label": LABELS[policy],
+                "close": close, "cloud_colour": int(latest["colour"]),
+                "breadth": float(latest["breadth"]),
+                "breadth_accel": float(latest["breadth_accel"]) if pd.notna(latest["breadth_accel"]) else None,
+                "cloud_width_falling": bool(latest["width_falling"]),
+                "position_pct": stats["final_position_pct"],
+                "latest_policy_event": events.iloc[-1]["reason"] if not events.empty else "nessun nuovo evento storico",
+                "last_execution_date": events.iloc[-1]["execution_date"] if not events.empty else "",
+                "data_through": stats["end_date"],
+            })
+
+    if new_events:
+        old_events = pd.concat([old_events, pd.DataFrame(new_events)], ignore_index=True)
+    if snapshots:
+        old_daily = pd.concat([old_daily, pd.DataFrame(snapshots)], ignore_index=True)
+        old_daily = old_daily.drop_duplicates(["signal_date", "ticker", "policy"], keep="last")
+    old_events.to_csv(event_path, index=False)
+    old_daily.to_csv(daily_path, index=False)
+
+    latest_day = max((x["signal_date"] for x in snapshots), default="NON DISPONIBILE")
+    latest_close_count = len({x["ticker"] for x in snapshots if x["signal_date"] == latest_day})
+    lines = [
+        "# KAMA Cloud Elastic 2.0 — monitor prospettico shadow", "",
+        f"- Esecuzione UTC: {run_time}",
+        f"- Ultima seduta presente nei dati: **{latest_day}**",
+        f"- Serie aggiornate dal provider in questa esecuzione: **{len(refreshed)}**",
+        f"- Serie con snapshot valido sull'ultima seduta: **{latest_close_count}**",
+        f"- Eventi shadow storici registrati: **{len(old_events)}**",
+        f"- Nuovi eventi registrati in questa esecuzione: **{len(new_events)}**",
+        "", "## Regole congelate", "",
+    ]
+    lines.extend(f"- **{p}**: {LABELS[p]}" for p in POLICIES)
+    lines += [
+        "", "## Problemi di aggiornamento", "",
+        *([f"- {e}" for e in errors] if errors else ["- Nessun errore di download rilevato."]),
+        "", "## Limiti", "",
+        "Modalità shadow: nessun ordine reale. Gli eventi sono ricostruiti dal motore storico congelato e vengono aggiunti al registro una sola volta; le quotazioni possono essere corrette dal provider. Le tre curve restano confronti teorici, non raccomandazioni operative. Dati non aggiornati o assenti non vengono sostituiti con prezzi stimati.", ""
+    ]
+    (REPORTS / "KAMA_CLOUD_SHADOW_MONITOR.md").write_text("\n".join(lines), encoding="utf-8")
+    print(f"shadow complete: latest={latest_day}, refreshed={len(refreshed)}, snapshots={len(snapshots)}, new_events={len(new_events)}, errors={len(errors)}")
+    if not snapshots:
+        raise SystemExit("Nessuno snapshot shadow prodotto: controllare dati e universo.")
+
+
+if __name__ == "__main__":
+    main()
