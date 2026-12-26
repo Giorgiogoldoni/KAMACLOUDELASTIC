@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from predictorchatgpt.shadow_io import read_csv_or_empty
+
 MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "backtest_kama_cloud_red_contraction_tranches.py"
 SPEC = importlib.util.spec_from_file_location("kama_cloud_elastic", MODULE_PATH)
 MODULE = importlib.util.module_from_spec(SPEC)
@@ -33,3 +35,23 @@ def test_elastic_two_tranche_entry_pauses_on_expansion_and_completes_on_green():
     ]
     assert list(events.new_position) == [0.25, 0.5, 1.0, 0.5, 0.0]
     assert stats["transactions"] == 5
+
+
+
+def test_shadow_ledger_reader_handles_missing_and_zero_byte_files(tmp_path):
+    columns = ["ticker", "policy", "execution_date", "reason"]
+    missing = tmp_path / "missing.csv"
+    empty = tmp_path / "empty.csv"
+    empty.write_text("", encoding="utf-8")
+
+    assert list(read_csv_or_empty(missing, columns).columns) == columns
+    assert list(read_csv_or_empty(empty, columns).columns) == columns
+
+    populated = tmp_path / "populated.csv"
+    pd.DataFrame([{"ticker": "IWMO.MI", "policy": "full_red",
+                   "execution_date": "2026-12-28", "reason": "red_full_exit"}]).to_csv(
+        populated, index=False
+    )
+    loaded = read_csv_or_empty(populated, columns)
+    assert len(loaded) == 1
+    assert loaded.iloc[0]["ticker"] == "IWMO.MI"
