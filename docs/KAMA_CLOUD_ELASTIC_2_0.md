@@ -19,9 +19,27 @@ Questo file identifica la specifica normativa. La fonte canonica e gli aggiornam
 3. 50 punti percentuali aggiuntivi al passaggio confermato al VERDE, con tetto massimo di posizione del 100%. Se è stata eseguita una sola tranche rossa (25%), la conferma verde porta la posizione al 75%. Le tranche rosse non eseguite vengono annullate.
 4. Nessuna tranche rossa aggiuntiva oltre il 50% complessivo.
 
-## Uscite
+## Uscite — politica sperimentale 25/25/50 per la dashboard
 
-Le uscite sono sperimentali e non promosse. Le varianti A–E sono definite nel documento master e devono essere confrontate mantenendo invariato il motore d'ingresso. Nessun segnale operativo di vendita è autorizzato da questa inizializzazione.
+Politica di ricerca confermata per il ledger simulato, senza promozione a segnale operativo:
+
+1. **Primo indebolimento:** al primo restringimento confermato della nuvola in stato VERDE dopo un massimo locale, vendere il 25% delle quantità presenti all'avvio della fase di uscita.
+2. **Seconda conferma:** al successivo restringimento verde confermato dopo una nuova espansione e un nuovo massimo locale, vendere un ulteriore 25% delle quantità iniziali della fase.
+3. **Cambio di regime:** al passaggio confermato allo stato ROSSO, vendere tutta la quantità residua (saldo; normalmente il 50% iniziale).
+
+Il segnale è rilevato alla chiusura e l'esecuzione simulata avviene all'apertura successiva. Le quantità vendute sono calcolate sulle unità effettivamente detenute, non su percentuali del prezzo. Il costo medio è ponderato; il P&L realizzato è quantità venduta × (prezzo di esecuzione − costo medio precedente). Il P&L non realizzato è calcolato sulla quantità residua al prezzo di chiusura più recente.
+
+## Contabilità simulata
+
+- Capitale convenzionale iniziale: €10.000 per ticker.
+- Entrate: 25% + 25% durante restringimenti rossi; ulteriore 50% al cambio confermato al VERDE, con tetto 100%.
+- Uscite sperimentali: 25% + 25% + saldo al cambio di regime ROSSO, come sopra.
+- Il ledger registra date segnale/esecuzione, direzione e motivo, tranche, prezzo reale OHLC, quantità, posizione residua, costo medio, P&L dell'operazione e P&L realizzato cumulato.
+- Heikin Ashi è soltanto una rappresentazione grafica: indicatori, prezzi di esecuzione e contabilità utilizzano OHLC reali.
+- Il risultato simulato è lordo di commissioni, spread, imposte e dividendi. Non è un backtest certificato né un ordine operativo.
+- La dashboard mostra RRG contro SWDA.MI, usando le sole date comuni disponibili, e Renko con ampiezza fissa pari all'ATR(14) osservato alla prima seduta visibile del 2026.
+
+Questa politica resta sperimentale e deve essere confrontata con Buy & Hold e con le altre varianti prima di qualsiasi promozione.
 
 ## Confronti e validazione
 
