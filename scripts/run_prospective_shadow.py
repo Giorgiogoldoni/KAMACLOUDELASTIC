@@ -11,6 +11,7 @@ import pandas as pd
 import yfinance as yf
 
 from predictorchatgpt.data_quality import eligible_price_paths
+from predictorchatgpt.shadow_io import read_csv_or_empty
 from backtest_kama_cloud_red_contraction_tranches import build_signals
 from compare_exit_policies import add_exit_features, simulate_exit_policy
 
@@ -19,6 +20,12 @@ PRICES = ROOT / "data/prices/predictor"
 COVERAGE = ROOT / "data/sources/predictor/data_coverage.csv"
 REPORTS = ROOT / "reports"
 POLICIES = ("full_red", "half_then_confirm", "25_25_50")
+EVENT_COLUMNS = ["ticker", "policy", "signal_date", "execution_date", "reason",
+                 "old_position", "new_position", "execution_open", "policy_label", "observed_at_utc"]
+DAILY_COLUMNS = ["observed_at_utc", "signal_date", "ticker", "policy", "policy_label",
+                 "close", "cloud_colour", "breadth", "breadth_accel", "cloud_width_falling",
+                 "position_pct", "latest_policy_event", "last_execution_date",
+                 "shadow_start_date", "data_through"]
 LABELS = {
     "full_red": "Uscita totale al primo rosso",
     "half_then_confirm": "50% al primo rosso + saldo dopo 3 sedute rosse",
@@ -76,8 +83,8 @@ def main() -> None:
     paths = eligible_price_paths(PRICES, COVERAGE)
     event_path = REPORTS / "KAMA_CLOUD_SHADOW_EVENTS.csv"
     daily_path = REPORTS / "KAMA_CLOUD_SHADOW_DAILY.csv"
-    old_events = pd.read_csv(event_path) if event_path.exists() else pd.DataFrame()
-    old_daily = pd.read_csv(daily_path) if daily_path.exists() else pd.DataFrame()
+    old_events = read_csv_or_empty(event_path, EVENT_COLUMNS)
+    old_daily = read_csv_or_empty(daily_path, DAILY_COLUMNS)
     seen = set()
     if not old_events.empty:
         seen = set(old_events.apply(lambda r: (r["ticker"], r["policy"], r["execution_date"], r["reason"]), axis=1))
