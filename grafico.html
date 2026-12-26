@@ -20,9 +20,12 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;p
 <div class="p kpis"><div class="kpi"><span class="sub">Ultima chiusura</span><b id="last">—</b></div><div class="kpi"><span class="sub">Nuvola</span><b id="state">—</b></div><div class="kpi"><span class="sub">Larghezza</span><b id="width">—</b></div><div class="kpi"><span class="sub">Posizione teorica</span><b id="allocation">0%</b></div><div class="kpi"><span class="sub">Risultato simulato*</span><b id="result">—</b></div></div>
 <div class="p controls"><label><input type="checkbox" id="cloud" checked> Nuvola KAMA</label><label><input type="checkbox" id="edges" checked> Bordi nuvola</label><label><input type="checkbox" id="markers" checked> Ingressi 25/25/50</label><label><input type="checkbox" id="exitResearch"> Uscite ricerca (sperimentali)</label><label><input type="checkbox" id="widthToggle" checked> Pannello larghezza</label><button class="btn" id="fit">Adatta grafico</button></div>
 <div class="p" style="padding-top:0"><div id="chart"></div></div>
+<div class="p"><div class="section">RRG · ROTAZIONE RELATIVA</div><div class="sub">Forza relativa e momentum rispetto a SWDA.MI (benchmark globale disponibile nel repository). Ultimi 20 punti; quadranti centrati a 100.</div><canvas id="rrg" style="width:100%;height:330px;display:block"></canvas><div class="sub" id="rrgMeta">Calcolo RRG in corso…</div></div>
+<div class="p"><div class="section">RENKO · ATR(14)</div><div class="sub">Mattoni costruiti da OHLC reali con ampiezza ATR(14) aggiornata senza look-ahead; non sono prezzi eseguibili.</div><canvas id="renko" style="width:100%;height:260px;display:block"></canvas><div class="sub" id="renkoMeta"></div></div>
 <div class="p" style="padding-top:0"><div class="section">LARGHEZZA DELLA NUVOLA · log(max KAMA / min KAMA)</div><div id="widthChart"></div></div>
 <div class="p"><div class="section">INGRESSI ELASTIC 2.0 · simulazione didattica</div><div class="sub">Segnale calcolato alla chiusura; prezzo teorico di esecuzione all'apertura successiva. Le uscite sono mostrate soltanto come ricerca sperimentale e restano disattivate sul grafico.</div></div>
-<div class="p scroll"><table><thead><tr><th>Segnale</th><th>Esecuzione</th><th>Verso</th><th>Tranche</th><th>Prezzo teorico</th><th>Posizione dopo</th><th>Risultato uscita</th><th>P&amp;L realizzato cumulato</th></tr></thead><tbody id="ledger"><tr><td colspan="8">In attesa dei dati…</td></tr></tbody></table></div>
+<div class="p scroll"><table><thead><tr><th>Segnale</th><th>Esecuzione</th><th>Verso / motivo</th><th>Tranche</th><th>Prezzo</th><th>Quantità</th><th>Posizione residua</th><th>Costo medio</th><th>P&amp;L operazione</th><th>P&amp;L realizzato cumulato</th></tr></thead><tbody id="ledger"><tr><td colspan="10">In attesa dei dati…</td></tr></tbody></table></div>
+<div class="p kpis"><div class="kpi"><span class="sub">P&amp;L realizzato</span><b id="realized">—</b></div><div class="kpi"><span class="sub">P&amp;L non realizzato</span><b id="unrealized">—</b></div><div class="kpi"><span class="sub">Quantità residua</span><b id="units">—</b></div><div class="kpi"><span class="sub">Costo medio residuo</span><b id="avgCost">—</b></div></div>
 <div class="p sub" id="foot"></div>
 <nav class="nav"><a href="index.html">Universo</a><a class="active" href="grafico.html">Grafico</a><a href="https://github.com/Giorgiogoldoni/KAMACLOUDELASTIC" target="_blank">Repository</a><a href="https://github.com/Giorgiogoldoni/PREDICTORCHATGPT" target="_blank">Master Predictor</a></nav>
 <script>
@@ -45,7 +48,7 @@ fetch("data/sources/predictor/data_coverage.csv",{cache:"no-store"}).then(r=>{if
 }).then(r=>{if(!r.ok)throw Error("Serie storica non presente: "+dataUrl);return r.text()}).then(parseCSV).then(data=>{
  rows=data; if(rows.length<150)throw Error("Storico insufficiente: "+rows.length+" righe");
  cloud=calcCloud(rows);events=buildEntries(rows,cloud);
- render(data);
+ render(data);loadRRG(data);renderRenko(data);
 }).catch(e=>{$("title").textContent=ticker+" · dati non disponibili";$("health").textContent=e.message+" · Il ticker potrebbe non essere abilitato all'analisi.";});
 function parseCSV(txt){
  const lines=txt.trim().split(/\r?\n/),out=[];
@@ -70,58 +73,64 @@ function calcCloud(data){
  return out;
 }
 function buildEntries(data,cl){
- let position=0,trancheCount=0,phaseActive=false,greenSellUsed=false;const ev=[];
- const firstVisible=data.findIndex(x=>x.date>="2026-01-01");
+ let position=0,redTranches=0,exitStage=0,greenNarrowCount=0,exitBaseAllocation=0;
+ const ev=[],firstVisible=data.findIndex(x=>x.date>="2026-01-01");
  for(let i=Math.max(2,firstVisible);i<cl.length-1;i++){
-  const w=cl[i].width,p1=cl[i-1].width,p2=cl[i-2].width;if(w==null||p1==null||p2==null)continue;
-  const firstNarrow=p1>p2&&w<p1,narrowing=w<p1;
-  const greenTransition=cl[i].state==="VERDE"&&cl[i-1].state!=="VERDE";
-  const redTransition=cl[i].state==="ROSSO"&&cl[i-1].state!=="ROSSO";
-  let reason=null,target=position,tranche=0,kind="BUY";
-  if(greenTransition){
-   phaseActive=false;trancheCount=2;greenSellUsed=false;
-   target=Math.min(1,position+.5);tranche=Math.round((target-position)*100);reason="Conferma verde +50%";
-  }else if(redTransition){
-   phaseActive=false;trancheCount=0;greenSellUsed=false;
-   if(position>0){target=0;tranche=-Math.round(position*100);reason="Cambio rosso · uscita ricerca";kind="SELL";}
-  }else{
-   if(cl[i].state==="ROSSO"&&firstNarrow&&position<.5)phaseActive=true;
-   if(phaseActive&&cl[i].state==="ROSSO"&&narrowing&&trancheCount<2){
-    trancheCount++;target=Math.min(.5,trancheCount*.25);tranche=Math.round((target-position)*100);
-    reason="Contrazione rossa "+trancheCount+"/2";phaseActive=trancheCount<2;
-   }
-   if(cl[i].state==="VERDE"&&firstNarrow&&position>=1&&!greenSellUsed){
-    target=.5;tranche=-50;reason="Restringimento verde · vendita ricerca 50%";kind="SELL";greenSellUsed=true;
-   }
+  const w=cl[i].width,p1=cl[i-1].width,p2=cl[i-2].width;
+  if(w==null||p1==null||p2==null)continue;
+  const narrowing=w<p1,firstNarrow=p1>p2&&narrowing;
+  const green=cl[i].state==="VERDE",prevGreen=cl[i-1].state==="VERDE";
+  const greenTransition=green&&!prevGreen,redTransition=cl[i].state==="ROSSO"&&cl[i-1].state!=="ROSSO";
+  let reason=null,kind="BUY",target=position,tranche=0;
+  if(greenTransition&&position<1){
+   redTranches=2;target=Math.min(1,position+.5);tranche=Math.round((target-position)*100);
+   reason="Conferma verde · ingresso";greenNarrowCount=0;exitStage=0;exitBaseAllocation=target;
+  }else if(position>0&&green&&firstNarrow){
+   if(exitStage===0){exitStage=1;greenNarrowCount=1;target=Math.max(0,position-exitBaseAllocation*.25);tranche=-25;reason="Primo indebolimento · vendita 25%";kind="SELL";}
+   else if(exitStage===1){exitStage=2;greenNarrowCount=2;target=Math.max(0,position-exitBaseAllocation*.25);tranche=-25;reason="Seconda conferma · vendita 25%";kind="SELL";}
+  }else if(position>0&&redTransition&&exitStage<3){
+   target=0;tranche=-Math.round(position*100);reason="Cambio di regime ROSSO · uscita finale";kind="SELL";exitStage=3;
+  }else if(cl[i].state==="ROSSO"&&firstNarrow&&redTranches<2&&position<.5){
+   redTranches++;target=Math.min(.5,position+.25);tranche=25;reason="Contrazione rossa · ingresso "+redTranches+"/2";
   }
-  if(reason&&target!==position){ev.push({signal:i,exec:i+1,tranche,allocation:target*100,state:cl[i].state,reason,kind,oldPosition:position,executionPrice:data[i+1].open});position=target;}
+  if(reason&&Math.abs(target-position)>1e-8){
+   ev.push({signal:i,exec:i+1,tranche,allocation:target*100,state:cl[i].state,reason,kind,oldPosition:position,executionPrice:data[i+1].open});
+   position=target;
+  }
  }
- // Contabilità per tranche: costo medio ponderato, realizzi sulle sole quantità vendute.
- let units=0,avgCost=0,realized=0;
+ // Ledger riconciliabile: capitale iniziale convenzionale 10.000 unità monetarie.
+ const capital=10000;let units=0,avgCost=0,realized=0,exitBaseUnits=0,exitSoldFraction=0;
  for(const e of ev){
-  const delta=e.allocation/100-e.oldPosition;
-  if(delta>0){
-   const addUnits=delta/e.executionPrice;
-   avgCost=units+addUnits>0?((units*avgCost)+(addUnits*e.executionPrice))/(units+addUnits):0;
-   units+=addUnits;
-   e.exitResult=null;
-  }else if(delta<0&&units>0){
-   const fraction=Math.min(1,(e.oldPosition-e.allocation/100)/Math.max(e.oldPosition,1e-12));
-   const soldUnits=units*fraction;
-   const pnl=soldUnits*(e.executionPrice-avgCost);
-   e.exitResult=(e.executionPrice/avgCost-1)*100;
-   realized+=pnl*100;
-   e.realizedPnl=realized;
-   units-=soldUnits;
-   if(units<1e-12){units=0;avgCost=0;}
+  const px=e.executionPrice;
+  if(e.kind==="BUY"){
+   const cash=capital*(e.allocation-e.oldPosition*100)/100;
+   const qty=cash/px;
+   avgCost=(units*avgCost+qty*px)/(units+qty);units+=qty;
+   if(e.reason==="Conferma verde · ingresso"){exitBaseUnits=units;exitSoldFraction=0;}
+   e.quantity=qty;e.cashFlow=-cash;e.averageCost=avgCost;e.realizedTrade=0;
+  }else{
+   let qty;
+   if(e.reason.startsWith("Primo indebolimento"))qty=Math.min(units,exitBaseUnits*.25);
+   else if(e.reason.startsWith("Seconda conferma"))qty=Math.min(units,exitBaseUnits*.25);
+   else qty=units;
+   const pnl=qty*(px-avgCost);realized+=pnl;units-=qty;
+   if(units<1e-10){units=0;avgCost=0;}
+   e.quantity=-qty;e.cashFlow=qty*px;e.averageCost=avgCost;e.realizedTrade=pnl;
+   exitSoldFraction+=exitBaseUnits?qty/exitBaseUnits:0;
   }
+  e.unitsAfter=units;e.positionAfter=units*avgCost/capital*100;e.realizedPnl=realized;
  }
- const last=data[data.length-1];
- accounting={realized,unrealized:units*(last.close-avgCost)*100,total:realized+units*(last.close-avgCost)*100,openPosition:position};
+ const last=data[data.length-1],unrealized=units*(last.close-avgCost);
+ accounting={capital,units,avgCost,realized,unrealized,total:realized+unrealized,openPosition:units*avgCost/capital*100};
  return ev;
 }
 function heikin(data){let po=null,pc=null;return data.map(r=>{const close=(r.open+r.high+r.low+r.close)/4,open=po==null?(r.open+r.close)/2:(po+pc)/2,high=Math.max(r.high,open,close),low=Math.min(r.low,open,close);po=open;pc=close;return{time:r.time,open,high,low,close}});}
 function cloudPrimitive(ts,ser,upperArr,lowerArr,states){let visible=true,req=null;const renderer={draw(target){if(!visible)return;target.useBitmapCoordinateSpace(({context, horizontalPixelRatio:hr,verticalPixelRatio:vr})=>{let prev=null;for(let i=0;i<ts.length;i++){const a=upperArr[i],b=lowerArr[i];if(a==null||b==null){prev=null;continue;}const x=chart.timeScale().timeToCoordinate(ts[i]),y1=ser.priceToCoordinate(a),y2=ser.priceToCoordinate(b);if(x==null||y1==null||y2==null){prev=null;continue;}if(prev){context.fillStyle=states[i]==="VERDE"?"rgba(34,197,94,.22)":states[i]==="ROSSO"?"rgba(239,68,68,.22)":"rgba(148,163,184,.16)";context.beginPath();context.moveTo(prev.x*hr,prev.y1*vr);context.lineTo(x*hr,y1*vr);context.lineTo(x*hr,y2*vr);context.lineTo(prev.x*hr,prev.y2*vr);context.closePath();context.fill();}prev={x,y1,y2};}});}},view={zOrder:()=>"bottom",renderer:()=>renderer};return{attached(p){req=p.requestUpdate;},detached(){req=null;},paneViews:()=>[view],updateAllViews(){},setVisible(v){visible=v;if(req)req();}};}
+
+function drawCanvas(id,draw){const c=$(id),w=c.clientWidth||600,h=parseInt(getComputedStyle(c).height)||300,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext("2d");ctx.scale(dpr,dpr);draw(ctx,w,h);}
+function loadRRG(data){fetch("data/prices/predictor/SWDA_MI.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Benchmark SWDA.MI non disponibile");return r.text();}).then(parseCSV).then(bench=>{const bm=new Map(bench.map(x=>[x.date,x.close])),aligned=data.filter(x=>bm.has(x.date));if(aligned.length<60)throw Error("Storico comune insufficiente per RRG");const ratios=aligned.map(x=>x.close/bm.get(x.date)),points=[];for(let i=40;i<ratios.length;i++){const avg=ratios.slice(i-39,i+1).reduce((a,b)=>a+b,0)/40;const rs=ratios[i]/avg*100;const prevAvg=ratios.slice(i-59,i-19).reduce((a,b)=>a+b,0)/40;const prev=ratios[i-20]/prevAvg*100;points.push({x:rs,y:100+(rs-prev)});}const recent=points.slice(-20);drawCanvas("rrg",(ctx,w,h)=>{ctx.clearRect(0,0,w,h);const pad=32,cx=w/2,cy=h/2;ctx.strokeStyle="#98a2b3";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(pad,cy);ctx.lineTo(w-pad,cy);ctx.moveTo(cx,pad);ctx.lineTo(cx,h-pad);ctx.stroke();ctx.setLineDash([]);const all=recent.concat([{x:100,y:100}]),minX=Math.min(95,...all.map(p=>p.x)),maxX=Math.max(105,...all.map(p=>p.x)),minY=Math.min(95,...all.map(p=>p.y)),maxY=Math.max(105,...all.map(p=>p.y));const sx=x=>pad+(x-minX)/(maxX-minX)*(w-2*pad),sy=y=>h-pad-(y-minY)/(maxY-minY)*(h-2*pad);ctx.fillStyle="#475467";ctx.font="11px system-ui";ctx.fillText("LAGGING",pad+4,pad+14);ctx.fillText("LEADING",w-pad-58,pad+14);ctx.fillText("WEAKENING",pad+4,h-8);ctx.fillText("IMPROVING",w-pad-70,h-8);ctx.strokeStyle="#2563eb";ctx.lineWidth=2;ctx.beginPath();recent.forEach((p,i)=>i?ctx.lineTo(sx(p.x),sy(p.y)):ctx.moveTo(sx(p.x),sy(p.y)));ctx.stroke();recent.forEach((p,i)=>{ctx.fillStyle=i===recent.length-1?"#c0392b":"#2563eb";ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),i===recent.length-1?5:2.5,0,Math.PI*2);ctx.fill();});});const p=recent[recent.length-1];$("rrgMeta").textContent="Ultimo punto: RS-Ratio "+p.x.toFixed(2)+" · RS-Momentum "+p.y.toFixed(2)+" · benchmark SWDA.MI · date allineate "+aligned.length;}).catch(e=>{$("rrgMeta").textContent="RRG non disponibile: "+e.message;});}
+function renderRenko(data){const tr=data.map((r,i)=>i?Math.max(r.high-r.low,Math.abs(r.high-data[i-1].close),Math.abs(r.low-data[i-1].close)):r.high-r.low);const bricks=[];let last=null;for(let i=14;i<data.length;i++){const atr=tr.slice(i-13,i+1).reduce((a,b)=>a+b,0)/14,box=Math.max(atr,.000001),close=data[i].close;if(last===null){last=close;continue;}let guard=0;while(close>=last+box&&guard++<20){bricks.push({open:last,close:last+box,up:true,date:data[i].date});last+=box;}guard=0;while(close<=last-box&&guard++<20){bricks.push({open:last,close:last-box,up:false,date:data[i].date});last-=box;}}const view=bricks.slice(-100);drawCanvas("renko",(ctx,w,h)=>{ctx.clearRect(0,0,w,h);if(!view.length){ctx.fillText("Storico Renko insufficiente",12,20);return;}const lo=Math.min(...view.map(b=>Math.min(b.open,b.close))),hi=Math.max(...view.map(b=>Math.max(b.open,b.close))),range=hi-lo||1,bw=Math.max(3,(w-20)/view.length-2);view.forEach((b,i)=>{const x=10+i*(w-20)/view.length,y=h-15-(Math.max(b.open,b.close)-lo)/range*(h-30),bh=Math.max(2,Math.abs(b.close-b.open)/range*(h-30));ctx.fillStyle=b.up?"#16803c":"#c0392b";ctx.fillRect(x,y,bw,bh);});});$("renkoMeta").textContent=view.length+" mattoni visualizzati · ampiezza ATR(14) · ultimo mattone "+(view.length?view[view.length-1].date:"—");}
+
 function render(data){
  const firstVisible=data.findIndex(x=>x.date>="2026-01-01");
  if(firstVisible<0)throw Error("Nessuna barra disponibile dal 01/01/2026.");
@@ -130,10 +139,10 @@ function render(data){
  $("last").textContent=last.close.toFixed(2)+" ("+(v>=0?"+":"")+v.toFixed(2)+"%)";
  $("state").textContent=cc.state;$("state").className=cc.state==="VERDE"?"green":cc.state==="ROSSO"?"red":"neutral";
  $("width").textContent=cc.width==null?"—":(cc.width*100).toFixed(3)+"%";
- const lastEvent=events[events.length-1];$("allocation").textContent=(lastEvent?lastEvent.allocation:0)+"%";
+ const lastEvent=events[events.length-1];$("allocation").textContent=accounting.openPosition.toFixed(2)+"%";
  const resultEl=$("result");resultEl.textContent=(accounting.total>=0?"+":"")+accounting.total.toFixed(2)+"%";resultEl.className=accounting.total>=0?"green":"red";
  $("meta").textContent="OHLC dal 01/01/2026 · "+visibleData.length.toLocaleString("it-IT")+" sedute visibili · warm-up KAMA dal "+data[0].date+" · ultima barra "+date+" · file "+file;
- $("health").innerHTML="<b>CONTROLLO SERIE</b> · "+(visibleData.length>=200?"Serie 2026 ampia":"Serie 2026 breve")+" · grafico/ledger "+visibleData[0].date+" → "+date+" · warm-up indicatori precedente incluso · "+events.filter(e=>e.kind==="BUY").length+" ingressi teorici · qualità dati: "+dataQualityLabel+" · prezzi importati da PredictorChatGPT.";
+ $("health").innerHTML="<b>CONTROLLO SERIE</b> · OHLC locali versionati nel repository KAMACLOUDELASTIC · "+(visibleData.length>=200?"Serie 2026 ampia":"Serie 2026 breve")+" · grafico/ledger "+visibleData[0].date+" → "+date+" · warm-up precedente incluso · "+events.length+" movimenti simulati · qualità dati: "+dataQualityLabel;
  chart=LightweightCharts.createChart($("chart"),{width:$("chart").clientWidth,height:$("chart").clientHeight,layout:{background:{color:"#fff"},textColor:"#344054"},grid:{vertLines:{color:"#f0f2f5"},horzLines:{color:"#f0f2f5"}},rightPriceScale:{borderColor:"#d0d5dd"},timeScale:{borderColor:"#d0d5dd",timeVisible:false},crosshair:{mode:1}});
  candle=chart.addCandlestickSeries({upColor:"#16803c",downColor:"#c0392b",borderVisible:false,wickUpColor:"#16803c",wickDownColor:"#c0392b"});
  candle.setData(heikin(visibleData));
@@ -155,9 +164,9 @@ function render(data){
  $("exitResearch").onchange=()=>{candle.setMarkers($("markers").checked?markers():[]);renderLedger();};
  $("widthToggle").onchange=()=>{$("widthChart").parentElement.style.display=$("widthToggle").checked?"block":"none";chart.applyOptions({height:$("chart").clientHeight});};
  $("fit").onclick=()=>{chart.timeScale().fitContent();widthChart.timeScale().fitContent();};
- function renderLedger(){const visibleEvents=events.slice();$("ledger").innerHTML=visibleEvents.slice().reverse().map(e=>{const s=data[e.signal],x=data[e.exec],isBuy=e.kind==="BUY",signed=(e.tranche>0?"+":"")+e.tranche+"%",exit=e.exitResult==null?"—":((e.exitResult>=0?"+":"")+e.exitResult.toFixed(2)+"%"),cum=e.realizedPnl==null?"—":((e.realizedPnl>=0?"+":"")+e.realizedPnl.toFixed(2)+"%");return"<tr><td>"+s.date+"</td><td>"+x.date+"</td><td class='"+(isBuy?"green":"red")+"'>"+(isBuy?"ACQUISTO":"VENDITA")+"</td><td>"+signed+"</td><td>"+x.open.toFixed(3)+"</td><td>"+e.allocation+"%</td><td class='"+(e.exitResult==null?"neutral":e.exitResult>=0?"green":"red")+"'>"+exit+"</td><td>"+cum+"</td></tr>";}).join("")||"<tr><td colspan='8'>Nessun evento rilevato dal 01/01/2026.</td></tr>";}
+ function renderLedger(){const money=n=>(n>=0?"+":"")+n.toFixed(2);$("ledger").innerHTML=events.slice().reverse().map(e=>{const s=data[e.signal],x=data[e.exec],buy=e.kind==="BUY",qty=e.quantity||0,pnl=e.realizedTrade||0;return"<tr><td>"+s.date+"</td><td>"+x.date+"</td><td class='"+(buy?"green":"red")+"'>"+(buy?"ACQUISTO":"VENDITA")+" · "+e.reason+"</td><td>"+(e.tranche>0?"+":"")+e.tranche+"%</td><td>"+x.open.toFixed(3)+"</td><td>"+qty.toFixed(5)+"</td><td>"+e.positionAfter.toFixed(2)+"%</td><td>"+(e.averageCost?e.averageCost.toFixed(3):"—")+"</td><td class='"+(pnl>=0?"green":"red")+"'>"+money(pnl)+"</td><td>"+money(e.realizedPnl)+"</td></tr>";}).join("")||"<tr><td colspan='10'>Nessun evento rilevato dal 01/01/2026.</td></tr>";$("realized").textContent=money(accounting.realized);$("unrealized").textContent=money(accounting.unrealized);$("units").textContent=accounting.units.toFixed(5);$("avgCost").textContent=accounting.avgCost?accounting.avgCost.toFixed(3):"—";}
  renderLedger();
- $("foot").textContent="Grafico e ledger dal 01/01/2026; le sedute precedenti sono usate esclusivamente per inizializzare gli indicatori. KAMA 5–95 (passo 5). Nuvola: minimo/massimo delle 19 KAMA; colore dal breadth delle pendenze logaritmiche a 5 sedute (soglia 60%, minimo 15 componenti). La tabella mostra sempre ingressi e uscite. Il risultato uscita confronta il prezzo di vendita con il costo medio ponderato delle tranche ancora contabilizzate; il P&L cumulato è espresso in punti percentuali del capitale iniziale. Il KPI Risultato simulato somma P&L realizzato e non realizzato della posizione residua, senza costi, interessi o fiscalità; non sostituisce il backtest di portafoglio. Le frecce rosse restano opzionali sul grafico. Il motore grafico è una visualizzazione locale e deve superare il test di parità con il master PredictorChatGPT.";
- new ResizeObserver(()=>{chart.applyOptions({width:$("chart").clientWidth});widthChart.applyOptions({width:$("widthChart").clientWidth});}).observe($("chart"));
+ $("foot").textContent="Grafico e ledger dal 01/01/2026; le sedute precedenti sono usate esclusivamente per inizializzare gli indicatori. KAMA 5–95 (passo 5). Nuvola: minimo/massimo delle 19 KAMA; colore dal breadth delle pendenze logaritmiche a 5 sedute (soglia 60%, minimo 15 componenti). La tabella mostra sempre ingressi e uscite. Il risultato uscita confronta il prezzo di vendita con il costo medio ponderato delle tranche ancora contabilizzate; il P&L cumulato è espresso in punti percentuali del capitale iniziale. Il KPI Risultato simulato somma P&L realizzato e non realizzato della posizione residua su capitale convenzionale di 10.000 unità, senza costi, interessi o fiscalità. Candele Heikin Ashi sono solo visuali; indicatori e contabilità usano OHLC reali. RRG confronta con SWDA.MI; Renko è visuale e usa ATR(14). Le uscite sono ricerca sperimentale, non ordini.";
+ new ResizeObserver(()=>{chart.applyOptions({width:$("chart").clientWidth});widthChart.applyOptions({width:$("widthChart").clientWidth});if(rows.length){loadRRG(rows);renderRenko(rows);}}).observe($("chart"));
 }
 </script></body></html>
