@@ -6,9 +6,9 @@ Split per ETF: primo 70% delle barre per warm-up, ultimo 30% come test. Il porta
 
 | Politica | ETF | CAGR medio | CAGR mediano | Rendimento totale medio | Drawdown medio | Esposizione media | Operazioni medie |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 29 | 7.41% | 6.59% | 24.46% | -12.44% | 48.76% | 73.1 |
-| Uscita totale al primo rosso | 29 | 7.88% | 7.38% | 25.80% | -13.78% | 50.20% | 67.2 |
-| 50% al primo rosso + 50% dopo 3 sedute rosse | 29 | 5.95% | 4.25% | 18.02% | -11.55% | 42.09% | 65.2 |
+| 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 29 | 7.41% | 6.59% | 24.50% | -12.44% | 48.76% | 73.0 |
+| Uscita totale al primo rosso | 29 | 7.89% | 7.38% | 25.87% | -13.78% | 50.20% | 67.2 |
+| 50% al primo rosso + 50% dopo 3 sedute rosse | 29 | 5.96% | 4.25% | 18.09% | -11.55% | 42.09% | 65.2 |
 
 ## Risultati per ETF
 
@@ -29,9 +29,9 @@ Split per ETF: primo 70% delle barre per warm-up, ultimo 30% come test. Il porta
 | HMCH.MI | 2024-08-05–2026-12-22 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 7.07% | 17.66% | -16.24% | 47.75% | 50 |
 | HMCH.MI | 2024-08-05–2026-12-22 | Uscita totale al primo rosso | 1.41% | 3.39% | -26.31% | 50.42% | 41 |
 | HMCH.MI | 2024-08-05–2026-12-22 | 50% al primo rosso + 50% dopo 3 sedute rosse | 4.03% | 9.86% | -21.57% | 32.08% | 45 |
-| IAPD.MI | 2021-04-20–2026-12-22 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 4.07% | 25.43% | -11.42% | 51.47% | 154 |
-| IAPD.MI | 2021-04-20–2026-12-22 | Uscita totale al primo rosso | 3.45% | 21.20% | -12.06% | 50.05% | 140 |
-| IAPD.MI | 2021-04-20–2026-12-22 | 50% al primo rosso + 50% dopo 3 sedute rosse | 2.32% | 13.89% | -13.99% | 41.30% | 142 |
+| IAPD.MI | 2021-04-20–2026-12-22 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 4.25% | 26.62% | -11.42% | 51.52% | 152 |
+| IAPD.MI | 2021-04-20–2026-12-22 | Uscita totale al primo rosso | 3.74% | 23.14% | -12.06% | 50.12% | 140 |
+| IAPD.MI | 2021-04-20–2026-12-22 | 50% al primo rosso + 50% dopo 3 sedute rosse | 2.60% | 15.70% | -13.99% | 41.37% | 142 |
 | IEMO.MI | 2023-08-11–2026-12-22 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 5.68% | 20.44% | -15.51% | 53.27% | 68 |
 | IEMO.MI | 2023-08-11–2026-12-22 | Uscita totale al primo rosso | 3.78% | 13.29% | -17.19% | 51.97% | 64 |
 | IEMO.MI | 2023-08-11–2026-12-22 | 50% al primo rosso + 50% dopo 3 sedute rosse | 0.25% | 0.85% | -15.98% | 45.44% | 63 |
@@ -53,9 +53,9 @@ Split per ETF: primo 70% delle barre per warm-up, ultimo 30% come test. Il porta
 | IWVL.MI | 2023-08-21–2026-12-22 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 7.32% | 26.61% | -10.96% | 52.04% | 64 |
 | IWVL.MI | 2023-08-21–2026-12-22 | Uscita totale al primo rosso | 8.08% | 29.59% | -10.96% | 52.04% | 67 |
 | IWVL.MI | 2023-08-21–2026-12-22 | 50% al primo rosso + 50% dopo 3 sedute rosse | 6.13% | 21.95% | -6.86% | 44.67% | 61 |
-| MCEU.PA | 2023-10-11–2026-12-22 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 8.87% | 31.24% | -12.57% | 53.52% | 53 |
-| MCEU.PA | 2023-10-11–2026-12-22 | Uscita totale al primo rosso | 9.44% | 33.45% | -6.99% | 51.90% | 50 |
-| MCEU.PA | 2023-10-11–2026-12-22 | 50% al primo rosso + 50% dopo 3 sedute rosse | 2.71% | 8.94% | -10.45% | 46.57% | 47 |
+| MCEU.PA | 2023-10-12–2026-12-23 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 8.87% | 31.24% | -12.57% | 53.52% | 53 |
+| MCEU.PA | 2023-10-12–2026-12-23 | Uscita totale al primo rosso | 9.50% | 33.66% | -6.99% | 51.96% | 50 |
+| MCEU.PA | 2023-10-12–2026-12-23 | 50% al primo rosso + 50% dopo 3 sedute rosse | 2.71% | 8.94% | -10.45% | 46.57% | 47 |
 | QCEU.MI | 2024-05-03–2026-12-22 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 3.46% | 9.39% | -8.01% | 48.27% | 53 |
 | QCEU.MI | 2024-05-03–2026-12-22 | Uscita totale al primo rosso | 4.33% | 11.84% | -8.01% | 50.68% | 52 |
 | QCEU.MI | 2024-05-03–2026-12-22 | 50% al primo rosso + 50% dopo 3 sedute rosse | 1.46% | 3.91% | -7.06% | 39.96% | 53 |

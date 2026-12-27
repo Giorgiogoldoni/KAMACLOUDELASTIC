@@ -5,9 +5,9 @@ Nessun costo, spread, imposta o dividendo incluso. Medie calcolate dando lo stes
 
 | Politica | ETF | CAGR medio | CAGR mediano | Rendimento totale medio | Drawdown medio | Esposizione media | Operazioni medie |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 34 | 5.54% | 5.49% | 69.78% | -19.02% | 49.13% | 212.6 |
-| Uscita totale al primo rosso | 34 | 6.27% | 5.96% | 84.37% | -19.56% | 51.08% | 192.9 |
-| 50% al primo rosso + 50% dopo 3 sedute rosse | 34 | 4.23% | 4.27% | 49.79% | -15.32% | 42.00% | 187.8 |
+| 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 34 | 5.55% | 5.49% | 69.83% | -19.02% | 49.13% | 212.6 |
+| Uscita totale al primo rosso | 34 | 6.27% | 5.96% | 84.46% | -19.56% | 51.08% | 192.9 |
+| 50% al primo rosso + 50% dopo 3 sedute rosse | 34 | 4.23% | 4.27% | 49.86% | -15.32% | 42.00% | 187.8 |
 
 ## Regole testate
 

@@ -347,7 +347,7 @@ IAPD.MI,full_red,2026-11-26,2026-11-27,red_contraction_entry_1_of_2,0.0,0.25,27.
 IAPD.MI,full_red,2026-11-27,2026-11-30,red_contraction_entry_2_of_2,0.25,0.5,27.61238538816467
 IAPD.MI,full_red,2026-12-03,2026-12-04,green_confirmation_add_50,0.5,1.0,28.202813942737908
 IAPD.MI,full_red,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,27.853477954790247
-IAPD.MI,full_red,2026-12-15,2026-12-16,red_full_exit,0.5,0.0,26.662778510305884
+IAPD.MI,full_red,2026-12-17,2026-12-22,red_full_exit,0.5,0.0,27.510000228881836
 IAPD.MI,full_red,2026-12-22,2026-12-23,red_contraction_entry_1_of_2,0.0,0.25,27.68000030517578
 IAPD.MI,half_then_confirm,2026-03-16,2026-03-17,red_contraction_entry_1_of_2,0.0,0.25,25.59063410447836
 IAPD.MI,half_then_confirm,2026-03-17,2026-03-18,red_contraction_entry_2_of_2,0.25,0.5,25.86754871581026
@@ -373,7 +373,7 @@ IAPD.MI,half_then_confirm,2026-11-23,2026-11-24,red_first_50,0.5,0.0,27.19908377
 IAPD.MI,half_then_confirm,2026-11-26,2026-11-27,red_contraction_entry_1_of_2,0.0,0.25,27.307331402382925
 IAPD.MI,half_then_confirm,2026-11-27,2026-11-30,red_persistence_exit_50,0.25,0.0,27.61238538816467
 IAPD.MI,half_then_confirm,2026-12-03,2026-12-04,green_confirmation_add_50,0.0,0.5,28.202813942737908
-IAPD.MI,half_then_confirm,2026-12-15,2026-12-16,red_first_50,0.5,0.0,26.662778510305884
+IAPD.MI,half_then_confirm,2026-12-17,2026-12-22,red_first_50,0.5,0.0,27.510000228881836
 IAPD.MI,half_then_confirm,2026-12-22,2026-12-23,red_contraction_entry_1_of_2,0.0,0.25,27.68000030517578
 IAPD.MI,25_25_50,2026-03-16,2026-03-17,red_contraction_entry_1_of_2,0.0,0.25,25.59063410447836
 IAPD.MI,25_25_50,2026-03-17,2026-03-18,red_contraction_entry_2_of_2,0.25,0.5,25.86754871581026
@@ -399,9 +399,7 @@ IAPD.MI,25_25_50,2026-11-26,2026-11-27,red_contraction_entry_1_of_2,0.0,0.25,27.
 IAPD.MI,25_25_50,2026-11-27,2026-11-30,red_contraction_entry_2_of_2,0.25,0.5,27.61238538816467
 IAPD.MI,25_25_50,2026-12-03,2026-12-04,green_confirmation_add_50,0.5,1.0,28.202813942737908
 IAPD.MI,25_25_50,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,27.853477954790247
-IAPD.MI,25_25_50,2026-12-15,2026-12-16,red_first_25,0.5,0.25,26.662778510305884
-IAPD.MI,25_25_50,2026-12-17,2026-12-22,red_persistence_exit_25,0.25,0.0,27.510000228881836
-IAPD.MI,25_25_50,2026-12-22,2026-12-23,red_contraction_entry_1_of_2,0.0,0.25,27.68000030517578
+IAPD.MI,25_25_50,2026-12-17,2026-12-22,red_first_25,0.5,0.25,27.510000228881836
 IEMO.MI,full_red,2026-02-18,2026-02-19,green_confirmation_add_50,0.0,0.5,15.607999801635742
 IEMO.MI,full_red,2026-03-09,2026-03-10,red_full_exit,0.5,0.0,14.946000099182129
 IEMO.MI,full_red,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,14.380000114440918

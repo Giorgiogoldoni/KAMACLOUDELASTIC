@@ -9,9 +9,9 @@ Cost-free exploratory comparison. Signals are formed at close and executed at ne
 ## Equal-weight ETF summary (descriptive, in-sample)
 
     variant  etfs mean_cagr median_cagr mean_total_return mean_max_drawdown mean_exposure mean_transactions
-  single_50    34     6.28%       5.83%            83.43%           -20.04%        51.43%             162.2
-three_equal    34     6.32%       5.89%            84.97%           -18.70%        51.08%             221.4
-     two_25    34     6.27%       5.96%            84.37%           -19.56%        51.08%             192.9
+  single_50    34     6.28%       5.83%            83.52%           -20.04%        51.43%             162.2
+three_equal    34     6.32%       5.89%            85.07%           -18.70%        51.08%             221.4
+     two_25    34     6.27%       5.96%            84.46%           -19.56%        51.08%             192.9
 
 ## Limits
 

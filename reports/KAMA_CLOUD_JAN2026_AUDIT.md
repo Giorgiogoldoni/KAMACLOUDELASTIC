@@ -2,15 +2,15 @@
 
 **Protocollo:** simulazione come se la data decisionale fosse il 01/01/2026. Tutti i prezzi fino al 31/12/2025 sono usati esclusivamente per il warm-up delle 19 KAMA. Ogni strategia parte con posizione zero alla prima seduta disponibile del 2026. Nessun segnale usa barre successive alla propria data.
 
-ETF analizzati: **34**. Periodo osservato: **2026-01-02 – 2026-12-22**. Esclusioni aggiuntive: **0**.
+ETF analizzati: **34**. Periodo osservato: **2026-01-02 – 2026-12-23**. Esclusioni aggiuntive: **0**.
 
 **Lettura:** rendimento e CAGR sono medie equal-weight dei singoli ETF, non il rendimento di un portafoglio. Le tre politiche condividono gli ingressi KAMA Cloud Elastic 2.0; cambia soltanto l'uscita.
 
 | Uscita | ETF | CAGR medio | CAGR mediano | Rendimento medio | DD medio | Esposizione | Operazioni medie |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 25% + 25% + saldo su pendenza/accelerazione | 34 | 6.45% | 6.71% | 6.24% | -8.58% | 42.78% | 20.1 |
-| Uscita totale al primo rosso | 34 | 6.59% | 6.44% | 6.37% | -9.11% | 43.92% | 18.1 |
-| 50% al primo rosso + saldo dopo 3 sedute rosse | 34 | 5.14% | 5.11% | 4.97% | -7.09% | 37.43% | 17.3 |
+| 25% + 25% + saldo su pendenza/accelerazione | 34 | 6.48% | 6.71% | 6.27% | -8.57% | 42.78% | 20.0 |
+| Uscita totale al primo rosso | 34 | 6.64% | 6.44% | 6.42% | -9.10% | 43.93% | 18.1 |
+| 50% al primo rosso + saldo dopo 3 sedute rosse | 34 | 5.19% | 5.11% | 5.02% | -7.08% | 37.43% | 17.3 |
 
 ## Risultati per ETF
 
@@ -31,9 +31,9 @@ ETF analizzati: **34**. Periodo osservato: **2026-01-02 – 2026-12-22**. Esclus
 | HMCH.MI | 2026-01-02 | 2026-12-22 | 25% + 25% + saldo su pendenza/accelerazione | -7.84% | -8.08% | -12.04% | 33.91% | 21 |
 | HMCH.MI | 2026-01-02 | 2026-12-22 | Uscita totale al primo rosso | -7.96% | -8.20% | -12.05% | 42.81% | 17 |
 | HMCH.MI | 2026-01-02 | 2026-12-22 | 50% al primo rosso + saldo dopo 3 sedute rosse | -3.69% | -3.81% | -7.82% | 12.45% | 19 |
-| IAPD.MI | 2026-01-02 | 2026-12-22 | 25% + 25% + saldo su pendenza/accelerazione | 2.18% | 2.25% | -4.09% | 44.43% | 27 |
-| IAPD.MI | 2026-01-02 | 2026-12-22 | Uscita totale al primo rosso | 0.53% | 0.54% | -4.02% | 45.75% | 26 |
-| IAPD.MI | 2026-01-02 | 2026-12-22 | 50% al primo rosso + saldo dopo 3 sedute rosse | -0.80% | -0.82% | -4.44% | 40.18% | 26 |
+| IAPD.MI | 2026-01-02 | 2026-12-22 | 25% + 25% + saldo su pendenza/accelerazione | 3.15% | 3.26% | -3.78% | 44.74% | 25 |
+| IAPD.MI | 2026-01-02 | 2026-12-22 | Uscita totale al primo rosso | 2.13% | 2.20% | -3.66% | 46.15% | 26 |
+| IAPD.MI | 2026-01-02 | 2026-12-22 | 50% al primo rosso + saldo dopo 3 sedute rosse | 0.78% | 0.81% | -4.08% | 40.59% | 26 |
 | IEMO.MI | 2026-01-02 | 2026-12-22 | 25% + 25% + saldo su pendenza/accelerazione | -0.90% | -0.92% | -6.91% | 44.23% | 17 |
 | IEMO.MI | 2026-01-02 | 2026-12-22 | Uscita totale al primo rosso | -1.01% | -1.04% | -7.53% | 42.31% | 12 |
 | IEMO.MI | 2026-01-02 | 2026-12-22 | 50% al primo rosso + saldo dopo 3 sedute rosse | -5.84% | -6.02% | -7.07% | 36.84% | 14 |
@@ -61,9 +61,9 @@ ETF analizzati: **34**. Periodo osservato: **2026-01-02 – 2026-12-22**. Esclus
 | IWVL.MI | 2026-01-02 | 2026-12-22 | 25% + 25% + saldo su pendenza/accelerazione | 10.26% | 10.60% | -8.56% | 50.61% | 17 |
 | IWVL.MI | 2026-01-02 | 2026-12-22 | Uscita totale al primo rosso | 6.85% | 7.08% | -10.96% | 49.70% | 19 |
 | IWVL.MI | 2026-01-02 | 2026-12-22 | 50% al primo rosso + saldo dopo 3 sedute rosse | 9.62% | 9.94% | -5.89% | 43.72% | 16 |
-| MCEU.PA | 2026-01-02 | 2026-12-22 | 25% + 25% + saldo su pendenza/accelerazione | -1.26% | -1.30% | -5.75% | 42.27% | 19 |
-| MCEU.PA | 2026-01-02 | 2026-12-22 | Uscita totale al primo rosso | -3.05% | -3.15% | -6.99% | 40.36% | 14 |
-| MCEU.PA | 2026-01-02 | 2026-12-22 | 50% al primo rosso + saldo dopo 3 sedute rosse | -8.24% | -8.49% | -8.92% | 34.34% | 14 |
+| MCEU.PA | 2026-01-02 | 2026-12-23 | 25% + 25% + saldo su pendenza/accelerazione | -1.26% | -1.30% | -5.75% | 42.10% | 19 |
+| MCEU.PA | 2026-01-02 | 2026-12-23 | Uscita totale al primo rosso | -2.90% | -2.98% | -6.99% | 40.40% | 14 |
+| MCEU.PA | 2026-01-02 | 2026-12-23 | 50% al primo rosso + saldo dopo 3 sedute rosse | -8.24% | -8.47% | -8.92% | 34.20% | 14 |
 | MEEQ.MI | 2026-01-02 | 2026-12-22 | 25% + 25% + saldo su pendenza/accelerazione | 7.26% | 7.50% | -4.77% | 49.19% | 17 |
 | MEEQ.MI | 2026-01-02 | 2026-12-22 | Uscita totale al primo rosso | 7.35% | 7.60% | -4.75% | 48.79% | 15 |
 | MEEQ.MI | 2026-01-02 | 2026-12-22 | 50% al primo rosso + saldo dopo 3 sedute rosse | 4.92% | 5.08% | -4.37% | 44.53% | 14 |
