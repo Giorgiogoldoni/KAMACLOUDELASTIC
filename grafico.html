@@ -89,7 +89,7 @@ function buildEntries(data,cl){
    if(exitStage===0){exitStage=1;greenNarrowCount=1;target=Math.max(0,position-exitBaseAllocation*.25);tranche=-25;reason="Primo indebolimento · vendita 25%";kind="SELL";}
    else if(exitStage===1){exitStage=2;greenNarrowCount=2;target=Math.max(0,position-exitBaseAllocation*.25);tranche=-25;reason="Seconda conferma · vendita 25%";kind="SELL";}
   }else if(position>0&&redTransition&&exitStage<3){
-   target=0;tranche=-Math.round(position*100);reason="Cambio di regime ROSSO · uscita finale";kind="SELL";exitStage=3;
+   target=0;tranche=-Math.round(position*100);reason="Cambio di regime ROSSO · uscita finale";kind="SELL";exitStage=3;redTranches=0;
   }else if(cl[i].state==="ROSSO"&&firstNarrow&&redTranches<2&&position<.5){
    redTranches++;target=Math.min(.5,position+.25);tranche=25;reason="Contrazione rossa · ingresso "+redTranches+"/2";
   }
