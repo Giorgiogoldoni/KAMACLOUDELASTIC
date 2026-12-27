@@ -53,7 +53,7 @@ def build_signals(frame: pd.DataFrame) -> pd.DataFrame:
     })
 
 
-def simulate(signals: pd.DataFrame, ticker: str, tranches: int):
+def simulate(signals: pd.DataFrame, ticker: str, tranches: int, start_date=None):
     if signals.empty or len(signals) < 3:
         return {}, pd.DataFrame()
     position = 0.0
@@ -121,7 +121,7 @@ def simulate(signals: pd.DataFrame, ticker: str, tranches: int):
         return {}, pd.DataFrame(events)
     r = pd.Series(returns, dtype=float)
     equity = (1 + r).cumprod()
-    years = max((pd.Timestamp(dates[-2]) - pd.Timestamp(dates[2])).days, 1) / 365.25
+    years = max((pd.Timestamp(dates[-2]) - pd.Timestamp(dates[start_i])).days, 1) / 365.25
     dd = equity / equity.cummax() - 1
     stats = {
         "ticker": ticker, "variant": next(k for k, v in VARIANTS.items() if v == tranches),
