@@ -23,11 +23,13 @@ jobs:
           pip install -e . pytest yfinance
       - name: Run prospective shadow monitor
         run: python scripts/run_prospective_shadow.py
+      - name: Build tranche-aware daily operations report
+        run: python scripts/daily_operations.py
       - name: Publish prices and shadow ledger
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/prices/predictor/ data/sources/predictor/data_coverage.csv reports/KAMA_CLOUD_SHADOW_MONITOR.md reports/KAMA_CLOUD_SHADOW_EVENTS.csv reports/KAMA_CLOUD_SHADOW_DAILY.csv
+          git add data/prices/predictor/ data/sources/predictor/data_coverage.csv reports/KAMA_CLOUD_SHADOW_MONITOR.md reports/KAMA_CLOUD_SHADOW_EVENTS.csv reports/KAMA_CLOUD_SHADOW_DAILY.csv reports/KAMA_CLOUD_DAILY_OPERATIONS.md reports/KAMA_CLOUD_DAILY_OPERATIONS.csv
           if git diff --cached --quiet; then
             echo "No shadow changes to publish."
           else
