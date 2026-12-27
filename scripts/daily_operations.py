@@ -101,7 +101,7 @@ th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{backgr
 <div class="metric"><b>{active_count}</b><span>ETF in posizione</span></div>
 <div class="metric"><b>{etf_count}</b><span>ETF elaborati</span></div></div></header>
 <main>
-<section class="panel"><div class="panel-head"><div><h2>Registro operazioni</h2><div class="hint">Ordine cronologico · dalla prima operazione alla più recente · esecuzione alla seduta successiva</div></div></div>
+<section class="panel"><div class="panel-head"><div><h2>Registro operazioni</h2><div class="hint">Dalla più recente alla più vecchia · esecuzione alla seduta successiva</div></div></div>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>Data esecuzione</th><th>ETF</th><th>Azione</th><th>Tranche</th><th>Posizione dopo</th><th>Prezzo</th><th>Dati</th></tr></thead><tbody>{''.join(op_rows)}</tbody></table></div></section>
 <aside class="panel side"><div class="panel-head"><div><h2>Composizione più recente</h2><div class="hint">Posizioni ancora aperte · aggiornamento {escape(latest_date)}</div></div></div>
 <div class="summary"><strong>{active_count} ETF</strong><span>Posizioni attive · somma delle percentuali per singolo ETF: {active_weight:.0f}%</span></div>
@@ -172,7 +172,7 @@ def main() -> None:
                 "causale": reason,
             })
 
-    operations.sort(key=lambda x: (x["data_esecuzione"], x["data_segnale"], x["ticker"]))
+    operations.sort(key=lambda x: (x["data_esecuzione"], x["data_segnale"], x["ticker"]), reverse=True)
     holdings.sort(key=lambda x: (-x["posizione_pct"], x["ticker"]))
     latest_date = max(latest_dates, default="NON DISPONIBILE")
 
@@ -205,7 +205,7 @@ def main() -> None:
         )
     lines += [
         "",
-        "## Registro operazioni — ordine cronologico",
+        "## Registro operazioni — dalla più recente alla più vecchia",
         "",
         "| Data esecuzione | Data segnale | ETF | Azione | Tranche | Posizione prima → dopo | Prezzo |",
         "|---|---|---|---|---:|---:|---:|",
