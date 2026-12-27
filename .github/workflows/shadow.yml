@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: kama-cloud-elastic-shadow
+  group: kama-cloud-elastic-publish
   cancel-in-progress: false
 jobs:
   shadow:
