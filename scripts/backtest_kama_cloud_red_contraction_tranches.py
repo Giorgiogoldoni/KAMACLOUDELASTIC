@@ -62,7 +62,10 @@ def simulate(signals: pd.DataFrame, ticker: str, tranches: int, start_date=None)
     contraction_sell_used = False
     returns, positions, events = [], [], []
     dates = list(signals.index)
-    for i in range(2, len(signals) - 1):
+    start_i = 2 if start_date is None else max(2, int(pd.Index(dates).searchsorted(pd.Timestamp(start_date), side="left")))
+    if start_i >= len(signals) - 1:
+        return {}, pd.DataFrame()
+    for i in range(start_i, len(signals) - 1):
         row = signals.iloc[i]
         old = position
         reason = None
