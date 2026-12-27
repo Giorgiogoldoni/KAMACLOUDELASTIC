@@ -55,6 +55,8 @@ Il motore KAMA e lo script di confronto ingressi sono stati replicati dal master
 Il workflow `KAMA Cloud Elastic prospective shadow` aggiorna le serie OHLCV ammesse da Yahoo Finance nei giorni feriali e registra gli eventi e gli snapshot delle tre politiche di uscita congelate. Non invia ordini e non promuove una regola.
 
 - [Monitor shadow](reports/KAMA_CLOUD_SHADOW_MONITOR.md)
+- [Riepilogo operativo giornaliero con tranche e posizione cumulata/residua](reports/KAMA_CLOUD_DAILY_OPERATIONS.md)
+- [Registro CSV delle operazioni giornaliere](reports/KAMA_CLOUD_DAILY_OPERATIONS.csv)
 - [Registro giornaliero per ETF e politica](reports/KAMA_CLOUD_SHADOW_DAILY.csv)
 - [Registro eventi di esecuzione simulata](reports/KAMA_CLOUD_SHADOW_EVENTS.csv)
 
