@@ -33,9 +33,9 @@ LABELS = {
 }
 
 
-def refresh_prices() -> tuple[list[Path], list[str]]:
+def refresh_prices() -> tuple[list[Path], list[str], list[str]]:
     coverage = pd.read_csv(COVERAGE)
-    refreshed, errors = [], []
+    refreshed, advanced, errors = [], [], []
     eligible = coverage[coverage["status"].isin(["downloaded", "downloaded_with_gaps"])]
     for row in eligible.itertuples(index=False):
         ticker = str(row.yahoo_symbol)
@@ -45,6 +45,7 @@ def refresh_prices() -> tuple[list[Path], list[str]]:
             continue
         try:
             old = pd.read_csv(path, parse_dates=["Date"])
+            old_last = pd.to_datetime(old["Date"]).max().date()
             new = yf.download(ticker, period="10d", interval="1d", auto_adjust=False,
                               actions=False, progress=False, threads=False,
                               multi_level_index=False)
@@ -65,8 +66,11 @@ def refresh_prices() -> tuple[list[Path], list[str]]:
             new["Date"] = pd.to_datetime(new["Date"]).dt.tz_localize(None)
             merged = pd.concat([old, new], ignore_index=True)
             merged = merged.drop_duplicates("Date", keep="last").sort_values("Date")
+            merged_last = pd.to_datetime(merged["Date"]).max().date()
             merged.to_csv(path, index=False)
             refreshed.append(path)
+            if merged_last > old_last:
+                advanced.append(ticker)
             mask = coverage["yahoo_symbol"].eq(ticker)
             coverage.loc[mask, "bars"] = len(merged)
             coverage.loc[mask, "first_date"] = merged["Date"].min().date().isoformat()
@@ -74,12 +78,12 @@ def refresh_prices() -> tuple[list[Path], list[str]]:
         except Exception as exc:
             errors.append(f"{ticker}: {type(exc).__name__}: {exc}")
     coverage.to_csv(COVERAGE, index=False)
-    return refreshed, errors
+    return refreshed, advanced, errors
 
 
 def main() -> None:
     REPORTS.mkdir(parents=True, exist_ok=True)
-    refreshed, errors = refresh_prices()
+    refreshed, advanced, errors = refresh_prices()
     paths = eligible_price_paths(PRICES, COVERAGE)
     event_path = REPORTS / "KAMA_CLOUD_SHADOW_EVENTS.csv"
     daily_path = REPORTS / "KAMA_CLOUD_SHADOW_DAILY.csv"
@@ -149,12 +153,36 @@ def main() -> None:
         "# KAMA Cloud Elastic 2.0 — monitor prospettico shadow", "",
         f"- Esecuzione UTC: {run_time}",
         f"- Ultima seduta presente nei dati: **{latest_day}**",
-        f"- Serie aggiornate dal provider in questa esecuzione: **{len(refreshed)}**",
-        f"- Serie con snapshot valido sull'ultima seduta: **{latest_close_count}**",
+        f"- File OHLCV riscritti dopo il controllo provider: **{len(refreshed)}**",
+        f"- Serie con una nuova data prezzo rispetto allo storico precedente: **{len(advanced)}**",
+        f"- Serie con snapshot valido sull'ultima seduta disponibile nell'universo: **{latest_close_count}**",
         f"- Eventi shadow storici registrati: **{len(old_events)}**",
         f"- Nuovi eventi registrati in questa esecuzione: **{len(new_events)}**",
+        "", "## Ultima data disponibile per ETF", "",
+        "| ETF | Ultimo prezzo nel CSV | Ultimo segnale calcolato | Ultima seduta eseguibile nel test | Stato qualità |",
+        "|---|---|---|---|---|",
         "", "## Regole congelate", "",
     ]
+    coverage_now = pd.read_csv(COVERAGE).fillna("")
+    snapshot_by_ticker = {}
+    for snap in snapshots:
+        snapshot_by_ticker[snap["ticker"]] = snap
+    table_lines = []
+    for cov in coverage_now.itertuples(index=False):
+        ticker = str(cov.yahoo_symbol)
+        snap = snapshot_by_ticker.get(ticker)
+        if snap:
+            signal_date = snap["signal_date"]
+            execution_date = snap["data_through"]
+        else:
+            signal_date = "—"
+            execution_date = "—"
+        table_lines.append(
+            f"| {ticker} | {cov.last_date or '—'} | {signal_date} | {execution_date} | "
+            f"{cov.quality_status or cov.status} |"
+        )
+    header_end = lines.index("|---|---|---|---|---|") + 1
+    lines[header_end:header_end] = table_lines
     lines.extend(f"- **{p}**: {LABELS[p]}" for p in POLICIES)
     lines += [
         "", "## Problemi di aggiornamento", "",
