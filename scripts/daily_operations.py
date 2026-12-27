@@ -48,7 +48,7 @@ def main() -> None:
             skipped.append(ticker)
             continue
 
-        stats, events = simulate(signals, ticker, VARIANT)
+        stats, events = simulate(signals, ticker, VARIANT, start_date="2026-01-01")
         if stats is None:
             skipped.append(ticker)
             continue
@@ -162,7 +162,7 @@ def main() -> None:
         "## Limiti",
         "",
         "Questo è un riepilogo di ricerca simulata, non un registro di ordini reali né una raccomandazione. "
-        "Le posizioni sono ricostruite dal primo dato storico disponibile per ciascun ETF; "
+        "Le posizioni sono ricostruite dal 01/01/2026, usando lo storico precedente soltanto per il warm-up degli indicatori; "
         "non vanno confuse con il registro shadow delle politiche alternative. "
         "Dati mancanti o non idonei non vengono sostituiti con stime.",
         "",
