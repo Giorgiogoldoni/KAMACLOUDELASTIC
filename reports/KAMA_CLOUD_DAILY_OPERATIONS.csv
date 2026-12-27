@@ -1,0 +1,35 @@
+ticker,azione,data_segnale,data_esecuzione,tranche_pct,posizione_cumulata_residua_pct,prezzo_esecuzione,ultimo_close,data_ultimo_close,ultimo_movimento_storico,data_ultimo_movimento,qualita_dati,nota
+CIBR.MI,MANTIENI,,,0.0000,50.0000,,69.4500,2026-12-23,green_contraction_sell_50,2026-12-11,pass,nessun nuovo evento nelle ultime due sedute decisionali
+CSPXJ.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,25.0000,213.8700,214.4000,2026-12-23,red_contraction_tranche_1_of_2,2026-12-23,pass,red_contraction_tranche_1_of_2
+CSSPX.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,741.4500,742.8700,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,pass,red_contraction_tranche_2_of_2
+EIMI.MI,ACQUISTA,2026-12-17,2026-12-22,25.0000,50.0000,44.1150,44.1750,2026-12-23,red_contraction_tranche_2_of_2,2026-12-22,pass,red_contraction_tranche_2_of_2
+HMCH.MI,MANTIENI,,,0.0000,50.0000,,6.1150,2026-12-23,red_contraction_tranche_2_of_2,2026-11-25,pass,nessun nuovo evento nelle ultime due sedute decisionali
+IAPD.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,25.0000,27.6800,27.7200,2026-12-23,red_contraction_tranche_1_of_2,2026-12-23,pass,red_contraction_tranche_1_of_2
+IEMO.MI,MANTIENI,,,0.0000,50.0000,,15.4220,2026-12-23,red_contraction_tranche_2_of_2,2026-11-27,warning_gaps,nessun nuovo evento nelle ultime due sedute decisionali
+IEQU.MI,MANTIENI,,,0.0000,50.0000,,12.7500,2026-12-23,green_contraction_sell_50,2026-12-09,warning_gaps,nessun nuovo evento nelle ultime due sedute decisionali
+IEVL.MI,VENDI,2026-12-17,2026-12-22,50.0000,0.0000,13.9080,14.0680,2026-12-23,red_confirmation_exit,2026-12-22,warning_gaps,red_confirmation_exit
+IEWQ.MI,ACQUISTA,2026-12-17,2026-12-22,25.0000,25.0000,7.2810,7.2720,2026-12-23,red_contraction_tranche_1_of_2,2026-12-22,pass,red_contraction_tranche_1_of_2
+INRG.MI,MANTIENI,,,0.0000,50.0000,,7.9100,2026-12-23,red_contraction_tranche_2_of_2,2026-07-13,pass,nessun nuovo evento nelle ultime due sedute decisionali
+ISAC.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,108.9400,109.1400,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,pass,red_contraction_tranche_2_of_2
+IWMO.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,94.1100,94.4300,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,warning_gaps,red_contraction_tranche_2_of_2
+IWQU.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,80.7600,80.9700,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,warning_gaps,red_contraction_tranche_2_of_2
+IWVL.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,70.4100,70.4600,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,warning_gaps,red_contraction_tranche_2_of_2
+MCEU.PA,MANTIENI,,,0.0000,50.0000,,147.2200,2026-12-24,red_contraction_tranche_2_of_2,2026-11-25,pass,nessun nuovo evento nelle ultime due sedute decisionali
+MEEQ.MI,MANTIENI,,,0.0000,50.0000,,19.8520,2026-12-23,green_contraction_sell_50,2026-12-09,pass,nessun nuovo evento nelle ultime due sedute decisionali
+MWEQ.MI,ACQUISTA,2026-12-22,2026-12-23,50.0000,100.0000,6.2780,6.3010,2026-12-23,green_confirmation_add_50,2026-12-23,pass,green_confirmation_add_50
+QCEU.MI,MANTIENI,,,0.0000,50.0000,,130.2800,2026-12-23,green_contraction_sell_50,2026-12-09,pass,nessun nuovo evento nelle ultime due sedute decisionali
+QDVA.DE,FUORI POSIZIONE,,,0.0000,0.0000,,17.3720,2026-12-23,red_confirmation_exit,2026-12-14,pass,nessun nuovo evento nelle ultime due sedute decisionali
+QDVB.DE,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,17.0480,17.0720,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,pass,red_contraction_tranche_2_of_2
+QDVE.DE,MANTIENI,,,0.0000,50.0000,,42.4650,2026-12-23,red_contraction_tranche_2_of_2,2026-11-12,pass,nessun nuovo evento nelle ultime due sedute decisionali
+QDVI.DE,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,16.5020,16.4960,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,pass,red_contraction_tranche_2_of_2
+RBOT.MI,MANTIENI,,,0.0000,50.0000,,17.1360,2026-12-23,red_contraction_tranche_2_of_2,2026-11-13,pass,nessun nuovo evento nelle ultime due sedute decisionali
+SEME.MI,MANTIENI,,,0.0000,50.0000,,14.5320,2026-12-23,red_contraction_tranche_2_of_2,2026-10-28,pass,nessun nuovo evento nelle ultime due sedute decisionali
+SJPA.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,72.5800,72.5600,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,pass,red_contraction_tranche_2_of_2
+SMEA.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,25.0000,106.8400,107.3400,2026-12-23,red_contraction_tranche_1_of_2,2026-12-23,warning_gaps,red_contraction_tranche_1_of_2
+SWDA.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,130.9600,131.2800,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,pass,red_contraction_tranche_2_of_2
+VCEU.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,25.0000,485.2500,485.3000,2026-12-23,red_contraction_tranche_1_of_2,2026-12-23,pass,red_contraction_tranche_1_of_2
+WELE.MI,MANTIENI,,,0.0000,50.0000,,15.1100,2026-12-23,green_contraction_sell_50,2026-12-08,pass,nessun nuovo evento nelle ultime due sedute decisionali
+XAIX.MI,FUORI POSIZIONE,,,0.0000,0.0000,,210.6300,2026-12-23,red_confirmation_exit,2026-12-11,pass,nessun nuovo evento nelle ultime due sedute decisionali
+XDEM.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,79.2100,79.4800,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,warning_gaps,red_contraction_tranche_2_of_2
+XDEV.MI,ACQUISTA,2026-12-22,2026-12-23,25.0000,50.0000,72.9800,73.0300,2026-12-23,red_contraction_tranche_2_of_2,2026-12-23,warning_gaps,red_contraction_tranche_2_of_2
+XDWH.MI,MANTIENI,,,0.0000,50.0000,,62.0000,2026-12-23,green_confirmation_add_50,2026-09-21,warning_gaps,nessun nuovo evento nelle ultime due sedute decisionali
