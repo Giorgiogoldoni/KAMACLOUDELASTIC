@@ -3,6 +3,7 @@ from __future__ import annotations
 """Build the chronological KAMA Cloud Elastic ledger and latest position panel."""
 
 from html import escape
+from urllib.parse import quote
 from pathlib import Path
 import pandas as pd
 
@@ -27,6 +28,12 @@ REASON_LABELS = {
 }
 
 
+def ticker_link(ticker: str) -> str:
+    safe = escape(ticker)
+    href = quote(ticker, safe="")
+    return f'<a class="ticker-link" href="../grafico.html?t={href}">{safe}</a>'
+
+
 def pct(value: float) -> str:
     return f"{value * 100:.0f}%"
 
@@ -44,7 +51,7 @@ def build_html(operations: list[dict], holdings: list[dict], latest_date: str,
         op_rows.append(
             f'<tr><td class="muted">{i}</td>'
             f'<td><strong>{escape(op["data_esecuzione"])}</strong><small>Segnale {escape(op["data_segnale"])}</small></td>'
-            f'<td><strong>{escape(op["ticker"])}</strong></td>'
+            f'<td>{ticker_link(op["ticker"])}</td>'
             f'<td><span class="pill {cls}">{action}</span></td>'
             f'<td>{op["tranche_pct"]:.0f}%</td>'
             f'<td><strong>{op["posizione_dopo_pct"]:.0f}%</strong>'
@@ -56,7 +63,7 @@ def build_html(operations: list[dict], holdings: list[dict], latest_date: str,
     holding_rows = []
     for h in holdings:
         holding_rows.append(
-            f'<tr><td><strong>{escape(h["ticker"])}</strong></td>'
+            f'<tr><td>{ticker_link(h["ticker"])}</td>'
             f'<td class="weight">{h["posizione_pct"]:.0f}%</td>'
             f'<td class="num">{euro(h["ultimo_close"])}</td>'
             f'<td>{escape(h["data_ultimo_close"])}</td>'
@@ -87,6 +94,7 @@ h2{{font-size:16px;margin:0}}.hint{{color:var(--muted);font-size:11px;margin-top
 th{{position:sticky;top:0;background:#f9fafb;color:#475467;font-size:10px;text-transform:uppercase;letter-spacing:.04em;text-align:left;z-index:1}}
 th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{background:#fafcff}}td small{{display:block;color:var(--muted);font-size:10px;margin-top:2px}}
 .pill{{display:inline-block;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:.02em}}.buy{{color:var(--green);background:var(--greenbg)}}.sell{{color:var(--red);background:var(--redbg)}}
+.ticker-link{{color:var(--blue);font-weight:750;text-decoration:none}}.ticker-link:hover{{text-decoration:underline}}
 .num{{font-variant-numeric:tabular-nums;text-align:right}}.weight{{font-weight:750;color:var(--blue);font-size:14px}}.muted{{color:#98a2b3}}
 .quality{{font-size:10px;color:#475467;background:#f2f4f7;border-radius:5px;padding:3px 6px}}.quality.pass{{color:var(--green);background:var(--greenbg)}}.quality.warning_gaps{{color:#93370d;background:#fffaeb}}
 .side{{position:sticky;top:12px}}.summary{{padding:14px 16px;background:#fbfcfe;border-bottom:1px solid var(--line)}}.summary strong{{font-size:22px}}.summary span{{display:block;color:var(--muted);font-size:11px}}
