@@ -121,6 +121,14 @@ th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{backgr
 <div class="metric"><b>{len(operations)}</b><span>Operazioni registrate</span></div>
 <div class="metric"><b>{active_count}</b><span>ETF in posizione</span></div>
 <div class="metric"><b>{etf_count}</b><span>ETF elaborati</span></div></div></header>
+<section class="ranking">
+<section class="panel"><div class="panel-head"><div><h2>🏆 I 3 migliori ETF</h2><div class="hint">Rendimento totale simulato · dal 01/01/2026</div></div></div>
+<table><thead><tr><th>#</th><th>ETF</th><th class="num">Rendimento</th></tr></thead><tbody>{best_rows}</tbody></table>
+<div class="ranking-note">Classifica calcolata sul rendimento cumulato della strategia KAMA Cloud Elastic 2.0. I ticker aprono il grafico.</div></section>
+<section class="panel"><div class="panel-head"><div><h2>⚠️ I 3 peggiori / meno performanti</h2><div class="hint">Dalla perdita maggiore al rendimento più basso · dal 01/01/2026</div></div></div>
+<table><thead><tr><th>#</th><th>ETF</th><th class="num">Rendimento</th></tr></thead><tbody>{worst_rows}</tbody></table>
+<div class="ranking-note">Se gli ETF sono tutti in guadagno, sono mostrati quelli che hanno guadagnato meno.</div></section>
+</section>
 <main>
 <section class="panel"><div class="panel-head"><div><h2>Registro operazioni</h2><div class="hint">Dalla più recente alla più vecchia · esecuzione alla seduta successiva</div></div></div>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>Data esecuzione</th><th>ETF</th><th>Azione</th><th>Tranche</th><th>Posizione dopo</th><th>Prezzo</th><th>Dati</th></tr></thead><tbody>{''.join(op_rows)}</tbody></table></div></section>
