@@ -42,7 +42,7 @@ def euro(value: float) -> str:
     return f"€ {value:,.4f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def build_html(operations: list[dict], holdings: list[dict], latest_date: str,
+def build_html(operations: list[dict], holdings: list[dict], rankings: list[dict], latest_date: str,
                etf_count: int, skipped: list[str]) -> str:
     op_rows = []
     for i, op in enumerate(operations, 1):
@@ -75,6 +75,19 @@ def build_html(operations: list[dict], holdings: list[dict], latest_date: str,
     if not holding_rows:
         holding_rows.append('<tr><td colspan="5" class="empty">Nessuna posizione aperta alla data disponibile.</td></tr>')
 
+    best_rows = "".join(
+        f'<tr><td>{i}</td><td>{ticker_link(item["ticker"])}</td>'
+        f'<td class="num positive">+{item["rendimento_pct"]:.2f}%</td></tr>'
+        for i, item in enumerate(rankings[:3], 1)
+    ) or '<tr><td colspan="3" class="empty">Dati non sufficienti</td></tr>'
+    worst_items = sorted(rankings, key=lambda x: (x["rendimento_pct"], x["ticker"]))[:3]
+    worst_rows = "".join(
+        f'<tr><td>{i}</td><td>{ticker_link(item["ticker"])}</td>'
+        f'<td class="num {"negative" if item["rendimento_pct"] < 0 else "neutral"}">'
+        f'{item["rendimento_pct"]:+.2f}%</td></tr>'
+        for i, item in enumerate(worst_items, 1)
+    ) or '<tr><td colspan="3" class="empty">Dati non sufficienti</td></tr>'
+
     active_count = len(holdings)
     active_weight = sum(h["posizione_pct"] for h in holdings)
     return f"""<!doctype html>
@@ -99,9 +112,9 @@ th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{backgr
 .quality{{font-size:10px;color:#475467;background:#f2f4f7;border-radius:5px;padding:3px 6px}}.quality.pass{{color:var(--green);background:var(--greenbg)}}.quality.warning_gaps{{color:#93370d;background:#fffaeb}}
 .side{{position:sticky;top:12px}}.summary{{padding:14px 16px;background:#fbfcfe;border-bottom:1px solid var(--line)}}.summary strong{{font-size:22px}}.summary span{{display:block;color:var(--muted);font-size:11px}}
 .note{{padding:13px 15px;color:#475467;font-size:11px;line-height:1.5;background:#fffaeb;border-top:1px solid #fedf89}}
-.empty{{text-align:center;color:var(--muted);padding:24px}}footer{{max-width:1500px;margin:0 auto;padding:0 16px 26px;color:var(--muted);font-size:11px}}
+.ranking{{max-width:1500px;margin:16px auto 0;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}}.ranking .panel{{min-width:0}}.ranking table{{white-space:nowrap}}.positive{{color:var(--green);font-weight:800}}.negative{{color:var(--red);font-weight:800}}.neutral{{color:#475467;font-weight:800}}.ranking-note{{padding:10px 14px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}}\n.empty{{text-align:center;color:var(--muted);padding:24px}}footer{{max-width:1500px;margin:0 auto;padding:0 16px 26px;color:var(--muted);font-size:11px}}
 .links a{{color:var(--blue);text-decoration:none;font-weight:650;margin-right:15px}}
-@media(max-width:900px){{main{{grid-template-columns:1fr}}.side{{position:static}}.table-wrap{{max-height:none}}header{{padding:18px}}h1{{font-size:21px}}}}
+@media(max-width:900px){{main{{grid-template-columns:1fr}}.ranking{{grid-template-columns:1fr}}.side{{position:static}}.table-wrap{{max-height:none}}header{{padding:18px}}h1{{font-size:21px}}}}
 </style></head><body>
 <header><h1>KAMA Cloud Elastic</h1><div class="sub">Registro cronologico delle operazioni · modello ufficiale 25% + 25% / conferma verde +50%</div>
 <div class="metrics"><div class="metric"><b>{escape(latest_date)}</b><span>Ultima data prezzi</span></div>
@@ -129,6 +142,7 @@ def main() -> None:
     holdings: list[dict] = []
     skipped: list[str] = []
     latest_dates: list[str] = []
+    rankings: list[dict] = []
 
     for path in eligible:
         ticker = path.stem.replace("_", ".")
@@ -145,6 +159,7 @@ def main() -> None:
         if not stats:
             skipped.append(ticker)
             continue
+        rankings.append({"ticker": ticker, "rendimento_pct": float(stats["total_return"]) * 100.0})
 
         last_close_date = pd.Timestamp(signals.index[-1]).date().isoformat()
         latest_dates.append(last_close_date)
@@ -182,6 +197,7 @@ def main() -> None:
 
     operations.sort(key=lambda x: (x["data_esecuzione"], x["data_segnale"], x["ticker"]), reverse=True)
     holdings.sort(key=lambda x: (-x["posizione_pct"], x["ticker"]))
+    rankings.sort(key=lambda x: (-x["rendimento_pct"], x["ticker"]))
     latest_date = max(latest_dates, default="NON DISPONIBILE")
 
     columns = [
@@ -191,7 +207,7 @@ def main() -> None:
     ]
     pd.DataFrame(operations, columns=columns).to_csv(CSV_PATH, index=False, float_format="%.4f")
 
-    html = build_html(operations, holdings, latest_date, len(latest_dates), sorted(skipped))
+    html = build_html(operations, holdings, rankings, latest_date, len(latest_dates), sorted(skipped))
     HTML_PATH.write_text(html, encoding="utf-8")
 
     lines = [
@@ -200,6 +216,26 @@ def main() -> None:
         f"- Ultima data prezzi: **{latest_date}**",
         f"- Operazioni registrate dal 01/01/2026: **{len(operations)}**",
         f"- ETF con posizione aperta: **{len(holdings)}**",
+        "",
+        "## I 3 migliori ETF — rendimento totale simulato",
+        "",
+        "| Posizione | ETF | Rendimento |",
+        "|---:|---|---:|",
+    ]
+    for i, item in enumerate(rankings[:3], 1):
+        lines.append(f'| {i} | {item["ticker"]} | {item["rendimento_pct"]:+.2f}% |')
+    lines += [
+        "",
+        "## I 3 peggiori / meno performanti",
+        "",
+        "| Posizione | ETF | Rendimento |",
+        "|---:|---|---:|",
+    ]
+    for i, item in enumerate(sorted(rankings, key=lambda x: (x["rendimento_pct"], x["ticker"]))[:3], 1):
+        lines.append(f'| {i} | {item["ticker"]} | {item["rendimento_pct"]:+.2f}% |')
+    lines += [
+        "",
+        "Classifica basata sul rendimento totale cumulato della simulazione KAMA Cloud Elastic 2.0 dal 01/01/2026, con prezzi e segnali del medesimo motore del registro. Nessun costo incluso.",
         "",
         "## Composizione più recente",
         "",
