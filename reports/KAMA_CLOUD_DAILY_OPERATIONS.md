@@ -4,6 +4,24 @@
 - Operazioni registrate dal 01/01/2026: **617**
 - ETF con posizione aperta: **31**
 
+## I 3 migliori ETF — rendimento totale simulato
+
+| Posizione | ETF | Rendimento |
+|---:|---|---:|
+| 1 | CIBR.MI | +32.98% |
+| 2 | SEME.MI | +27.88% |
+| 3 | QDVI.DE | +11.90% |
+
+## I 3 peggiori / meno performanti
+
+| Posizione | ETF | Rendimento |
+|---:|---|---:|
+| 1 | HMCH.MI | -7.96% |
+| 2 | CSPXJ.MI | -3.65% |
+| 3 | MCEU.PA | -2.90% |
+
+Classifica basata sul rendimento totale cumulato della simulazione KAMA Cloud Elastic 2.0 dal 01/01/2026, con prezzi e segnali del medesimo motore del registro. Nessun costo incluso.
+
 ## Composizione più recente
 
 | ETF | Posizione | Ultimo close | Data prezzo | Qualità |
