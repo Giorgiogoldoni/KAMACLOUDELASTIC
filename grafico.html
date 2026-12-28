@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;p
 @media(max-width:600px){.p{padding:10px 12px}#chart{height:410px}.price{font-size:22px}}
 </style></head><body>
 <div class="p top"><a class="btn" href="index.html">← Elenco ETF</a><a class="btn" id="tv" target="_blank" rel="noopener">TradingView</a><span class="sub">KAMA CLOUD ELASTIC 2.0 · grafico per ticker</span></div>
-<div class="p" style="padding-top:0"><h1 id="title">Caricamento…</h1><div class="sub" id="meta">Lettura serie storica OHLC</div><div class="status" id="health">Verifica dati in corso…</div></div>
+<div class="p" style="padding-top:0"><h1><a id="tickerLink" href="#" style="color:inherit;text-decoration:underline;text-decoration-color:#d0d5dd;text-underline-offset:3px"><span id="title">Caricamento…</span></a></h1><div class="sub" id="meta">Lettura serie storica OHLC</div><div class="status" id="health">Verifica dati in corso…</div></div>
 <div class="p kpis"><div class="kpi"><span class="sub">Ultima chiusura</span><b id="last">—</b></div><div class="kpi"><span class="sub">Nuvola</span><b id="state">—</b></div><div class="kpi"><span class="sub">Larghezza</span><b id="width">—</b></div><div class="kpi"><span class="sub">Posizione teorica</span><b id="allocation">0%</b></div><div class="kpi"><span class="sub">Risultato simulato*</span><b id="result">—</b></div></div>
 <div class="p controls"><label><input type="checkbox" id="cloud" checked> Nuvola KAMA</label><label><input type="checkbox" id="edges" checked> Bordi nuvola</label><label><input type="checkbox" id="markers" checked> Ingressi 25/25/50</label><label><input type="checkbox" id="exitResearch"> Uscite ricerca (sperimentali)</label><label><input type="checkbox" id="widthToggle" checked> Pannello larghezza</label><button class="btn" id="fit">Adatta grafico</button></div>
 <div class="p" style="padding-top:0"><div id="chart"></div></div>
@@ -37,6 +37,7 @@ const file=base+"_"+suffix+".csv";
 const dataUrl="data/prices/predictor/"+file;
 let chart,widthChart,candle,upper,lower,band,bandVisible=true,edgeVisible=true,events=[],rows=[],cloud=[],dataQualityLabel="",accounting={realized:0,unrealized:0,total:0,openPosition:0};
 $("title").textContent=ticker+" · KAMA Cloud Elastic 2.0";
+$("tickerLink").href="grafico.html?t="+encodeURIComponent(ticker);
 $("tv").href="https://www.tradingview.com/chart/?symbol="+encodeURIComponent((suffix==="MI"?"MIL:":suffix==="DE"?"XETR:":suffix==="PA"?"EURONEXT:":"")+base);
 fetch("data/sources/predictor/data_coverage.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Registro qualità dati non disponibile.");return r.text()}).then(txt=>{
  const line=txt.trim().split(/\r?\n/).slice(1).find(x=>x.split(",")[1]===ticker);
