@@ -115,7 +115,7 @@ th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{backgr
 <div class="summary"><strong>{active_count} ETF</strong><span>Posizioni attive · somma delle percentuali per singolo ETF: {active_weight:.0f}%</span></div>
 <div class="table-wrap"><table><thead><tr><th>ETF</th><th>Quota</th><th>Ultimo close</th><th>Data</th><th>Dati</th></tr></thead><tbody>{''.join(holding_rows)}</tbody></table></div>
 <div class="note">Nota: la percentuale è la posizione raggiunta dal modello sul singolo ETF. Le strategie sono calcolate separatamente: la somma delle percentuali non è un'allocazione di portafoglio normalizzata al 100%.</div></aside>
-</main><footer><div class="links"><a href="KAMA_CLOUD_DAILY_OPERATIONS.csv">Scarica registro CSV</a><a href="KAMA_CLOUD_DAILY_OPERATIONS.md">Versione testo</a><a href="../index.html">Dashboard KAMA</a></div>
+</main><footer><div class="links"><a href="KAMA_CLOUD_DAILY_OPERATIONS.csv">Scarica registro CSV</a><a href="KAMA_CLOUD_DAILY_OPERATIONS.md">Versione testo</a><a href="../universe.html">Dashboard KAMA</a></div>
 <p>Simulazione dal 01/01/2026, storico precedente usato solo per warm-up. Segnale alla chiusura, esecuzione al successivo prezzo di apertura. Non è un registro di ordini reali.</p>
 {('ETF non elaborati: ' + escape(', '.join(skipped))) if skipped else ''}
 </footer></body></html>"""
