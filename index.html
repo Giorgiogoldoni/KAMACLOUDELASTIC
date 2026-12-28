@@ -12,7 +12,7 @@ function draw(q=""){
  const list=assets.filter(x=>(x.ticker+" "+x.ticker).toLowerCase().includes(q.toLowerCase()));
  document.getElementById("rows").innerHTML=list.map(x=>'<tr><td><a href="grafico.html?t='+x.ticker+'">'+x.ticker+'</a></td><td>'+x.ticker+'</td><td>'+x.quality+'</td><td><a href="grafico.html?t='+x.ticker+'">Apri grafico →</a></td></tr>').join("")||'<tr><td colspan="4">Nessun ticker trovato.</td></tr>';
  const ex=excluded.filter(x=>x.ticker.toLowerCase().includes(q.toLowerCase()));
- document.getElementById("excluded").innerHTML=ex.map(x=>'<tr><td>'+x.ticker+'</td><td>'+x.quality+'</td><td>'+x.flags+'</td></tr>').join("")||'<tr><td colspan="3">Nessuno strumento escluso corrispondente.</td></tr>';
+ document.getElementById("excluded").innerHTML=ex.map(x=>'<tr><td><a href="grafico.html?t='+encodeURIComponent(x.ticker)+'">'+x.ticker+'</a></td><td>'+x.quality+'</td><td>'+x.flags+'</td></tr>').join("")||'<tr><td colspan="3">Nessuno strumento escluso corrispondente.</td></tr>';
 }
 fetch("data/sources/predictor/data_coverage.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Registro qualità non disponibile");return r.text()}).then(txt=>{
  const lines=txt.trim().split(/\r?\n/).slice(1);
