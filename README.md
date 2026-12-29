@@ -6,8 +6,8 @@ Repository autonomo per la replica, l'audit e il monitoraggio del modello KAMA C
 
 ## Principi
 
-- Il protocollo normativo è mantenuto in [PredictorChatGPT](https://github.com/Giorgiogoldoni/PREDICTORCHATGPT/blob/main/docs/KAMA_CLOUD_ELASTIC_2_0.md).
-- Questo repository ospita una replica verificabile: non introduce varianti autonome e non modifica il master.
+- Il protocollo normativo, il motore, i test e i report sono mantenuti direttamente in questo repository.
+- KAMACLOUDELASTIC è autonomo: non richiede collegamenti o verifiche di parità con altri repository per generare il proprio registro.
 - Dati, calcolo degli indicatori, segnali, ledger, audit e interfaccia sono separati.
 - Nessun risultato viene pubblicato senza indicare fonte, valuta, data dell'ultima seduta e controlli qualità.
 - I segnali sono teorici; segnale a chiusura ed esecuzione simulata all'apertura successiva.
@@ -17,7 +17,7 @@ Repository autonomo per la replica, l'audit e il monitoraggio del modello KAMA C
 
 - [Registro delle fonti e conteggi](docs/SOURCES.md)
 - [Lista geografica candidata (53 ticker)](data/sources/geografia_index_user_53.csv)
-- [Registro ETF Predictor/Factor importato (38 strumenti)](data/sources/predictor/universe_registry.csv)
+- [Registro ETF di origine Factor/Predictor (38 strumenti)](data/sources/predictor/universe_registry.csv)
 - [Prezzi storici importati (38 file; 34 ammesse dal controllo qualità)](data/prices/predictor/)
 - [Registro qualità e limiti](docs/SOURCES.md)
 - [Rapporto audit ingressi KAMA Cloud Elastic 2.0](reports/KAMA_CLOUD_RED_CONTRACTION_TRANCHES.md)
@@ -28,7 +28,7 @@ Il censimento dei file sorgente è stato verificato e i conteggi sono registrati
 
 ## Struttura effettiva
 
-- `src/predictorchatgpt/`: replica del calcolo KAMA e controlli qualità dati importati dal master.
+- `src/predictorchatgpt/`: codice locale del motore e dei controlli qualità, incluso in questo repository (il nome della cartella è storico).
 - `scripts/backtest_kama_cloud_red_contraction_tranches.py`: confronto riproducibile `single_50`, `two_25` e `three_equal`.
 - `tests/`: test unitari della logica di ingresso e delle tranche.
 - `data/prices/predictor/`: 38 serie OHLC importate; non sono automaticamente aggiornate.
@@ -47,7 +47,7 @@ Il censimento dei file sorgente è stato verificato e i conteggi sono registrati
 
 ## Avvio
 
-Il motore KAMA e lo script di confronto ingressi sono stati replicati dal master. Il workflow `KAMA Cloud Elastic audit` esegue i test e genera report come artifact. La parità numerica giorno per giorno con il master e la verifica visiva della dashboard restano controlli da completare.
+Il motore KAMA, la simulazione delle tranche, i test e gli script di audit sono versionati in questo repository. Il workflow `KAMA Cloud Elastic audit` esegue i controlli e rigenera il registro operativo pubblicato.
 
 
 ## Monitor prospettico shadow
