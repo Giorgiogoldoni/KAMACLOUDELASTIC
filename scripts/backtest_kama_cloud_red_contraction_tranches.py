@@ -53,13 +53,16 @@ def build_signals(frame: pd.DataFrame) -> pd.DataFrame:
     })
 
 
-def simulate(signals: pd.DataFrame, ticker: str, tranches: int, start_date=None):
+def simulate(signals: pd.DataFrame, ticker: str, tranches: int, start_date=None,
+             block_reentry_after_red_exit: bool = True):
     if signals.empty or len(signals) < 3:
         return {}, pd.DataFrame()
     position = 0.0
     tranche_count = 0
     phase_active = False
     contraction_sell_used = False
+    red_exit_lockout = False
+    blocked_reentry_signals = 0
     returns, positions, events = [], [], []
     dates = list(signals.index)
     start_i = 2 if start_date is None else max(2, int(pd.Index(dates).searchsorted(pd.Timestamp(start_date), side="left")))
@@ -73,6 +76,8 @@ def simulate(signals: pd.DataFrame, ticker: str, tranches: int, start_date=None)
         colour = int(row.colour)
 
         if bool(row.green_transition):
+            # A confirmed GREEN regime ends the lockout after a complete RED exit.
+            red_exit_lockout = False
             # Green adds the SECOND 50% sleeve to whatever was actually
             # accumulated during the red-contraction phase. Do not silently
             # top up unfilled red tranches: if only 25% was deployed in red,
@@ -87,10 +92,16 @@ def simulate(signals: pd.DataFrame, ticker: str, tranches: int, start_date=None)
             contraction_sell_used = False
             if position > 0:
                 target, reason = 0.0, "red_confirmation_exit"
+                if block_reentry_after_red_exit:
+                    red_exit_lockout = True
         else:
-            if colour == -1 and bool(row.first_narrow) and position < .5:
+            if red_exit_lockout and colour == -1 and bool(row.first_narrow):
+                blocked_reentry_signals += 1
+            if (not red_exit_lockout and colour == -1 and bool(row.first_narrow)
+                    and position < .5):
                 phase_active = True
-            if phase_active and colour == -1 and bool(row.narrowing) and tranche_count < tranches:
+            if (not red_exit_lockout and phase_active and colour == -1
+                    and bool(row.narrowing) and tranche_count < tranches):
                 tranche_count += 1
                 target = min(.5, tranche_count * (.5 / tranches))
                 reason = f"red_contraction_tranche_{tranche_count}_of_{tranches}"
@@ -132,6 +143,7 @@ def simulate(signals: pd.DataFrame, ticker: str, tranches: int, start_date=None)
         "cagr": float(equity.iloc[-1] ** (1 / years) - 1) if equity.iloc[-1] > 0 else np.nan,
         "max_drawdown": float(dd.min()), "exposure": float(np.mean(positions)),
         "transactions": len(events), "observations": len(r),
+        "blocked_reentry_signals": blocked_reentry_signals,
         "mean_position": float(np.mean(positions)),
     }
     return stats, pd.DataFrame(events)
