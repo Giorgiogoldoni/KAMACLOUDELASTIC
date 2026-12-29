@@ -55,3 +55,16 @@ def test_shadow_ledger_reader_handles_missing_and_zero_byte_files(tmp_path):
     loaded = read_csv_or_empty(populated, columns)
     assert len(loaded) == 1
     assert loaded.iloc[0]["ticker"] == "IWMO.MI"
+
+
+def test_daily_operation_action_labels_are_based_on_position_change():
+    import importlib.util
+    path = Path(__file__).resolve().parents[1] / "scripts" / "daily_operations.py"
+    spec = importlib.util.spec_from_file_location("daily_operations", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    assert module.action_label(0.0, 0.25) == "ACQUISTO"
+    assert module.action_label(0.25, 0.50) == "INCREMENTO"
+    assert module.action_label(1.0, 0.75) == "RIDUCI"
+    assert module.action_label(0.50, 0.50) == "MANTIENI"
