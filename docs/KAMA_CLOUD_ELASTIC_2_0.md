@@ -64,4 +64,4 @@ Verificare per ogni ETF ISIN, ticker, borsa, valuta, share class, TER, distribuz
 
 ## Stato
 
-Questa copia locale del protocollo è una scheda di riferimento. In caso di divergenza prevale sempre il documento canonico nel repository PredictorChatGPT. Prima di pubblicare ranking o segnali, il motore di questo repository deve superare test di parità con il master.
+Questo documento è la specifica mantenuta direttamente nel repository KAMACLOUDELASTIC. Il motore, i test e i report pubblicati sono gestiti qui; non esiste un repository esterno da considerare come fonte canonica.
