@@ -25,6 +25,7 @@ Queste indicazioni descrivono soltanto la simulazione sperimentale: non sono ord
 2. Ulteriore 25% al successivo restringimento in fase ROSSA. Se la larghezza si espande, la tranche resta in attesa fino a un successivo restringimento rosso.
 3. 50 punti percentuali aggiuntivi al passaggio confermato al VERDE, con tetto massimo di posizione del 100%. Se è stata eseguita una sola tranche rossa (25%), la conferma verde porta la posizione al 75%. Le tranche rosse non eseguite vengono annullate.
 4. Nessuna tranche rossa aggiuntiva oltre il 50% complessivo.
+5. **Blocco anti-riacquisto:** dopo un'uscita completa per conferma ROSSA, sono bloccate tutte le nuove tranche durante la stessa fase ROSSA, anche se la nuvola si restringe nuovamente. Il blocco si disattiva soltanto al successivo passaggio confermato al VERDE; da quel momento valgono le normali regole di ingresso. Non è previsto un periodo fisso in giorni.
 
 ## Uscite — politica sperimentale 25/25/50 per la dashboard
 
