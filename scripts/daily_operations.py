@@ -38,6 +38,14 @@ def quality_label(value: str) -> str:
     return labels.get(value, value.replace("_", " ").upper())
 
 
+def quality_class(value: str) -> str:
+    return {
+        "pass": "pass",
+        "warning_gaps": "warning",
+        "fail": "fail",
+    }.get(value, "unknown")
+
+
 def ticker_link(ticker: str) -> str:
     safe = escape(ticker)
     href = quote(ticker, safe="")
@@ -67,7 +75,7 @@ def build_html(operations: list[dict], holdings: list[dict], rankings: list[dict
             f'<td><strong>{op["posizione_dopo_pct"]:.0f}%</strong>'
             f'<small>{op["posizione_prima_pct"]:.0f}% → {op["posizione_dopo_pct"]:.0f}%</small></td>'
             f'<td class="num">{euro(op["prezzo_esecuzione"])}</td>'
-            f'<td><span class="quality {escape(quality_label(op["qualita_dati"]))}">{escape(op["qualita_dati"])}</span></td></tr>'
+            f'<td><span class="quality {quality_class(op["qualita_dati"])}">{escape(quality_label(op["qualita_dati"]))}</span></td></tr>'
         )
 
     holding_rows = []
@@ -77,7 +85,7 @@ def build_html(operations: list[dict], holdings: list[dict], rankings: list[dict
             f'<td class="weight">{h["posizione_pct"]:.0f}%</td>'
             f'<td class="num">{euro(h["ultimo_close"])}</td>'
             f'<td>{escape(h["data_ultimo_close"])}</td>'
-            f'<td><span class="quality {escape(quality_label(h["qualita_dati"]))}">{escape(h["qualita_dati"])}</span></td></tr>'
+            f'<td><span class="quality {quality_class(h["qualita_dati"])}">{escape(quality_label(h["qualita_dati"]))}</span></td></tr>'
         )
 
     if not op_rows:
@@ -119,7 +127,7 @@ th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{backgr
 .pill{{display:inline-block;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:.02em}}.buy{{color:var(--green);background:var(--greenbg)}}.sell{{color:var(--red);background:var(--redbg)}}.neutral{{color:#475467;background:#f2f4f7}}
 .ticker-link{{color:var(--blue);font-weight:750;text-decoration:none}}.ticker-link:hover{{text-decoration:underline}}
 .num{{font-variant-numeric:tabular-nums;text-align:right}}.weight{{font-weight:750;color:var(--blue);font-size:14px}}.muted{{color:#98a2b3}}
-.quality{{font-size:10px;color:#475467;background:#f2f4f7;border-radius:5px;padding:3px 6px}}.quality.pass{{color:var(--green);background:var(--greenbg)}}.quality.warning_gaps{{color:#93370d;background:#fffaeb}}
+.quality{{font-size:10px;color:#475467;background:#f2f4f7;border-radius:5px;padding:3px 6px}}.quality.pass{{color:var(--green);background:var(--greenbg)}}.quality.warning{{color:#93370d;background:#fffaeb}}.quality.fail{{color:var(--red);background:var(--redbg)}}
 .side{{position:sticky;top:12px}}.summary{{padding:14px 16px;background:#fbfcfe;border-bottom:1px solid var(--line)}}.summary strong{{font-size:22px}}.summary span{{display:block;color:var(--muted);font-size:11px}}
 .note{{padding:13px 15px;color:#475467;font-size:11px;line-height:1.5;background:#fffaeb;border-top:1px solid #fedf89}}
 .ranking{{max-width:1500px;margin:16px auto 0;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}}.ranking .panel{{min-width:0}}.ranking table{{white-space:nowrap}}.positive{{color:var(--green);font-weight:800}}.negative{{color:var(--red);font-weight:800}}.neutral{{color:#475467;font-weight:800}}.ranking-note{{padding:10px 14px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}}\n.empty{{text-align:center;color:var(--muted);padding:24px}}footer{{max-width:1500px;margin:0 auto;padding:0 16px 26px;color:var(--muted);font-size:11px}}
@@ -141,7 +149,7 @@ th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{backgr
 </section>
 <main>
 <section class="panel"><div class="panel-head"><div><h2>Registro operazioni</h2><div class="hint">Dalla più recente alla più vecchia · esecuzione alla seduta successiva</div></div></div>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>Data esecuzione</th><th>ETF</th><th>Azione</th><th>Tranche</th><th>Posizione dopo</th><th>Prezzo</th><th>Dati</th></tr></thead><tbody>{''.join(op_rows)}</tbody></table></div></section>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Data esecuzione</th><th>ETF</th><th>Indicazione</th><th>Tranche</th><th>Posizione dopo</th><th>Prezzo</th><th>Dati</th></tr></thead><tbody>{''.join(op_rows)}</tbody></table></div></section>
 <aside class="panel side"><div class="panel-head"><div><h2>Composizione più recente</h2><div class="hint">Posizioni ancora aperte · aggiornamento {escape(latest_date)}</div></div></div>
 <div class="summary"><strong>{active_count} ETF</strong><span>Posizioni attive · somma delle percentuali per singolo ETF: {active_weight:.0f}%</span></div>
 <div class="table-wrap"><table><thead><tr><th>ETF</th><th>Quota</th><th>Ultimo close</th><th>Data</th><th>Dati</th></tr></thead><tbody>{''.join(holding_rows)}</tbody></table></div>
