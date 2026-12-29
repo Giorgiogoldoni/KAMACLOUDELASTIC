@@ -1,24 +1,24 @@
 # KAMA Cloud Elastic — registro cronologico
 
-- Ultima data prezzi: **2026-12-24**
-- Operazioni registrate dal 01/01/2026: **617**
-- ETF con posizione aperta: **31**
+- Ultima data prezzi: **2026-12-28**
+- Operazioni registrate dal 01/01/2026: **624**
+- ETF con posizione aperta: **32**
 
 ## I 3 migliori ETF — rendimento totale simulato
 
 | Posizione | ETF | Rendimento |
 |---:|---|---:|
-| 1 | CIBR.MI | +32.98% |
-| 2 | SEME.MI | +27.88% |
-| 3 | QDVI.DE | +11.90% |
+| 1 | CIBR.MI | +33.00% |
+| 2 | SEME.MI | +27.94% |
+| 3 | QDVI.DE | +11.88% |
 
 ## I 3 peggiori / meno performanti
 
 | Posizione | ETF | Rendimento |
 |---:|---|---:|
-| 1 | HMCH.MI | -7.96% |
-| 2 | CSPXJ.MI | -3.65% |
-| 3 | MCEU.PA | -2.90% |
+| 1 | HMCH.MI | -8.10% |
+| 2 | CSPXJ.MI | -2.92% |
+| 3 | MCEU.PA | -2.59% |
 
 Classifica basata sul rendimento totale cumulato della simulazione KAMA Cloud Elastic 2.0 dal 01/01/2026, con prezzi e segnali del medesimo motore del registro. Nessun costo incluso.
 
@@ -26,75 +26,83 @@ Classifica basata sul rendimento totale cumulato della simulazione KAMA Cloud El
 
 | ETF | Posizione | Ultimo close | Data prezzo | Qualità |
 |---|---:|---:|---|---|
-| MWEQ.MI | 100% | 6.3010 | 2026-12-23 | pass |
-| CIBR.MI | 50% | 69.4500 | 2026-12-23 | pass |
-| CSSPX.MI | 50% | 742.8700 | 2026-12-23 | pass |
-| EIMI.MI | 50% | 44.1750 | 2026-12-23 | pass |
-| HMCH.MI | 50% | 6.1150 | 2026-12-23 | pass |
-| IEMO.MI | 50% | 15.4220 | 2026-12-23 | warning_gaps |
-| IEQU.MI | 50% | 12.7500 | 2026-12-23 | warning_gaps |
-| INRG.MI | 50% | 7.9100 | 2026-12-23 | pass |
-| ISAC.MI | 50% | 109.1400 | 2026-12-23 | pass |
-| IWMO.MI | 50% | 94.4300 | 2026-12-23 | warning_gaps |
-| IWQU.MI | 50% | 80.9700 | 2026-12-23 | warning_gaps |
-| IWVL.MI | 50% | 70.4600 | 2026-12-23 | warning_gaps |
-| MCEU.PA | 50% | 147.2200 | 2026-12-24 | pass |
-| MEEQ.MI | 50% | 19.8520 | 2026-12-23 | pass |
-| QCEU.MI | 50% | 130.2800 | 2026-12-23 | pass |
-| QDVB.DE | 50% | 17.0720 | 2026-12-23 | pass |
-| QDVE.DE | 50% | 42.4650 | 2026-12-23 | pass |
-| QDVI.DE | 50% | 16.4960 | 2026-12-23 | pass |
-| RBOT.MI | 50% | 17.1360 | 2026-12-23 | pass |
-| SEME.MI | 50% | 14.5320 | 2026-12-23 | pass |
-| SJPA.MI | 50% | 72.5600 | 2026-12-23 | pass |
-| SWDA.MI | 50% | 131.2800 | 2026-12-23 | pass |
-| WELE.MI | 50% | 15.1100 | 2026-12-23 | pass |
-| XDEM.MI | 50% | 79.4800 | 2026-12-23 | warning_gaps |
-| XDEV.MI | 50% | 73.0300 | 2026-12-23 | warning_gaps |
-| XDWH.MI | 50% | 62.0000 | 2026-12-23 | warning_gaps |
-| CSPXJ.MI | 25% | 214.4000 | 2026-12-23 | pass |
-| IAPD.MI | 25% | 27.7200 | 2026-12-23 | pass |
-| IEWQ.MI | 25% | 7.2720 | 2026-12-23 | pass |
-| SMEA.MI | 25% | 107.3400 | 2026-12-23 | warning_gaps |
-| VCEU.MI | 25% | 485.3000 | 2026-12-23 | pass |
+| IEQU.MI | 100% | 12.9140 | 2026-12-28 | warning_gaps |
+| MWEQ.MI | 100% | 6.3510 | 2026-12-28 | pass |
+| XDWH.MI | 100% | 62.6100 | 2026-12-28 | warning_gaps |
+| IEWQ.MI | 75% | 7.3180 | 2026-12-28 | pass |
+| CIBR.MI | 50% | 69.3900 | 2026-12-28 | pass |
+| CSPXJ.MI | 50% | 216.2800 | 2026-12-28 | pass |
+| CSSPX.MI | 50% | 749.6600 | 2026-12-28 | pass |
+| EIMI.MI | 50% | 44.2000 | 2026-12-28 | pass |
+| HMCH.MI | 50% | 6.0960 | 2026-12-28 | pass |
+| IAPD.MI | 50% | 27.8850 | 2026-12-28 | pass |
+| IEMO.MI | 50% | 15.5280 | 2026-12-28 | warning_gaps |
+| INRG.MI | 50% | 7.9750 | 2026-12-28 | pass |
+| ISAC.MI | 50% | 109.9400 | 2026-12-28 | pass |
+| IWMO.MI | 50% | 94.7700 | 2026-12-28 | warning_gaps |
+| IWQU.MI | 50% | 81.8200 | 2026-12-28 | warning_gaps |
+| IWVL.MI | 50% | 70.6000 | 2026-12-28 | warning_gaps |
+| MCEU.PA | 50% | 148.1600 | 2026-12-28 | pass |
+| MEEQ.MI | 50% | 19.9840 | 2026-12-28 | pass |
+| QCEU.MI | 50% | 131.2200 | 2026-12-28 | pass |
+| QDVB.DE | 50% | 17.2860 | 2026-12-28 | pass |
+| QDVE.DE | 50% | 42.8350 | 2026-12-28 | pass |
+| QDVI.DE | 50% | 16.5240 | 2026-12-28 | pass |
+| RBOT.MI | 50% | 17.2540 | 2026-12-28 | pass |
+| SEME.MI | 50% | 14.5340 | 2026-12-28 | pass |
+| SJPA.MI | 50% | 72.5900 | 2026-12-28 | pass |
+| SWDA.MI | 50% | 132.3400 | 2026-12-28 | pass |
+| VCEU.MI | 50% | 487.6500 | 2026-12-28 | pass |
+| WELE.MI | 50% | 15.3200 | 2026-12-28 | pass |
+| XDEM.MI | 50% | 79.8200 | 2026-12-28 | warning_gaps |
+| XDEV.MI | 50% | 72.8900 | 2026-12-28 | warning_gaps |
+| IEVL.MI | 25% | 14.1700 | 2026-12-28 | warning_gaps |
+| SMEA.MI | 25% | 108.2200 | 2026-12-28 | warning_gaps |
 
 ## Registro operazioni — dalla più recente alla più vecchia
 
 | Data esecuzione | Data segnale | ETF | Azione | Tranche | Posizione prima → dopo | Prezzo |
 |---|---|---|---|---:|---:|---:|
-| 2026-12-23 | 2026-12-22 | XDEV.MI | ACQUISTA | 25% | 25% → 50% | 72.9800 |
-| 2026-12-23 | 2026-12-22 | XDEM.MI | ACQUISTA | 25% | 25% → 50% | 79.2100 |
-| 2026-12-23 | 2026-12-22 | VCEU.MI | ACQUISTA | 25% | 0% → 25% | 485.2500 |
-| 2026-12-23 | 2026-12-22 | SWDA.MI | ACQUISTA | 25% | 25% → 50% | 130.9600 |
-| 2026-12-23 | 2026-12-22 | SMEA.MI | ACQUISTA | 25% | 0% → 25% | 106.8400 |
-| 2026-12-23 | 2026-12-22 | SJPA.MI | ACQUISTA | 25% | 25% → 50% | 72.5800 |
-| 2026-12-23 | 2026-12-22 | QDVI.DE | ACQUISTA | 25% | 25% → 50% | 16.5020 |
-| 2026-12-23 | 2026-12-22 | QDVB.DE | ACQUISTA | 25% | 25% → 50% | 17.0480 |
-| 2026-12-23 | 2026-12-22 | MWEQ.MI | ACQUISTA | 50% | 50% → 100% | 6.2780 |
-| 2026-12-23 | 2026-12-22 | IWVL.MI | ACQUISTA | 25% | 25% → 50% | 70.4100 |
-| 2026-12-23 | 2026-12-22 | IWQU.MI | ACQUISTA | 25% | 25% → 50% | 80.7600 |
-| 2026-12-23 | 2026-12-22 | IWMO.MI | ACQUISTA | 25% | 25% → 50% | 94.1100 |
-| 2026-12-23 | 2026-12-22 | ISAC.MI | ACQUISTA | 25% | 25% → 50% | 108.9400 |
+| 2026-12-28 | 2026-12-23 | XDWH.MI | ACQUISTA | 50% | 50% → 100% | 62.8100 |
+| 2026-12-28 | 2026-12-23 | IEWQ.MI | ACQUISTA | 50% | 25% → 75% | 7.2950 |
+| 2026-12-28 | 2026-12-23 | IEQU.MI | ACQUISTA | 50% | 50% → 100% | 12.8160 |
+| 2026-12-28 | 2026-12-23 | IAPD.MI | ACQUISTA | 25% | 25% → 50% | 27.7400 |
+| 2026-12-23 | 2026-12-22 | VCEU.MI | ACQUISTA | 25% | 25% → 50% | 485.2500 |
 | 2026-12-23 | 2026-12-22 | IAPD.MI | ACQUISTA | 25% | 0% → 25% | 27.6800 |
-| 2026-12-23 | 2026-12-22 | CSSPX.MI | ACQUISTA | 25% | 25% → 50% | 741.4500 |
-| 2026-12-23 | 2026-12-22 | CSPXJ.MI | ACQUISTA | 25% | 0% → 25% | 213.8700 |
-| 2026-12-22 | 2026-12-17 | XDEV.MI | ACQUISTA | 25% | 0% → 25% | 72.6700 |
-| 2026-12-22 | 2026-12-17 | XDEM.MI | ACQUISTA | 25% | 0% → 25% | 79.1300 |
-| 2026-12-22 | 2026-12-17 | VCEU.MI | VENDI | 50% | 50% → 0% | 480.1000 |
-| 2026-12-22 | 2026-12-17 | SWDA.MI | ACQUISTA | 25% | 0% → 25% | 130.7800 |
-| 2026-12-22 | 2026-12-17 | SMEA.MI | VENDI | 50% | 50% → 0% | 106.2400 |
-| 2026-12-22 | 2026-12-17 | SJPA.MI | ACQUISTA | 25% | 0% → 25% | 72.6900 |
-| 2026-12-22 | 2026-12-17 | QDVI.DE | ACQUISTA | 25% | 0% → 25% | 16.4580 |
-| 2026-12-22 | 2026-12-17 | QDVB.DE | ACQUISTA | 25% | 0% → 25% | 17.0260 |
-| 2026-12-22 | 2026-12-17 | IWVL.MI | ACQUISTA | 25% | 0% → 25% | 70.1500 |
-| 2026-12-22 | 2026-12-17 | IWQU.MI | ACQUISTA | 25% | 0% → 25% | 80.6900 |
-| 2026-12-22 | 2026-12-17 | IWMO.MI | ACQUISTA | 25% | 0% → 25% | 93.9500 |
-| 2026-12-22 | 2026-12-17 | ISAC.MI | ACQUISTA | 25% | 0% → 25% | 108.8200 |
-| 2026-12-22 | 2026-12-17 | IEWQ.MI | ACQUISTA | 25% | 0% → 25% | 7.2810 |
-| 2026-12-22 | 2026-12-17 | IEVL.MI | VENDI | 50% | 50% → 0% | 13.9080 |
-| 2026-12-22 | 2026-12-17 | IAPD.MI | VENDI | 50% | 50% → 0% | 27.5100 |
-| 2026-12-22 | 2026-12-17 | EIMI.MI | ACQUISTA | 25% | 25% → 50% | 44.1150 |
-| 2026-12-22 | 2026-12-17 | CSSPX.MI | ACQUISTA | 25% | 0% → 25% | 741.3100 |
+| 2026-12-23 | 2026-12-22 | CSPXJ.MI | ACQUISTA | 25% | 25% → 50% | 213.8700 |
+| 2026-12-22 | 2026-12-21 | XDEV.MI | ACQUISTA | 25% | 25% → 50% | 72.6700 |
+| 2026-12-22 | 2026-12-21 | XDEM.MI | ACQUISTA | 25% | 25% → 50% | 79.1300 |
+| 2026-12-22 | 2026-12-21 | VCEU.MI | ACQUISTA | 25% | 0% → 25% | 480.1000 |
+| 2026-12-22 | 2026-12-21 | SWDA.MI | ACQUISTA | 25% | 25% → 50% | 130.7800 |
+| 2026-12-22 | 2026-12-21 | SMEA.MI | ACQUISTA | 25% | 0% → 25% | 106.2400 |
+| 2026-12-22 | 2026-12-21 | SJPA.MI | ACQUISTA | 25% | 25% → 50% | 72.6900 |
+| 2026-12-22 | 2026-12-21 | QDVI.DE | ACQUISTA | 25% | 25% → 50% | 16.4580 |
+| 2026-12-22 | 2026-12-21 | QDVB.DE | ACQUISTA | 25% | 25% → 50% | 17.0260 |
+| 2026-12-22 | 2026-12-21 | MWEQ.MI | ACQUISTA | 50% | 50% → 100% | 6.2690 |
+| 2026-12-22 | 2026-12-21 | IWVL.MI | ACQUISTA | 25% | 25% → 50% | 70.1500 |
+| 2026-12-22 | 2026-12-21 | IWQU.MI | ACQUISTA | 25% | 25% → 50% | 80.6900 |
+| 2026-12-22 | 2026-12-21 | IWMO.MI | ACQUISTA | 25% | 25% → 50% | 93.9500 |
+| 2026-12-22 | 2026-12-21 | ISAC.MI | ACQUISTA | 25% | 25% → 50% | 108.8200 |
+| 2026-12-22 | 2026-12-21 | IEVL.MI | ACQUISTA | 25% | 0% → 25% | 13.9080 |
+| 2026-12-22 | 2026-12-21 | CSSPX.MI | ACQUISTA | 25% | 25% → 50% | 741.3100 |
+| 2026-12-22 | 2026-12-21 | CSPXJ.MI | ACQUISTA | 25% | 0% → 25% | 211.6900 |
+| 2026-12-21 | 2026-12-17 | XDEV.MI | ACQUISTA | 25% | 0% → 25% | 72.8000 |
+| 2026-12-21 | 2026-12-17 | XDEM.MI | ACQUISTA | 25% | 0% → 25% | 79.6200 |
+| 2026-12-21 | 2026-12-17 | VCEU.MI | VENDI | 50% | 50% → 0% | 473.6000 |
+| 2026-12-21 | 2026-12-17 | SWDA.MI | ACQUISTA | 25% | 0% → 25% | 130.7800 |
+| 2026-12-21 | 2026-12-17 | SMEA.MI | VENDI | 50% | 50% → 0% | 105.2800 |
+| 2026-12-21 | 2026-12-17 | SJPA.MI | ACQUISTA | 25% | 0% → 25% | 72.7300 |
+| 2026-12-21 | 2026-12-17 | QDVI.DE | ACQUISTA | 25% | 0% → 25% | 16.5700 |
+| 2026-12-21 | 2026-12-17 | QDVB.DE | ACQUISTA | 25% | 0% → 25% | 17.0960 |
+| 2026-12-21 | 2026-12-17 | IWVL.MI | ACQUISTA | 25% | 0% → 25% | 70.2600 |
+| 2026-12-21 | 2026-12-17 | IWQU.MI | ACQUISTA | 25% | 0% → 25% | 80.7900 |
+| 2026-12-21 | 2026-12-17 | IWMO.MI | ACQUISTA | 25% | 0% → 25% | 94.6300 |
+| 2026-12-21 | 2026-12-17 | ISAC.MI | ACQUISTA | 25% | 0% → 25% | 109.0800 |
+| 2026-12-21 | 2026-12-17 | IEWQ.MI | ACQUISTA | 25% | 0% → 25% | 7.3590 |
+| 2026-12-21 | 2026-12-17 | IEVL.MI | VENDI | 50% | 50% → 0% | 13.7460 |
+| 2026-12-21 | 2026-12-17 | IAPD.MI | VENDI | 50% | 50% → 0% | 27.1850 |
+| 2026-12-21 | 2026-12-17 | EIMI.MI | ACQUISTA | 25% | 25% → 50% | 44.9700 |
+| 2026-12-21 | 2026-12-17 | CSSPX.MI | ACQUISTA | 25% | 0% → 25% | 742.4200 |
 | 2026-12-17 | 2026-12-16 | XDEV.MI | VENDI | 50% | 50% → 0% | 71.1400 |
 | 2026-12-17 | 2026-12-16 | IWVL.MI | VENDI | 50% | 50% → 0% | 68.6900 |
 | 2026-12-16 | 2026-12-15 | CSPXJ.MI | VENDI | 50% | 50% → 0% | 205.3000 |
