@@ -1,1 +1,46 @@
 ticker,policy,signal_date,execution_date,reason,old_position,new_position,execution_open,policy_label,observed_at_utc
+CSSPX.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,752.3599853515625,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+CSSPX.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,752.3599853515625,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+CSSPX.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,752.3599853515625,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+IEVL.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,14.166000366210938,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+IEVL.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,14.166000366210938,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+IEVL.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,14.166000366210938,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+ISAC.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,110.52999877929688,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+ISAC.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,110.52999877929688,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+ISAC.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,110.52999877929688,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+IWQU.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,82.02999877929688,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+IWQU.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,82.02999877929688,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+IWQU.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,82.02999877929688,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+IWVL.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,70.8499984741211,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+IWVL.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,70.8499984741211,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+IWVL.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,70.8499984741211,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+MEEQ.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,19.959999084472656,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+MEEQ.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,19.959999084472656,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+MEEQ.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,19.959999084472656,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+QCEU.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,131.02000427246094,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+QCEU.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,131.02000427246094,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+QCEU.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,131.02000427246094,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+QDVB.DE,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,17.326000213623047,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+QDVB.DE,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,17.326000213623047,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+QDVB.DE,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,17.326000213623047,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+QDVI.DE,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,16.576000213623047,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+QDVI.DE,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,16.576000213623047,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+QDVI.DE,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,16.576000213623047,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+SJPA.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.16999816894531,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+SJPA.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,73.16999816894531,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+SJPA.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.16999816894531,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+SMEA.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,108.27999877929688,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+SMEA.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,108.27999877929688,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+SMEA.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,108.27999877929688,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+SWDA.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,132.85000610351562,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+SWDA.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,132.85000610351562,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+SWDA.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,132.85000610351562,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+WELE.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,15.329999923706055,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+WELE.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,15.329999923706055,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+WELE.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,15.329999923706055,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+XAIX.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,212.66000366210938,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+XAIX.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,212.66000366210938,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+XAIX.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,212.66000366210938,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+XDEV.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.27999877929688,Uscita totale al primo rosso,2026-12-29T22:45+00:00
+XDEV.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.27999877929688,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
+XDEV.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,73.27999877929688,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
