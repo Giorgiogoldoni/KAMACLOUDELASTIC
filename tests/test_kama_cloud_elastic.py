@@ -60,6 +60,8 @@ def test_shadow_ledger_reader_handles_missing_and_zero_byte_files(tmp_path):
 def test_daily_operation_action_labels_are_based_on_position_change():
     import importlib.util
     path = Path(__file__).resolve().parents[1] / "scripts" / "daily_operations.py"
+    import sys
+    sys.path.insert(0, str(path.parent))
     spec = importlib.util.spec_from_file_location("daily_operations", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
