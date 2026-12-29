@@ -19,13 +19,23 @@ CSV_PATH = REPORTS / "KAMA_CLOUD_DAILY_OPERATIONS.csv"
 MD_PATH = REPORTS / "KAMA_CLOUD_DAILY_OPERATIONS.md"
 HTML_PATH = REPORTS / "KAMA_CLOUD_DAILY_OPERATIONS.html"
 
-REASON_LABELS = {
-    "red_contraction_tranche_1_of_2": "ACQUISTA",
-    "red_contraction_tranche_2_of_2": "ACQUISTA",
-    "green_confirmation_add_50": "ACQUISTA",
-    "green_contraction_sell_50": "VENDI",
-    "red_confirmation_exit": "VENDI",
-}
+def action_label(old_position: float, new_position: float) -> str:
+    """Return the Italian action name from the actual simulated position change."""
+    if new_position > old_position:
+        return "ACQUISTO" if old_position <= 0 else "INCREMENTO"
+    if new_position < old_position:
+        return "RIDUCI"
+    return "MANTIENI"
+
+
+def quality_label(value: str) -> str:
+    labels = {
+        "pass": "REGOLARE",
+        "warning_gaps": "LACUNE NEI DATI",
+        "fail": "NON IDONEO",
+        "non registrata": "QUALITÀ NON REGISTRATA",
+    }
+    return labels.get(value, value.replace("_", " ").upper())
 
 
 def ticker_link(ticker: str) -> str:
@@ -47,7 +57,7 @@ def build_html(operations: list[dict], holdings: list[dict], rankings: list[dict
     op_rows = []
     for i, op in enumerate(operations, 1):
         action = op["azione"]
-        cls = "buy" if action == "ACQUISTA" else "sell"
+        cls = "buy" if action in ("ACQUISTO", "INCREMENTO") else "sell" if action == "RIDUCI" else "neutral"
         op_rows.append(
             f'<tr><td class="muted">{i}</td>'
             f'<td><strong>{escape(op["data_esecuzione"])}</strong><small>Segnale {escape(op["data_segnale"])}</small></td>'
@@ -57,7 +67,7 @@ def build_html(operations: list[dict], holdings: list[dict], rankings: list[dict
             f'<td><strong>{op["posizione_dopo_pct"]:.0f}%</strong>'
             f'<small>{op["posizione_prima_pct"]:.0f}% → {op["posizione_dopo_pct"]:.0f}%</small></td>'
             f'<td class="num">{euro(op["prezzo_esecuzione"])}</td>'
-            f'<td><span class="quality {escape(op["qualita_dati"])}">{escape(op["qualita_dati"])}</span></td></tr>'
+            f'<td><span class="quality {escape(quality_label(op["qualita_dati"]))}">{escape(op["qualita_dati"])}</span></td></tr>'
         )
 
     holding_rows = []
@@ -67,7 +77,7 @@ def build_html(operations: list[dict], holdings: list[dict], rankings: list[dict
             f'<td class="weight">{h["posizione_pct"]:.0f}%</td>'
             f'<td class="num">{euro(h["ultimo_close"])}</td>'
             f'<td>{escape(h["data_ultimo_close"])}</td>'
-            f'<td><span class="quality {escape(h["qualita_dati"])}">{escape(h["qualita_dati"])}</span></td></tr>'
+            f'<td><span class="quality {escape(quality_label(h["qualita_dati"]))}">{escape(h["qualita_dati"])}</span></td></tr>'
         )
 
     if not op_rows:
@@ -106,7 +116,7 @@ h2{{font-size:16px;margin:0}}.hint{{color:var(--muted);font-size:11px;margin-top
 .table-wrap{{overflow:auto;max-height:75vh}}table{{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}}
 th{{position:sticky;top:0;background:#f9fafb;color:#475467;font-size:10px;text-transform:uppercase;letter-spacing:.04em;text-align:left;z-index:1}}
 th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{background:#fafcff}}td small{{display:block;color:var(--muted);font-size:10px;margin-top:2px}}
-.pill{{display:inline-block;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:.02em}}.buy{{color:var(--green);background:var(--greenbg)}}.sell{{color:var(--red);background:var(--redbg)}}
+.pill{{display:inline-block;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:.02em}}.buy{{color:var(--green);background:var(--greenbg)}}.sell{{color:var(--red);background:var(--redbg)}}.neutral{{color:#475467;background:#f2f4f7}}
 .ticker-link{{color:var(--blue);font-weight:750;text-decoration:none}}.ticker-link:hover{{text-decoration:underline}}
 .num{{font-variant-numeric:tabular-nums;text-align:right}}.weight{{font-weight:750;color:var(--blue);font-size:14px}}.muted{{color:#98a2b3}}
 .quality{{font-size:10px;color:#475467;background:#f2f4f7;border-radius:5px;padding:3px 6px}}.quality.pass{{color:var(--green);background:var(--greenbg)}}.quality.warning_gaps{{color:#93370d;background:#fffaeb}}
@@ -117,7 +127,7 @@ th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{backgr
 @media(max-width:900px){{main{{grid-template-columns:1fr}}.ranking{{grid-template-columns:1fr}}.side{{position:static}}.table-wrap{{max-height:none}}header{{padding:18px}}h1{{font-size:21px}}}}
 </style></head><body>
 <header><h1>KAMA Cloud Elastic</h1><div class="sub">Registro cronologico delle operazioni · modello ufficiale 25% + 25% / conferma verde +50%</div>
-<div class="metrics"><div class="metric"><b>{escape(latest_date)}</b><span>Ultima data prezzi</span></div>
+<div class="hint" style="margin-top:12px"><strong>Indicazioni:</strong> ACQUISTO = apre una posizione · INCREMENTO = aumenta una posizione già aperta · RIDUCI = vendita parziale o totale · MANTIENI = nessuna variazione. Le indicazioni descrivono esclusivamente la simulazione.</div><div class="metrics"><div class="metric"><b>{escape(latest_date)}</b><span>Ultima data prezzi</span></div>
 <div class="metric"><b>{len(operations)}</b><span>Operazioni registrate</span></div>
 <div class="metric"><b>{active_count}</b><span>ETF in posizione</span></div>
 <div class="metric"><b>{etf_count}</b><span>ETF elaborati</span></div></div></header>
@@ -125,7 +135,7 @@ th,td{{padding:10px 11px;border-bottom:1px solid #eef0f3}}tbody tr:hover{{backgr
 <section class="panel"><div class="panel-head"><div><h2>🏆 I 3 migliori ETF</h2><div class="hint">Rendimento totale simulato · dal 01/01/2026</div></div></div>
 <table><thead><tr><th>#</th><th>ETF</th><th class="num">Rendimento</th></tr></thead><tbody>{best_rows}</tbody></table>
 <div class="ranking-note">Classifica calcolata sul rendimento cumulato della strategia KAMA Cloud Elastic 2.0. I ticker aprono il grafico.</div></section>
-<section class="panel"><div class="panel-head"><div><h2>⚠️ I 3 peggiori / meno performanti</h2><div class="hint">Dalla perdita maggiore al rendimento più basso · dal 01/01/2026</div></div></div>
+<section class="panel"><div class="panel-head"><div><h2>I 3 peggiori / meno performanti</h2><div class="hint">Dalla perdita maggiore al rendimento più basso · dal 01/01/2026</div></div></div>
 <table><thead><tr><th>#</th><th>ETF</th><th class="num">Rendimento</th></tr></thead><tbody>{worst_rows}</tbody></table>
 <div class="ranking-note">Se gli ETF sono tutti in guadagno, sono mostrati quelli che hanno guadagnato meno.</div></section>
 </section>
@@ -190,7 +200,7 @@ def main() -> None:
             reason = str(event["reason"])
             operations.append({
                 "ticker": ticker,
-                "azione": REASON_LABELS.get(reason, "MOVIMENTO"),
+                "azione": action_label(float(event["old_position"]), float(event["new_position"])),
                 "data_segnale": pd.Timestamp(event["signal_date"]).date().isoformat(),
                 "data_esecuzione": pd.Timestamp(event["execution_date"]).date().isoformat(),
                 "tranche_pct": abs(float(event["new_position"]) - float(event["old_position"])) * 100.0,
@@ -257,9 +267,18 @@ def main() -> None:
         )
     lines += [
         "",
+        "## Significato delle indicazioni",
+        "",
+        "- **ACQUISTO:** apertura di una nuova posizione.",
+        "- **INCREMENTO:** aumento di una posizione già aperta.",
+        "- **RIDUCI:** vendita parziale o chiusura completa della posizione.",
+        "- **MANTIENI:** nessuna variazione della posizione; non genera un movimento nel registro.",
+        "",
+        "Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono ordini reali né raccomandazioni.",
+        "",
         "## Registro operazioni — dalla più recente alla più vecchia",
         "",
-        "| Data esecuzione | Data segnale | ETF | Azione | Tranche | Posizione prima → dopo | Prezzo |",
+        "| Data esecuzione | Data segnale | ETF | Indicazione | Tranche | Posizione prima → dopo | Prezzo |",
         "|---|---|---|---|---:|---:|---:|",
     ]
     for op in operations:
