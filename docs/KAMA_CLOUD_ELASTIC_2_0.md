@@ -1,8 +1,15 @@
 # Protocollo KAMA Cloud Elastic 2.0
 
-Questo file identifica la specifica normativa. La fonte canonica e gli aggiornamenti del modello restano nel repository master:
+Questo documento contiene la specifica operativa del modello KAMA Cloud Elastic 2.0 mantenuta in questo repository.
 
-[PredictorChatGPT — KAMA CLOUD ELASTIC 2.0](https://github.com/Giorgiogoldoni/PREDICTORCHATGPT/blob/main/docs/KAMA_CLOUD_ELASTIC_2_0.md)
+## Indicazioni operative mostrate nel registro
+
+- **ACQUISTO:** apertura di una nuova posizione quando la quota precedente è zero.
+- **INCREMENTO:** aumento di una posizione già aperta.
+- **RIDUCI:** vendita parziale oppure chiusura completa della posizione.
+- **MANTIENI:** nessuna variazione della posizione; è uno stato descrittivo e non genera una riga di movimento.
+
+Queste indicazioni descrivono soltanto la simulazione sperimentale: non sono ordini reali né raccomandazioni.
 
 ## Definizioni congelate
 
