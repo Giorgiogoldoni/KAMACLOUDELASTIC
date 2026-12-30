@@ -1,14 +1,14 @@
 # KAMA Cloud Elastic — registro cronologico
 
-- Ultima data prezzi: **2026-12-29**
-- Operazioni registrate dal 01/01/2026: **371**
-- ETF con posizione aperta: **20**
+- Ultima data prezzi: **2026-12-28**
+- Operazioni registrate dal 01/01/2026: **356**
+- ETF con posizione aperta: **8**
 
 ## I 3 migliori ETF — rendimento totale simulato
 
 | Posizione | ETF | Rendimento |
 |---:|---|---:|
-| 1 | CIBR.MI | +22.54% |
+| 1 | CIBR.MI | +20.96% |
 | 2 | SEME.MI | +16.46% |
 | 3 | INRG.MI | +14.21% |
 
@@ -26,26 +26,14 @@ Classifica basata sul rendimento totale cumulato della simulazione KAMA Cloud El
 
 | ETF | Posizione | Ultimo close | Data prezzo | Qualità |
 |---|---:|---:|---|---|
-| IEQU.MI | 100% | 12.8420 | 2026-12-29 | warning_gaps |
-| MEEQ.MI | 100% | 19.9500 | 2026-12-29 | pass |
-| MWEQ.MI | 100% | 6.3590 | 2026-12-29 | pass |
-| QCEU.MI | 100% | 131.0000 | 2026-12-29 | pass |
-| WELE.MI | 100% | 15.3080 | 2026-12-29 | pass |
-| XDWH.MI | 100% | 62.6300 | 2026-12-29 | warning_gaps |
-| CIBR.MI | 50% | 71.2100 | 2026-12-29 | pass |
-| CSSPX.MI | 50% | 751.4000 | 2026-12-29 | pass |
-| IEVL.MI | 50% | 14.1520 | 2026-12-29 | warning_gaps |
-| IEWQ.MI | 50% | 7.3510 | 2026-12-29 | pass |
-| ISAC.MI | 50% | 110.3300 | 2026-12-29 | pass |
-| IWQU.MI | 50% | 81.9800 | 2026-12-29 | warning_gaps |
-| IWVL.MI | 50% | 70.6100 | 2026-12-29 | warning_gaps |
-| QDVB.DE | 50% | 17.3080 | 2026-12-29 | pass |
-| QDVI.DE | 50% | 16.4920 | 2026-12-29 | pass |
-| SJPA.MI | 50% | 73.3800 | 2026-12-29 | pass |
-| SMEA.MI | 50% | 108.0200 | 2026-12-29 | warning_gaps |
-| SWDA.MI | 50% | 132.6500 | 2026-12-29 | pass |
-| XAIX.MI | 50% | 212.7900 | 2026-12-29 | pass |
-| XDEV.MI | 50% | 73.0900 | 2026-12-29 | warning_gaps |
+| IEQU.MI | 100% | 12.9140 | 2026-12-28 | warning_gaps |
+| MWEQ.MI | 100% | 6.3510 | 2026-12-28 | pass |
+| XDWH.MI | 100% | 62.6100 | 2026-12-28 | warning_gaps |
+| CIBR.MI | 50% | 69.3900 | 2026-12-28 | pass |
+| IEWQ.MI | 50% | 7.3180 | 2026-12-28 | pass |
+| MEEQ.MI | 50% | 19.9840 | 2026-12-28 | pass |
+| QCEU.MI | 50% | 131.2200 | 2026-12-28 | pass |
+| WELE.MI | 50% | 15.3200 | 2026-12-28 | pass |
 
 ## Significato delle indicazioni
 
@@ -60,21 +48,6 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 
 | Data esecuzione | Data segnale | ETF | Indicazione | Tranche | Posizione prima → dopo | Prezzo |
 |---|---|---|---|---:|---:|---:|
-| 2026-12-29 | 2026-12-28 | XDEV.MI | ACQUISTO | 50% | 0% → 50% | 73.2800 |
-| 2026-12-29 | 2026-12-28 | XAIX.MI | ACQUISTO | 50% | 0% → 50% | 212.6600 |
-| 2026-12-29 | 2026-12-28 | WELE.MI | INCREMENTO | 50% | 50% → 100% | 15.3300 |
-| 2026-12-29 | 2026-12-28 | SWDA.MI | ACQUISTO | 50% | 0% → 50% | 132.8500 |
-| 2026-12-29 | 2026-12-28 | SMEA.MI | ACQUISTO | 50% | 0% → 50% | 108.2800 |
-| 2026-12-29 | 2026-12-28 | SJPA.MI | ACQUISTO | 50% | 0% → 50% | 73.1700 |
-| 2026-12-29 | 2026-12-28 | QDVI.DE | ACQUISTO | 50% | 0% → 50% | 16.5760 |
-| 2026-12-29 | 2026-12-28 | QDVB.DE | ACQUISTO | 50% | 0% → 50% | 17.3260 |
-| 2026-12-29 | 2026-12-28 | QCEU.MI | INCREMENTO | 50% | 50% → 100% | 131.0200 |
-| 2026-12-29 | 2026-12-28 | MEEQ.MI | INCREMENTO | 50% | 50% → 100% | 19.9600 |
-| 2026-12-29 | 2026-12-28 | IWVL.MI | ACQUISTO | 50% | 0% → 50% | 70.8500 |
-| 2026-12-29 | 2026-12-28 | IWQU.MI | ACQUISTO | 50% | 0% → 50% | 82.0300 |
-| 2026-12-29 | 2026-12-28 | ISAC.MI | ACQUISTO | 50% | 0% → 50% | 110.5300 |
-| 2026-12-29 | 2026-12-28 | IEVL.MI | ACQUISTO | 50% | 0% → 50% | 14.1660 |
-| 2026-12-29 | 2026-12-28 | CSSPX.MI | ACQUISTO | 50% | 0% → 50% | 752.3600 |
 | 2026-12-28 | 2026-12-23 | XDWH.MI | INCREMENTO | 50% | 50% → 100% | 62.8100 |
 | 2026-12-28 | 2026-12-23 | IEWQ.MI | ACQUISTO | 50% | 0% → 50% | 7.2950 |
 | 2026-12-28 | 2026-12-23 | IEQU.MI | INCREMENTO | 50% | 50% → 100% | 12.8160 |

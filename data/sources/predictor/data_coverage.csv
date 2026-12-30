@@ -37,3 +37,9 @@ EIMI.MI,EIMI.MI,IE00BKM4GZ66,GEOGRAPHIC_EMERGING,downloaded,pass,0,3116,2014-07-
 XDWH.MI,XDWH.MI,IE00BM67HK77,SECTOR_HEALTHCARE,downloaded_with_gaps,warning_gaps,1,2721,2016-03-30,2026-12-29
 RBOT.MI,RBOT.MI,IE00BYZK4552,THEMATIC_ROBOTICS,downloaded,pass,0,2574,2016-11-03,2026-12-29
 NDIA.MI,NDIA.MI,IE00BZCQB185,GEOGRAPHIC_INDIA,data_quality_review,blocked_severe_gap,1,152,2019-06-21,2026-12-23
+WWRD,WWRD.MI,XS3151433813,GLOBAL,pending_quality_review,pending_quality_review,new_series_requires_manual_review,259,2025-12-15,2026-12-28
+WSPE,WSPE.MI,XS3151431957,USA_HEDGED,pending_quality_review,pending_quality_review,new_series_requires_manual_review,311,2025-10-03,2026-12-28
+WS5X,WS5X.MI,XS2427362145,EUROPE,pending_quality_review,pending_quality_review,new_series_requires_manual_review,1228,2022-02-24,2026-12-28
+WNAS,WNAS.MI,XS3003325795,NASDAQ_100,pending_quality_review,pending_quality_review,new_series_requires_manual_review,426,2025-04-22,2026-12-28
+WRTY,WRTY.MI,XS3003324129,US_SMALL_CAP,pending_quality_review,pending_quality_review,new_series_requires_manual_review,426,2025-04-22,2026-12-28
+WSPX,WSPX.MI,XS2427355958,S&P_500,pending_quality_review,pending_quality_review,new_series_requires_manual_review,1227,2022-02-24,2026-12-28
