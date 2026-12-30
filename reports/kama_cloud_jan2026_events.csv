@@ -152,6 +152,7 @@ CSSPX.MI,full_red,2026-12-04,2026-12-07,green_contraction_sell_50,1.0,0.5,726.75
 CSSPX.MI,full_red,2026-12-10,2026-12-11,red_full_exit,0.5,0.0,699.8599853515625
 CSSPX.MI,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,742.4199829101562
 CSSPX.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,741.3099975585938
+CSSPX.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,752.3599853515625
 CSSPX.MI,half_then_confirm,2026-02-06,2026-02-09,green_confirmation_add_50,0.0,0.5,627.260009765625
 CSSPX.MI,half_then_confirm,2026-02-16,2026-02-17,red_first_50,0.5,0.0,618.8800048828125
 CSSPX.MI,half_then_confirm,2026-02-26,2026-02-27,green_confirmation_add_50,0.0,0.5,626.4000244140625
@@ -178,6 +179,7 @@ CSSPX.MI,half_then_confirm,2026-12-03,2026-12-04,green_confirmation_add_50,0.0,0
 CSSPX.MI,half_then_confirm,2026-12-10,2026-12-11,red_first_50,0.5,0.0,699.8599853515625
 CSSPX.MI,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,742.4199829101562
 CSSPX.MI,half_then_confirm,2026-12-21,2026-12-22,red_persistence_exit_50,0.25,0.0,741.3099975585938
+CSSPX.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,752.3599853515625
 CSSPX.MI,25_25_50,2026-02-06,2026-02-09,green_confirmation_add_50,0.0,0.5,627.260009765625
 CSSPX.MI,25_25_50,2026-02-16,2026-02-17,red_first_25,0.5,0.25,618.8800048828125
 CSSPX.MI,25_25_50,2026-02-18,2026-02-19,red_persistence_exit_25,0.25,0.0,626.1699829101562
@@ -207,6 +209,7 @@ CSSPX.MI,25_25_50,2026-12-10,2026-12-11,red_first_25,0.5,0.25,699.8599853515625
 CSSPX.MI,25_25_50,2026-12-14,2026-12-15,red_persistence_exit_25,0.25,0.0,709.5
 CSSPX.MI,25_25_50,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,742.4199829101562
 CSSPX.MI,25_25_50,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,741.3099975585938
+CSSPX.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,752.3599853515625
 EIMI.MI,full_red,2026-03-27,2026-03-30,red_contraction_entry_1_of_2,0.0,0.25,39.31999969482422
 EIMI.MI,full_red,2026-04-01,2026-04-02,red_contraction_entry_2_of_2,0.25,0.5,39.64500045776367
 EIMI.MI,full_red,2026-04-14,2026-04-15,green_confirmation_add_50,0.5,1.0,43.084999084472656
@@ -512,6 +515,7 @@ IEVL.MI,full_red,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,14.0620
 IEVL.MI,full_red,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,13.996000289916992
 IEVL.MI,full_red,2026-12-17,2026-12-21,red_full_exit,0.5,0.0,13.746000289916992
 IEVL.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_1_of_2,0.0,0.25,13.907999992370605
+IEVL.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,14.166000366210938
 IEVL.MI,half_then_confirm,2026-01-26,2026-01-27,green_confirmation_add_50,0.0,0.5,12.307999610900879
 IEVL.MI,half_then_confirm,2026-03-09,2026-03-10,red_first_50,0.5,0.0,12.345999717712402
 IEVL.MI,half_then_confirm,2026-03-11,2026-03-12,red_contraction_entry_1_of_2,0.0,0.25,12.319999694824219
@@ -529,6 +533,7 @@ IEVL.MI,half_then_confirm,2026-11-26,2026-11-27,red_persistence_exit_50,0.25,0.0
 IEVL.MI,half_then_confirm,2026-12-02,2026-12-03,green_confirmation_add_50,0.0,0.5,14.062000274658203
 IEVL.MI,half_then_confirm,2026-12-17,2026-12-21,red_first_50,0.5,0.0,13.746000289916992
 IEVL.MI,half_then_confirm,2026-12-21,2026-12-22,red_contraction_entry_1_of_2,0.0,0.25,13.907999992370605
+IEVL.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,14.166000366210938
 IEVL.MI,25_25_50,2026-01-26,2026-01-27,green_confirmation_add_50,0.0,0.5,12.307999610900879
 IEVL.MI,25_25_50,2026-03-09,2026-03-10,red_first_25,0.5,0.25,12.345999717712402
 IEVL.MI,25_25_50,2026-03-11,2026-03-12,red_persistence_exit_25,0.25,0.0,12.319999694824219
@@ -547,6 +552,7 @@ IEVL.MI,25_25_50,2026-11-26,2026-11-27,red_contraction_entry_2_of_2,0.0,0.5,13.6
 IEVL.MI,25_25_50,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,14.062000274658203
 IEVL.MI,25_25_50,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,13.996000289916992
 IEVL.MI,25_25_50,2026-12-17,2026-12-21,red_first_25,0.5,0.25,13.746000289916992
+IEVL.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,14.166000366210938
 IEWQ.MI,full_red,2026-03-03,2026-03-04,green_confirmation_add_50,0.0,0.5,6.01800012588501
 IEWQ.MI,full_red,2026-03-19,2026-03-20,green_confirmation_add_50,0.5,1.0,5.835000038146973
 IEWQ.MI,full_red,2026-03-20,2026-03-23,green_contraction_sell_50,1.0,0.5,5.816999912261963
@@ -681,6 +687,7 @@ ISAC.MI,full_red,2026-12-07,2026-12-08,green_contraction_sell_50,1.0,0.5,107.069
 ISAC.MI,full_red,2026-12-10,2026-12-11,red_full_exit,0.5,0.0,103.91000366210938
 ISAC.MI,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,109.08000183105469
 ISAC.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,108.81999969482422
+ISAC.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,110.52999877929688
 ISAC.MI,half_then_confirm,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,92.06999969482422
 ISAC.MI,half_then_confirm,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,91.37000274658203
 ISAC.MI,half_then_confirm,2026-04-13,2026-04-14,green_confirmation_add_50,0.5,1.0,95.5
@@ -698,6 +705,7 @@ ISAC.MI,half_then_confirm,2026-12-03,2026-12-04,green_confirmation_add_50,0.0,0.
 ISAC.MI,half_then_confirm,2026-12-10,2026-12-11,red_first_50,0.5,0.0,103.91000366210938
 ISAC.MI,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,109.08000183105469
 ISAC.MI,half_then_confirm,2026-12-21,2026-12-22,red_persistence_exit_50,0.25,0.0,108.81999969482422
+ISAC.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,110.52999877929688
 ISAC.MI,25_25_50,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,92.06999969482422
 ISAC.MI,25_25_50,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,91.37000274658203
 ISAC.MI,25_25_50,2026-04-13,2026-04-14,green_confirmation_add_50,0.5,1.0,95.5
@@ -716,6 +724,7 @@ ISAC.MI,25_25_50,2026-12-10,2026-12-11,red_first_25,0.5,0.25,103.91000366210938
 ISAC.MI,25_25_50,2026-12-14,2026-12-15,red_persistence_exit_25,0.25,0.0,104.98999786376953
 ISAC.MI,25_25_50,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,109.08000183105469
 ISAC.MI,25_25_50,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,108.81999969482422
+ISAC.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,110.52999877929688
 IWMO.MI,full_red,2026-02-12,2026-02-13,green_confirmation_add_50,0.0,0.5,83.77999877929688
 IWMO.MI,full_red,2026-03-20,2026-03-23,red_full_exit,0.5,0.0,79.11000061035156
 IWMO.MI,full_red,2026-04-01,2026-04-02,red_contraction_entry_1_of_2,0.0,0.25,81.41999816894531
@@ -792,6 +801,7 @@ IWQU.MI,full_red,2026-12-02,2026-12-03,green_confirmation_add_50,0.0,0.5,81.3199
 IWQU.MI,full_red,2026-12-14,2026-12-15,red_full_exit,0.5,0.0,78.1500015258789
 IWQU.MI,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,80.79000091552734
 IWQU.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,80.69000244140625
+IWQU.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,82.02999877929688
 IWQU.MI,half_then_confirm,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,67.93000030517578
 IWQU.MI,half_then_confirm,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,67.33000183105469
 IWQU.MI,half_then_confirm,2026-04-14,2026-04-15,green_confirmation_add_50,0.5,1.0,70.4800033569336
@@ -807,6 +817,7 @@ IWQU.MI,half_then_confirm,2026-12-02,2026-12-03,green_confirmation_add_50,0.0,0.
 IWQU.MI,half_then_confirm,2026-12-14,2026-12-15,red_first_50,0.5,0.0,78.1500015258789
 IWQU.MI,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,80.79000091552734
 IWQU.MI,half_then_confirm,2026-12-21,2026-12-22,red_persistence_exit_50,0.25,0.0,80.69000244140625
+IWQU.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,82.02999877929688
 IWQU.MI,25_25_50,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,67.93000030517578
 IWQU.MI,25_25_50,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,67.33000183105469
 IWQU.MI,25_25_50,2026-04-14,2026-04-15,green_confirmation_add_50,0.5,1.0,70.4800033569336
@@ -826,6 +837,7 @@ IWQU.MI,25_25_50,2026-12-14,2026-12-15,red_first_25,0.5,0.25,78.1500015258789
 IWQU.MI,25_25_50,2026-12-16,2026-12-17,red_persistence_exit_25,0.25,0.0,78.08999633789062
 IWQU.MI,25_25_50,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,80.79000091552734
 IWQU.MI,25_25_50,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,80.69000244140625
+IWQU.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,82.02999877929688
 IWVL.MI,full_red,2026-03-10,2026-03-11,red_contraction_entry_1_of_2,0.0,0.25,54.68000030517578
 IWVL.MI,full_red,2026-03-11,2026-03-12,red_contraction_entry_2_of_2,0.25,0.5,54.77000045776367
 IWVL.MI,full_red,2026-04-10,2026-04-13,green_confirmation_add_50,0.5,1.0,56.06999969482422
@@ -845,6 +857,7 @@ IWVL.MI,full_red,2026-11-12,2026-11-13,red_contraction_entry_2_of_2,0.25,0.5,70.
 IWVL.MI,full_red,2026-12-16,2026-12-17,red_full_exit,0.5,0.0,68.69000244140625
 IWVL.MI,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,70.26000213623047
 IWVL.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,70.1500015258789
+IWVL.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,70.8499984741211
 IWVL.MI,half_then_confirm,2026-03-10,2026-03-11,red_contraction_entry_1_of_2,0.0,0.25,54.68000030517578
 IWVL.MI,half_then_confirm,2026-03-11,2026-03-12,red_contraction_entry_2_of_2,0.25,0.5,54.77000045776367
 IWVL.MI,half_then_confirm,2026-04-10,2026-04-13,green_confirmation_add_50,0.5,1.0,56.06999969482422
@@ -861,6 +874,7 @@ IWVL.MI,half_then_confirm,2026-11-11,2026-11-12,red_contraction_entry_1_of_2,0.0
 IWVL.MI,half_then_confirm,2026-11-12,2026-11-13,red_persistence_exit_50,0.25,0.0,70.16000366210938
 IWVL.MI,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,70.26000213623047
 IWVL.MI,half_then_confirm,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,70.1500015258789
+IWVL.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,70.8499984741211
 IWVL.MI,25_25_50,2026-03-10,2026-03-11,red_contraction_entry_1_of_2,0.0,0.25,54.68000030517578
 IWVL.MI,25_25_50,2026-03-11,2026-03-12,red_contraction_entry_2_of_2,0.25,0.5,54.77000045776367
 IWVL.MI,25_25_50,2026-04-10,2026-04-13,green_confirmation_add_50,0.5,1.0,56.06999969482422
@@ -878,6 +892,7 @@ IWVL.MI,25_25_50,2026-11-11,2026-11-12,red_contraction_entry_1_of_2,0.0,0.25,70.
 IWVL.MI,25_25_50,2026-11-12,2026-11-13,red_contraction_entry_2_of_2,0.25,0.5,70.16000366210938
 IWVL.MI,25_25_50,2026-12-16,2026-12-17,red_first_25,0.5,0.25,68.69000244140625
 IWVL.MI,25_25_50,2026-12-21,2026-12-22,red_persistence_exit_25,0.25,0.0,70.1500015258789
+IWVL.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,70.8499984741211
 MCEU.PA,full_red,2026-02-18,2026-02-19,green_confirmation_add_50,0.0,0.5,148.36000061035156
 MCEU.PA,full_red,2026-03-06,2026-03-09,red_full_exit,0.5,0.0,134.5800018310547
 MCEU.PA,full_red,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,136.94000244140625
@@ -940,6 +955,7 @@ MEEQ.MI,full_red,2026-10-19,2026-10-20,green_confirmation_add_50,0.5,1.0,19.0440
 MEEQ.MI,full_red,2026-10-22,2026-10-23,green_contraction_sell_50,1.0,0.5,18.969999313354492
 MEEQ.MI,full_red,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,19.802000045776367
 MEEQ.MI,full_red,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,19.780000686645508
+MEEQ.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,19.959999084472656
 MEEQ.MI,half_then_confirm,2026-01-27,2026-01-28,green_confirmation_add_50,0.0,0.5,17.450000762939453
 MEEQ.MI,half_then_confirm,2026-03-10,2026-03-11,red_first_50,0.5,0.0,17.27400016784668
 MEEQ.MI,half_then_confirm,2026-03-17,2026-03-18,red_contraction_entry_1_of_2,0.0,0.25,17.48200035095215
@@ -954,6 +970,7 @@ MEEQ.MI,half_then_confirm,2026-10-19,2026-10-20,green_confirmation_add_50,0.5,1.
 MEEQ.MI,half_then_confirm,2026-10-22,2026-10-23,green_contraction_sell_50,1.0,0.5,18.969999313354492
 MEEQ.MI,half_then_confirm,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,19.802000045776367
 MEEQ.MI,half_then_confirm,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,19.780000686645508
+MEEQ.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,19.959999084472656
 MEEQ.MI,25_25_50,2026-01-27,2026-01-28,green_confirmation_add_50,0.0,0.5,17.450000762939453
 MEEQ.MI,25_25_50,2026-03-10,2026-03-11,red_first_25,0.5,0.25,17.27400016784668
 MEEQ.MI,25_25_50,2026-03-12,2026-03-13,red_persistence_exit_25,0.25,0.0,17.257999420166016
@@ -971,6 +988,7 @@ MEEQ.MI,25_25_50,2026-10-19,2026-10-20,green_confirmation_add_50,0.5,1.0,19.0440
 MEEQ.MI,25_25_50,2026-10-22,2026-10-23,green_contraction_sell_50,1.0,0.5,18.969999313354492
 MEEQ.MI,25_25_50,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,19.802000045776367
 MEEQ.MI,25_25_50,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,19.780000686645508
+MEEQ.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,19.959999084472656
 MWEQ.MI,full_red,2026-02-04,2026-02-05,green_confirmation_add_50,0.0,0.5,5.452000141143799
 MWEQ.MI,full_red,2026-03-20,2026-03-23,red_full_exit,0.5,0.0,5.193999767303467
 MWEQ.MI,full_red,2026-03-26,2026-03-27,red_contraction_entry_1_of_2,0.0,0.25,5.309000015258789
@@ -1030,6 +1048,7 @@ QCEU.MI,full_red,2026-10-16,2026-10-19,green_confirmation_add_50,0.5,1.0,125.199
 QCEU.MI,full_red,2026-10-22,2026-10-23,green_contraction_sell_50,1.0,0.5,125.66000366210938
 QCEU.MI,full_red,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,130.13999938964844
 QCEU.MI,full_red,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,130.24000549316406
+QCEU.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,131.02000427246094
 QCEU.MI,half_then_confirm,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,111.76000213623047
 QCEU.MI,half_then_confirm,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,111.33999633789062
 QCEU.MI,half_then_confirm,2026-04-17,2026-04-20,green_confirmation_add_50,0.5,1.0,119.5999984741211
@@ -1044,6 +1063,7 @@ QCEU.MI,half_then_confirm,2026-09-17,2026-09-18,red_persistence_exit_50,0.25,0.0
 QCEU.MI,half_then_confirm,2026-10-16,2026-10-19,green_confirmation_add_50,0.0,0.5,125.19999694824219
 QCEU.MI,half_then_confirm,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,130.13999938964844
 QCEU.MI,half_then_confirm,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,130.24000549316406
+QCEU.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,131.02000427246094
 QCEU.MI,25_25_50,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,111.76000213623047
 QCEU.MI,25_25_50,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,111.33999633789062
 QCEU.MI,25_25_50,2026-04-17,2026-04-20,green_confirmation_add_50,0.5,1.0,119.5999984741211
@@ -1060,6 +1080,7 @@ QCEU.MI,25_25_50,2026-09-29,2026-09-30,red_slope_acceleration_exit_50,0.5,0.0,12
 QCEU.MI,25_25_50,2026-10-16,2026-10-19,green_confirmation_add_50,0.0,0.5,125.19999694824219
 QCEU.MI,25_25_50,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,130.13999938964844
 QCEU.MI,25_25_50,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,130.24000549316406
+QCEU.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,131.02000427246094
 QDVA.DE,full_red,2026-02-17,2026-02-18,red_contraction_entry_1_of_2,0.0,0.25,14.699999809265137
 QDVA.DE,full_red,2026-02-18,2026-02-19,red_contraction_entry_2_of_2,0.25,0.5,14.878000259399414
 QDVA.DE,full_red,2026-03-02,2026-03-03,green_confirmation_add_50,0.5,1.0,14.831999778747559
@@ -1144,6 +1165,7 @@ QDVB.DE,full_red,2026-12-02,2026-12-03,green_confirmation_add_50,0.0,0.5,17.0779
 QDVB.DE,full_red,2026-12-11,2026-12-14,red_full_exit,0.5,0.0,16.600000381469727
 QDVB.DE,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,17.09600067138672
 QDVB.DE,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,17.025999069213867
+QDVB.DE,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,17.326000213623047
 QDVB.DE,half_then_confirm,2026-02-20,2026-02-23,green_confirmation_add_50,0.0,0.5,14.449999809265137
 QDVB.DE,half_then_confirm,2026-03-20,2026-03-23,red_first_50,0.5,0.0,13.899999618530273
 QDVB.DE,half_then_confirm,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,14.097999572753906
@@ -1164,6 +1186,7 @@ QDVB.DE,half_then_confirm,2026-12-02,2026-12-03,green_confirmation_add_50,0.0,0.
 QDVB.DE,half_then_confirm,2026-12-11,2026-12-14,red_first_50,0.5,0.0,16.600000381469727
 QDVB.DE,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,17.09600067138672
 QDVB.DE,half_then_confirm,2026-12-21,2026-12-22,red_persistence_exit_50,0.25,0.0,17.025999069213867
+QDVB.DE,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,17.326000213623047
 QDVB.DE,25_25_50,2026-02-20,2026-02-23,green_confirmation_add_50,0.0,0.5,14.449999809265137
 QDVB.DE,25_25_50,2026-03-20,2026-03-23,red_first_25,0.5,0.25,13.899999618530273
 QDVB.DE,25_25_50,2026-03-24,2026-03-25,red_persistence_exit_25,0.25,0.0,14.142000198364258
@@ -1188,6 +1211,7 @@ QDVB.DE,25_25_50,2026-12-11,2026-12-14,red_first_25,0.5,0.25,16.600000381469727
 QDVB.DE,25_25_50,2026-12-15,2026-12-16,red_persistence_exit_25,0.25,0.0,16.125999450683594
 QDVB.DE,25_25_50,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,17.09600067138672
 QDVB.DE,25_25_50,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,17.025999069213867
+QDVB.DE,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,17.326000213623047
 QDVE.DE,full_red,2026-01-26,2026-01-27,red_contraction_entry_1_of_2,0.0,0.25,35.369998931884766
 QDVE.DE,full_red,2026-01-28,2026-01-29,red_contraction_entry_2_of_2,0.25,0.5,35.2400016784668
 QDVE.DE,full_red,2026-04-15,2026-04-16,green_confirmation_add_50,0.5,1.0,36.5099983215332
@@ -1257,6 +1281,7 @@ QDVI.DE,full_red,2026-11-12,2026-11-13,red_contraction_entry_2_of_2,0.25,0.5,16.
 QDVI.DE,full_red,2026-12-11,2026-12-14,red_full_exit,0.5,0.0,16.15999984741211
 QDVI.DE,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,16.56999969482422
 QDVI.DE,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,16.45800018310547
+QDVI.DE,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,16.576000213623047
 QDVI.DE,half_then_confirm,2026-03-16,2026-03-17,green_confirmation_add_50,0.0,0.5,11.98799991607666
 QDVI.DE,half_then_confirm,2026-03-24,2026-03-25,red_first_50,0.5,0.0,12.001999855041504
 QDVI.DE,half_then_confirm,2026-04-01,2026-04-02,red_contraction_entry_1_of_2,0.0,0.25,11.758000373840332
@@ -1278,6 +1303,7 @@ QDVI.DE,half_then_confirm,2026-11-11,2026-11-12,red_contraction_entry_1_of_2,0.0
 QDVI.DE,half_then_confirm,2026-11-12,2026-11-13,red_persistence_exit_50,0.25,0.0,16.496000289916992
 QDVI.DE,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,16.56999969482422
 QDVI.DE,half_then_confirm,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,16.45800018310547
+QDVI.DE,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,16.576000213623047
 QDVI.DE,25_25_50,2026-03-16,2026-03-17,green_confirmation_add_50,0.0,0.5,11.98799991607666
 QDVI.DE,25_25_50,2026-03-24,2026-03-25,red_first_25,0.5,0.25,12.001999855041504
 QDVI.DE,25_25_50,2026-03-26,2026-03-27,red_persistence_exit_25,0.25,0.0,11.85200023651123
@@ -1305,6 +1331,7 @@ QDVI.DE,25_25_50,2026-12-11,2026-12-14,red_first_25,0.5,0.25,16.15999984741211
 QDVI.DE,25_25_50,2026-12-15,2026-12-16,red_persistence_exit_25,0.25,0.0,15.821999549865723
 QDVI.DE,25_25_50,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,16.56999969482422
 QDVI.DE,25_25_50,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,16.45800018310547
+QDVI.DE,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,16.576000213623047
 RBOT.MI,full_red,2026-01-05,2026-01-06,green_confirmation_add_50,0.0,0.5,14.248000144958496
 RBOT.MI,full_red,2026-03-02,2026-03-03,green_confirmation_add_50,0.5,1.0,14.11400032043457
 RBOT.MI,full_red,2026-03-13,2026-03-16,red_full_exit,1.0,0.0,13.831999778747559
@@ -1452,6 +1479,7 @@ SJPA.MI,full_red,2026-12-07,2026-12-08,green_contraction_sell_50,1.0,0.5,71.5199
 SJPA.MI,full_red,2026-12-14,2026-12-15,red_full_exit,0.5,0.0,69.97000122070312
 SJPA.MI,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,72.7300033569336
 SJPA.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,72.69000244140625
+SJPA.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.16999816894531
 SJPA.MI,half_then_confirm,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,62.63999938964844
 SJPA.MI,half_then_confirm,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,62.04999923706055
 SJPA.MI,half_then_confirm,2026-04-14,2026-04-15,green_confirmation_add_50,0.5,1.0,64.55999755859375
@@ -1466,6 +1494,7 @@ SJPA.MI,half_then_confirm,2026-12-07,2026-12-08,green_contraction_sell_50,1.0,0.
 SJPA.MI,half_then_confirm,2026-12-14,2026-12-15,red_first_50,0.5,0.0,69.97000122070312
 SJPA.MI,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,72.7300033569336
 SJPA.MI,half_then_confirm,2026-12-21,2026-12-22,red_persistence_exit_50,0.25,0.0,72.69000244140625
+SJPA.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,73.16999816894531
 SJPA.MI,25_25_50,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,62.63999938964844
 SJPA.MI,25_25_50,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,62.04999923706055
 SJPA.MI,25_25_50,2026-04-14,2026-04-15,green_confirmation_add_50,0.5,1.0,64.55999755859375
@@ -1482,6 +1511,7 @@ SJPA.MI,25_25_50,2026-12-14,2026-12-15,red_first_25,0.5,0.25,69.97000122070312
 SJPA.MI,25_25_50,2026-12-16,2026-12-17,red_persistence_exit_25,0.25,0.0,70.62000274658203
 SJPA.MI,25_25_50,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,72.7300033569336
 SJPA.MI,25_25_50,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,72.69000244140625
+SJPA.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.16999816894531
 SMEA.MI,full_red,2026-01-27,2026-01-28,green_confirmation_add_50,0.0,0.5,97.25
 SMEA.MI,full_red,2026-03-09,2026-03-10,red_full_exit,0.5,0.0,96.3499984741211
 SMEA.MI,full_red,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,92.91000366210938
@@ -1502,6 +1532,7 @@ SMEA.MI,full_red,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,107.419
 SMEA.MI,full_red,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,107.12000274658203
 SMEA.MI,full_red,2026-12-17,2026-12-21,red_full_exit,0.5,0.0,105.27999877929688
 SMEA.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_1_of_2,0.0,0.25,106.23999786376953
+SMEA.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,108.27999877929688
 SMEA.MI,half_then_confirm,2026-01-27,2026-01-28,green_confirmation_add_50,0.0,0.5,97.25
 SMEA.MI,half_then_confirm,2026-03-09,2026-03-10,red_first_50,0.5,0.0,96.3499984741211
 SMEA.MI,half_then_confirm,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,92.91000366210938
@@ -1520,6 +1551,7 @@ SMEA.MI,half_then_confirm,2026-11-26,2026-11-27,red_persistence_exit_50,0.25,0.0
 SMEA.MI,half_then_confirm,2026-12-02,2026-12-03,green_confirmation_add_50,0.0,0.5,107.41999816894531
 SMEA.MI,half_then_confirm,2026-12-17,2026-12-21,red_first_50,0.5,0.0,105.27999877929688
 SMEA.MI,half_then_confirm,2026-12-21,2026-12-22,red_contraction_entry_1_of_2,0.0,0.25,106.23999786376953
+SMEA.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,108.27999877929688
 SMEA.MI,25_25_50,2026-01-27,2026-01-28,green_confirmation_add_50,0.0,0.5,97.25
 SMEA.MI,25_25_50,2026-03-09,2026-03-10,red_first_25,0.5,0.25,96.3499984741211
 SMEA.MI,25_25_50,2026-03-11,2026-03-12,red_persistence_exit_25,0.25,0.0,95.58000183105469
@@ -1541,6 +1573,7 @@ SMEA.MI,25_25_50,2026-11-26,2026-11-27,red_contraction_entry_2_of_2,0.0,0.5,104.
 SMEA.MI,25_25_50,2026-12-02,2026-12-03,green_confirmation_add_50,0.5,1.0,107.41999816894531
 SMEA.MI,25_25_50,2026-12-08,2026-12-09,green_contraction_sell_50,1.0,0.5,107.12000274658203
 SMEA.MI,25_25_50,2026-12-17,2026-12-21,red_first_25,0.5,0.25,105.27999877929688
+SMEA.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.25,0.75,108.27999877929688
 SWDA.MI,full_red,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,109.66999816894531
 SWDA.MI,full_red,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,108.9000015258789
 SWDA.MI,full_red,2026-04-13,2026-04-14,green_confirmation_add_50,0.5,1.0,113.37999725341797
@@ -1560,6 +1593,7 @@ SWDA.MI,full_red,2026-12-07,2026-12-08,green_contraction_sell_50,1.0,0.5,128.339
 SWDA.MI,full_red,2026-12-10,2026-12-11,red_full_exit,0.5,0.0,124.52999877929688
 SWDA.MI,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,130.77999877929688
 SWDA.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,130.77999877929688
+SWDA.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,132.85000610351562
 SWDA.MI,half_then_confirm,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,109.66999816894531
 SWDA.MI,half_then_confirm,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,108.9000015258789
 SWDA.MI,half_then_confirm,2026-04-13,2026-04-14,green_confirmation_add_50,0.5,1.0,113.37999725341797
@@ -1577,6 +1611,7 @@ SWDA.MI,half_then_confirm,2026-12-03,2026-12-04,green_confirmation_add_50,0.0,0.
 SWDA.MI,half_then_confirm,2026-12-10,2026-12-11,red_first_50,0.5,0.0,124.52999877929688
 SWDA.MI,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,130.77999877929688
 SWDA.MI,half_then_confirm,2026-12-21,2026-12-22,red_persistence_exit_50,0.25,0.0,130.77999877929688
+SWDA.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,132.85000610351562
 SWDA.MI,25_25_50,2026-03-25,2026-03-26,red_contraction_entry_1_of_2,0.0,0.25,109.66999816894531
 SWDA.MI,25_25_50,2026-03-26,2026-03-27,red_contraction_entry_2_of_2,0.25,0.5,108.9000015258789
 SWDA.MI,25_25_50,2026-04-13,2026-04-14,green_confirmation_add_50,0.5,1.0,113.37999725341797
@@ -1596,6 +1631,7 @@ SWDA.MI,25_25_50,2026-12-10,2026-12-11,red_first_25,0.5,0.25,124.52999877929688
 SWDA.MI,25_25_50,2026-12-14,2026-12-15,red_persistence_exit_25,0.25,0.0,125.91000366210938
 SWDA.MI,25_25_50,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,130.77999877929688
 SWDA.MI,25_25_50,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,130.77999877929688
+SWDA.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,132.85000610351562
 VCEU.MI,full_red,2026-03-11,2026-03-12,red_contraction_entry_1_of_2,0.0,0.25,419.1499938964844
 VCEU.MI,full_red,2026-03-13,2026-03-16,red_contraction_entry_2_of_2,0.25,0.5,420.8500061035156
 VCEU.MI,full_red,2026-04-10,2026-04-13,green_confirmation_add_50,0.5,1.0,434.1000061035156
@@ -1649,6 +1685,7 @@ WELE.MI,full_red,2026-10-09,2026-10-12,green_confirmation_add_50,0.5,1.0,14.2340
 WELE.MI,full_red,2026-10-19,2026-10-20,green_contraction_sell_50,1.0,0.5,14.260000228881836
 WELE.MI,full_red,2026-11-27,2026-11-30,green_confirmation_add_50,0.5,1.0,15.223999977111816
 WELE.MI,full_red,2026-12-07,2026-12-08,green_contraction_sell_50,1.0,0.5,15.149999618530273
+WELE.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,15.329999923706055
 WELE.MI,half_then_confirm,2026-02-04,2026-02-05,green_confirmation_add_50,0.0,0.5,12.640000343322754
 WELE.MI,half_then_confirm,2026-03-26,2026-03-27,red_first_50,0.5,0.0,12.15999984741211
 WELE.MI,half_then_confirm,2026-04-14,2026-04-15,green_confirmation_add_50,0.0,0.5,12.479999542236328
@@ -1660,6 +1697,7 @@ WELE.MI,half_then_confirm,2026-09-15,2026-09-16,red_persistence_exit_50,0.25,0.0
 WELE.MI,half_then_confirm,2026-10-09,2026-10-12,green_confirmation_add_50,0.0,0.5,14.234000205993652
 WELE.MI,half_then_confirm,2026-11-27,2026-11-30,green_confirmation_add_50,0.5,1.0,15.223999977111816
 WELE.MI,half_then_confirm,2026-12-07,2026-12-08,green_contraction_sell_50,1.0,0.5,15.149999618530273
+WELE.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,15.329999923706055
 WELE.MI,25_25_50,2026-02-04,2026-02-05,green_confirmation_add_50,0.0,0.5,12.640000343322754
 WELE.MI,25_25_50,2026-03-26,2026-03-27,red_first_25,0.5,0.25,12.15999984741211
 WELE.MI,25_25_50,2026-03-30,2026-03-31,red_persistence_exit_25,0.25,0.0,12.192000389099121
@@ -1674,6 +1712,7 @@ WELE.MI,25_25_50,2026-10-01,2026-10-02,red_slope_acceleration_exit_50,0.5,0.0,13
 WELE.MI,25_25_50,2026-10-09,2026-10-12,green_confirmation_add_50,0.0,0.5,14.234000205993652
 WELE.MI,25_25_50,2026-11-27,2026-11-30,green_confirmation_add_50,0.5,1.0,15.223999977111816
 WELE.MI,25_25_50,2026-12-07,2026-12-08,green_contraction_sell_50,1.0,0.5,15.149999618530273
+WELE.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,15.329999923706055
 XAIX.MI,full_red,2026-01-27,2026-01-28,green_confirmation_add_50,0.0,0.5,157.5500030517578
 XAIX.MI,full_red,2026-02-06,2026-02-09,red_full_exit,0.5,0.0,151.47999572753906
 XAIX.MI,full_red,2026-02-18,2026-02-19,red_contraction_entry_1_of_2,0.0,0.25,151.44000244140625
@@ -1696,6 +1735,7 @@ XAIX.MI,full_red,2026-11-04,2026-11-05,red_full_exit,0.5,0.0,201.2899932861328
 XAIX.MI,full_red,2026-11-10,2026-11-11,red_contraction_entry_1_of_2,0.0,0.25,200.8000030517578
 XAIX.MI,full_red,2026-11-11,2026-11-12,red_contraction_entry_2_of_2,0.25,0.5,201.8699951171875
 XAIX.MI,full_red,2026-12-10,2026-12-11,red_full_exit,0.5,0.0,192.38999938964844
+XAIX.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,212.66000366210938
 XAIX.MI,half_then_confirm,2026-01-27,2026-01-28,green_confirmation_add_50,0.0,0.5,157.5500030517578
 XAIX.MI,half_then_confirm,2026-02-06,2026-02-09,red_first_50,0.5,0.0,151.47999572753906
 XAIX.MI,half_then_confirm,2026-02-18,2026-02-19,red_contraction_entry_1_of_2,0.0,0.25,151.44000244140625
@@ -1718,6 +1758,7 @@ XAIX.MI,half_then_confirm,2026-09-01,2026-09-02,green_confirmation_add_50,0.0,0.
 XAIX.MI,half_then_confirm,2026-11-04,2026-11-05,red_first_50,0.5,0.0,201.2899932861328
 XAIX.MI,half_then_confirm,2026-11-10,2026-11-11,red_contraction_entry_1_of_2,0.0,0.25,200.8000030517578
 XAIX.MI,half_then_confirm,2026-11-11,2026-11-12,red_persistence_exit_50,0.25,0.0,201.8699951171875
+XAIX.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,212.66000366210938
 XAIX.MI,25_25_50,2026-01-27,2026-01-28,green_confirmation_add_50,0.0,0.5,157.5500030517578
 XAIX.MI,25_25_50,2026-02-06,2026-02-09,red_first_25,0.5,0.25,151.47999572753906
 XAIX.MI,25_25_50,2026-02-10,2026-02-11,red_persistence_exit_25,0.25,0.0,151.7899932861328
@@ -1745,6 +1786,7 @@ XAIX.MI,25_25_50,2026-11-10,2026-11-11,red_contraction_entry_1_of_2,0.0,0.25,200
 XAIX.MI,25_25_50,2026-11-11,2026-11-12,red_contraction_entry_2_of_2,0.25,0.5,201.8699951171875
 XAIX.MI,25_25_50,2026-12-10,2026-12-11,red_first_25,0.5,0.25,192.38999938964844
 XAIX.MI,25_25_50,2026-12-14,2026-12-15,red_persistence_exit_25,0.25,0.0,196.0
+XAIX.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,212.66000366210938
 XDEM.MI,full_red,2026-02-12,2026-02-13,green_confirmation_add_50,0.0,0.5,70.61000061035156
 XDEM.MI,full_red,2026-02-18,2026-02-19,green_confirmation_add_50,0.5,1.0,72.27999877929688
 XDEM.MI,full_red,2026-02-23,2026-02-24,green_contraction_sell_50,1.0,0.5,71.69000244140625
@@ -1829,6 +1871,7 @@ XDEV.MI,full_red,2026-11-12,2026-11-13,red_contraction_entry_2_of_2,0.25,0.5,72.
 XDEV.MI,full_red,2026-12-16,2026-12-17,red_full_exit,0.5,0.0,71.13999938964844
 XDEV.MI,full_red,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,72.80000305175781
 XDEV.MI,full_red,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,72.66999816894531
+XDEV.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.27999877929688
 XDEV.MI,half_then_confirm,2026-03-10,2026-03-11,red_contraction_entry_1_of_2,0.0,0.25,56.279998779296875
 XDEV.MI,half_then_confirm,2026-03-11,2026-03-12,red_contraction_entry_2_of_2,0.25,0.5,56.36000061035156
 XDEV.MI,half_then_confirm,2026-04-10,2026-04-13,green_confirmation_add_50,0.5,1.0,57.650001525878906
@@ -1845,6 +1888,7 @@ XDEV.MI,half_then_confirm,2026-11-11,2026-11-12,red_contraction_entry_1_of_2,0.0
 XDEV.MI,half_then_confirm,2026-11-12,2026-11-13,red_persistence_exit_50,0.25,0.0,72.7300033569336
 XDEV.MI,half_then_confirm,2026-12-17,2026-12-21,red_contraction_entry_1_of_2,0.0,0.25,72.80000305175781
 XDEV.MI,half_then_confirm,2026-12-21,2026-12-22,red_contraction_entry_2_of_2,0.25,0.5,72.66999816894531
+XDEV.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.27999877929688
 XDEV.MI,25_25_50,2026-03-10,2026-03-11,red_contraction_entry_1_of_2,0.0,0.25,56.279998779296875
 XDEV.MI,25_25_50,2026-03-11,2026-03-12,red_contraction_entry_2_of_2,0.25,0.5,56.36000061035156
 XDEV.MI,25_25_50,2026-04-10,2026-04-13,green_confirmation_add_50,0.5,1.0,57.650001525878906
@@ -1862,6 +1906,7 @@ XDEV.MI,25_25_50,2026-11-11,2026-11-12,red_contraction_entry_1_of_2,0.0,0.25,72.
 XDEV.MI,25_25_50,2026-11-12,2026-11-13,red_contraction_entry_2_of_2,0.25,0.5,72.7300033569336
 XDEV.MI,25_25_50,2026-12-16,2026-12-17,red_first_25,0.5,0.25,71.13999938964844
 XDEV.MI,25_25_50,2026-12-21,2026-12-22,red_persistence_exit_25,0.25,0.0,72.66999816894531
+XDEV.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,73.27999877929688
 XDWH.MI,full_red,2026-02-06,2026-02-09,green_confirmation_add_50,0.0,0.5,50.7599983215332
 XDWH.MI,full_red,2026-03-11,2026-03-12,red_full_exit,0.5,0.0,49.755001068115234
 XDWH.MI,full_red,2026-03-16,2026-03-17,red_contraction_entry_1_of_2,0.0,0.25,49.439998626708984

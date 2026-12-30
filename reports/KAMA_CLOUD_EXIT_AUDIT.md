@@ -13,8 +13,8 @@ Universo eleggibile del repository, variante ingressi two_25. Prezzi OHLC; segna
 
 | Orizzonte | Vendite con dato | Rendimento medio sottostante | Vendite seguite da rialzo |
 |---|---:|---:|---:|
-| 5 sedute | 1741 | 0.20% | 57.6% |
-| 10 sedute | 1733 | 0.19% | 59.7% |
+| 5 sedute | 1745 | 0.21% | 57.7% |
+| 10 sedute | 1736 | 0.21% | 59.8% |
 | 20 sedute | 1729 | 0.62% | 62.5% |
 
 ## Dettaglio per tipo di uscita
