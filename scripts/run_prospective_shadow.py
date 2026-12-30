@@ -40,13 +40,14 @@ def bootstrap_new_symbols() -> list[str]:
     registry_path = ROOT / "data/sources/predictor/universe_registry.csv"
     coverage = pd.read_csv(COVERAGE).fillna("")
     registry = pd.read_csv(registry_path).fillna("")
-    known = set(coverage["yahoo_symbol"].astype(str))
+    known = set(coverage["yahoo_symbol"].astype(str)) | set(coverage["ticker_registry"].astype(str))
+    known_bases = {x.replace(".MI", "").replace(".DE", "").replace(".PA", "").replace(".LN", "") for x in known}
     added = []
     for row in registry.itertuples(index=False):
         symbol = str(row.ticker)
-        if symbol in known:
-            continue
         yahoo_symbol = symbol if symbol.endswith((".MI", ".DE", ".PA", ".LN")) else f"{symbol}.MI"
+        if symbol in known or yahoo_symbol in known or symbol in known_bases:
+            continue
         path = PRICES / f"{yahoo_symbol.replace('.', '_')}.csv"
         try:
             history = yf.download(yahoo_symbol, period="max", interval="1d", auto_adjust=False,
@@ -83,6 +84,8 @@ def bootstrap_new_symbols() -> list[str]:
             }
             added.append(yahoo_symbol)
             known.add(symbol)
+            known.add(yahoo_symbol)
+            known_bases.add(symbol)
         except Exception as exc:
             print(f"{yahoo_symbol}: bootstrap non riuscito: {type(exc).__name__}: {exc}")
     coverage.to_csv(COVERAGE, index=False)
