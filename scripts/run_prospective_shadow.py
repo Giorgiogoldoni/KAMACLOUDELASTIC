@@ -33,9 +33,66 @@ LABELS = {
 }
 
 
+
+def bootstrap_new_symbols() -> list[str]:
+    """Download full Yahoo history for registry additions, but keep them excluded
+    until a separate data-quality review explicitly admits the series."""
+    registry_path = ROOT / "data/sources/predictor/universe_registry.csv"
+    coverage = pd.read_csv(COVERAGE).fillna("")
+    registry = pd.read_csv(registry_path).fillna("")
+    known = set(coverage["yahoo_symbol"].astype(str))
+    added = []
+    for row in registry.itertuples(index=False):
+        symbol = str(row.ticker)
+        if symbol in known:
+            continue
+        yahoo_symbol = symbol if symbol.endswith((".MI", ".DE", ".PA", ".LN")) else f"{symbol}.MI"
+        path = PRICES / f"{yahoo_symbol.replace('.', '_')}.csv"
+        try:
+            history = yf.download(yahoo_symbol, period="max", interval="1d", auto_adjust=False,
+                                  actions=False, progress=False, threads=False,
+                                  multi_level_index=False)
+            if history is None or history.empty:
+                print(f"{yahoo_symbol}: storico non disponibile; resta candidato.")
+                continue
+            if isinstance(history.columns, pd.MultiIndex):
+                history.columns = history.columns.get_level_values(0)
+            history = history.reset_index()
+            if "Date" not in history.columns:
+                history = history.rename(columns={history.columns[0]: "Date"})
+            wanted = ["Date", "Open", "High", "Low", "Close", "Volume"]
+            if not set(wanted).issubset(history.columns):
+                print(f"{yahoo_symbol}: schema OHLCV incompleto; non importato.")
+                continue
+            history = history[wanted].copy()
+            history["Date"] = pd.to_datetime(history["Date"]).dt.tz_localize(None)
+            history = history.dropna(subset=["Date", "Open", "High", "Low", "Close"])
+            history = history.sort_values("Date").drop_duplicates("Date", keep="last")
+            if history.empty:
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            history.to_csv(path, index=False)
+            coverage.loc[len(coverage)] = {
+                "ticker_registry": symbol, "yahoo_symbol": yahoo_symbol,
+                "isin": str(row.isin), "category": str(row.category),
+                "status": "pending_quality_review",
+                "quality_status": "pending_quality_review",
+                "quality_flags": "new_series_requires_manual_review",
+                "bars": len(history), "first_date": history["Date"].min().date().isoformat(),
+                "last_date": history["Date"].max().date().isoformat(),
+            }
+            added.append(yahoo_symbol)
+            known.add(symbol)
+        except Exception as exc:
+            print(f"{yahoo_symbol}: bootstrap non riuscito: {type(exc).__name__}: {exc}")
+    coverage.to_csv(COVERAGE, index=False)
+    return added
+
 def refresh_prices() -> tuple[list[Path], list[str], list[str]]:
+    bootstrapped = bootstrap_new_symbols()
     coverage = pd.read_csv(COVERAGE)
     refreshed, advanced, errors = [], [], []
+    errors.extend(f"{symbol}: storico iniziale importato ma escluso fino alla verifica qualità" for symbol in bootstrapped)
     eligible = coverage[coverage["status"].isin(["downloaded", "downloaded_with_gaps"])]
     for row in eligible.itertuples(index=False):
         ticker = str(row.yahoo_symbol)
