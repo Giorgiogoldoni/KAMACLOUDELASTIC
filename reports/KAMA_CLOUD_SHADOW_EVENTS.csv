@@ -44,3 +44,15 @@ XAIX.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,212.660
 XDEV.MI,full_red,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.27999877929688,Uscita totale al primo rosso,2026-12-29T22:45+00:00
 XDEV.MI,half_then_confirm,2026-12-28,2026-12-29,green_confirmation_add_50,0.5,1.0,73.27999877929688,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-29T22:45+00:00
 XDEV.MI,25_25_50,2026-12-28,2026-12-29,green_confirmation_add_50,0.0,0.5,73.27999877929688,25% + 25% + saldo su pendenza/accelerazione,2026-12-29T22:45+00:00
+IAPD.MI,full_red,2026-12-29,2026-12-30,green_confirmation_add_50,0.5,1.0,28.229999542236328,Uscita totale al primo rosso,2026-12-30T22:51+00:00
+IAPD.MI,half_then_confirm,2026-12-29,2026-12-30,green_confirmation_add_50,0.0,0.5,28.229999542236328,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-30T22:51+00:00
+IAPD.MI,25_25_50,2026-12-29,2026-12-30,green_confirmation_add_50,0.5,1.0,28.229999542236328,25% + 25% + saldo su pendenza/accelerazione,2026-12-30T22:51+00:00
+MCEU.PA,full_red,2026-12-29,2026-12-30,green_confirmation_add_50,0.5,1.0,148.60000610351562,Uscita totale al primo rosso,2026-12-30T22:51+00:00
+MCEU.PA,half_then_confirm,2026-12-29,2026-12-30,green_confirmation_add_50,0.0,0.5,148.60000610351562,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-30T22:51+00:00
+MCEU.PA,25_25_50,2026-12-29,2026-12-30,green_confirmation_add_50,0.0,0.5,148.60000610351562,25% + 25% + saldo su pendenza/accelerazione,2026-12-30T22:51+00:00
+VCEU.MI,full_red,2026-12-29,2026-12-30,green_confirmation_add_50,0.5,1.0,491.20001220703125,Uscita totale al primo rosso,2026-12-30T22:51+00:00
+VCEU.MI,half_then_confirm,2026-12-29,2026-12-30,green_confirmation_add_50,0.0,0.5,491.20001220703125,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-30T22:51+00:00
+VCEU.MI,25_25_50,2026-12-29,2026-12-30,green_confirmation_add_50,0.25,0.75,491.20001220703125,25% + 25% + saldo su pendenza/accelerazione,2026-12-30T22:51+00:00
+WS5X.MI,full_red,2026-12-29,2026-12-30,green_confirmation_add_50,0.5,1.0,46.380001068115234,Uscita totale al primo rosso,2026-12-30T22:51+00:00
+WS5X.MI,half_then_confirm,2026-12-29,2026-12-30,green_confirmation_add_50,0.5,1.0,46.380001068115234,50% al primo rosso + saldo dopo 3 sedute rosse,2026-12-30T22:51+00:00
+WS5X.MI,25_25_50,2026-12-29,2026-12-30,green_confirmation_add_50,0.0,0.5,46.380001068115234,25% + 25% + saldo su pendenza/accelerazione,2026-12-30T22:51+00:00

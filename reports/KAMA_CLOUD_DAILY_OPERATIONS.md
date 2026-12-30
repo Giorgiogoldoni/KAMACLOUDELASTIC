@@ -1,14 +1,14 @@
 # KAMA Cloud Elastic — registro cronologico
 
-- Ultima data prezzi: **2026-12-28**
-- Operazioni registrate dal 01/01/2026: **419**
-- ETF con posizione aperta: **8**
+- Ultima data prezzi: **2026-12-30**
+- Operazioni registrate dal 01/01/2026: **454**
+- ETF con posizione aperta: **27**
 
 ## I 3 migliori ETF — rendimento totale simulato
 
 | Posizione | ETF | Rendimento |
 |---:|---|---:|
-| 1 | CIBR.MI | +20.96% |
+| 1 | CIBR.MI | +25.43% |
 | 2 | SEME.MI | +16.46% |
 | 3 | INRG.MI | +14.21% |
 
@@ -16,7 +16,7 @@
 
 | Posizione | ETF | Rendimento |
 |---:|---|---:|
-| 1 | MCEU.PA | -8.43% |
+| 1 | MCEU.PA | -8.54% |
 | 2 | RBOT.MI | -8.13% |
 | 3 | IEMO.MI | -6.52% |
 
@@ -26,14 +26,33 @@ Classifica basata sul rendimento totale cumulato della simulazione KAMA Cloud El
 
 | ETF | Posizione | Ultimo close | Data prezzo | Qualità |
 |---|---:|---:|---|---|
-| IEQU.MI | 100% | 12.9140 | 2026-12-28 | warning_gaps |
-| MWEQ.MI | 100% | 6.3510 | 2026-12-28 | pass |
-| XDWH.MI | 100% | 62.6100 | 2026-12-28 | warning_gaps |
-| CIBR.MI | 50% | 69.3900 | 2026-12-28 | pass |
-| IEWQ.MI | 50% | 7.3180 | 2026-12-28 | pass |
-| MEEQ.MI | 50% | 19.9840 | 2026-12-28 | pass |
-| QCEU.MI | 50% | 131.2200 | 2026-12-28 | pass |
-| WELE.MI | 50% | 15.3200 | 2026-12-28 | pass |
+| IEQU.MI | 100% | 12.8880 | 2026-12-30 | warning_gaps |
+| MEEQ.MI | 100% | 19.9720 | 2026-12-30 | pass |
+| MWEQ.MI | 100% | 6.3710 | 2026-12-30 | pass |
+| QCEU.MI | 100% | 131.4800 | 2026-12-30 | pass |
+| WELE.MI | 100% | 15.2980 | 2026-12-30 | pass |
+| XDWH.MI | 100% | 62.8100 | 2026-12-30 | warning_gaps |
+| CIBR.MI | 50% | 74.6000 | 2026-12-30 | pass |
+| CSSPX.MI | 50% | 750.2200 | 2026-12-30 | pass |
+| IAPD.MI | 50% | 28.2050 | 2026-12-30 | pass |
+| IEVL.MI | 50% | 14.2160 | 2026-12-30 | warning_gaps |
+| IEWQ.MI | 50% | 7.3470 | 2026-12-30 | pass |
+| ISAC.MI | 50% | 110.3000 | 2026-12-30 | pass |
+| IWQU.MI | 50% | 81.8200 | 2026-12-30 | warning_gaps |
+| IWVL.MI | 50% | 70.6600 | 2026-12-30 | warning_gaps |
+| MCEU.PA | 50% | 148.2400 | 2026-12-30 | pass |
+| QDVB.DE | 50% | 17.4100 | 2026-12-30 | pass |
+| QDVI.DE | 50% | 16.5540 | 2026-12-30 | pass |
+| SJPA.MI | 50% | 73.7200 | 2026-12-30 | pass |
+| SMEA.MI | 50% | 108.2800 | 2026-12-30 | warning_gaps |
+| SWDA.MI | 50% | 132.6100 | 2026-12-30 | pass |
+| VCEU.MI | 50% | 490.5500 | 2026-12-30 | pass |
+| WNAS.MI | 50% | 38.1600 | 2026-12-30 | warning_gaps |
+| WS5X.MI | 50% | 46.3900 | 2026-12-30 | warning_gaps |
+| WSPX.MI | 50% | 42.3600 | 2026-12-30 | warning_gaps |
+| WWRD.MI | 50% | 26.2350 | 2026-12-30 | warning_gaps |
+| XAIX.MI | 50% | 214.0300 | 2026-12-30 | pass |
+| XDEV.MI | 50% | 73.1300 | 2026-12-30 | warning_gaps |
 
 ## Significato delle indicazioni
 
@@ -48,6 +67,28 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 
 | Data esecuzione | Data segnale | ETF | Indicazione | Tranche | Posizione prima → dopo | Prezzo |
 |---|---|---|---|---:|---:|---:|
+| 2026-12-30 | 2026-12-29 | WS5X.MI | ACQUISTO | 50% | 0% → 50% | 46.3800 |
+| 2026-12-30 | 2026-12-29 | VCEU.MI | ACQUISTO | 50% | 0% → 50% | 491.2000 |
+| 2026-12-30 | 2026-12-29 | MCEU.PA | ACQUISTO | 50% | 0% → 50% | 148.6000 |
+| 2026-12-30 | 2026-12-29 | IAPD.MI | ACQUISTO | 50% | 0% → 50% | 28.2300 |
+| 2026-12-29 | 2026-12-28 | XDEV.MI | ACQUISTO | 50% | 0% → 50% | 73.2800 |
+| 2026-12-29 | 2026-12-28 | XAIX.MI | ACQUISTO | 50% | 0% → 50% | 212.6600 |
+| 2026-12-29 | 2026-12-28 | WWRD.MI | ACQUISTO | 50% | 0% → 50% | 26.2150 |
+| 2026-12-29 | 2026-12-28 | WSPX.MI | ACQUISTO | 50% | 0% → 50% | 42.4450 |
+| 2026-12-29 | 2026-12-28 | WNAS.MI | ACQUISTO | 50% | 0% → 50% | 38.3450 |
+| 2026-12-29 | 2026-12-28 | WELE.MI | INCREMENTO | 50% | 50% → 100% | 15.3300 |
+| 2026-12-29 | 2026-12-28 | SWDA.MI | ACQUISTO | 50% | 0% → 50% | 132.8500 |
+| 2026-12-29 | 2026-12-28 | SMEA.MI | ACQUISTO | 50% | 0% → 50% | 108.2800 |
+| 2026-12-29 | 2026-12-28 | SJPA.MI | ACQUISTO | 50% | 0% → 50% | 73.1700 |
+| 2026-12-29 | 2026-12-28 | QDVI.DE | ACQUISTO | 50% | 0% → 50% | 16.5760 |
+| 2026-12-29 | 2026-12-28 | QDVB.DE | ACQUISTO | 50% | 0% → 50% | 17.3260 |
+| 2026-12-29 | 2026-12-28 | QCEU.MI | INCREMENTO | 50% | 50% → 100% | 131.0200 |
+| 2026-12-29 | 2026-12-28 | MEEQ.MI | INCREMENTO | 50% | 50% → 100% | 19.9600 |
+| 2026-12-29 | 2026-12-28 | IWVL.MI | ACQUISTO | 50% | 0% → 50% | 70.8500 |
+| 2026-12-29 | 2026-12-28 | IWQU.MI | ACQUISTO | 50% | 0% → 50% | 82.0300 |
+| 2026-12-29 | 2026-12-28 | ISAC.MI | ACQUISTO | 50% | 0% → 50% | 110.5300 |
+| 2026-12-29 | 2026-12-28 | IEVL.MI | ACQUISTO | 50% | 0% → 50% | 14.1660 |
+| 2026-12-29 | 2026-12-28 | CSSPX.MI | ACQUISTO | 50% | 0% → 50% | 752.3600 |
 | 2026-12-28 | 2026-12-23 | XDWH.MI | INCREMENTO | 50% | 50% → 100% | 62.8100 |
 | 2026-12-28 | 2026-12-23 | IEWQ.MI | ACQUISTO | 50% | 0% → 50% | 7.2950 |
 | 2026-12-28 | 2026-12-23 | IEQU.MI | INCREMENTO | 50% | 50% → 100% | 12.8160 |
@@ -62,6 +103,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-12-15 | 2026-12-14 | IWQU.MI | RIDUCI | 50% | 50% → 0% | 78.1500 |
 | 2026-12-14 | 2026-12-11 | QDVB.DE | RIDUCI | 50% | 50% → 0% | 16.6000 |
 | 2026-12-14 | 2026-12-11 | IEWQ.MI | RIDUCI | 50% | 50% → 0% | 7.0460 |
+| 2026-12-11 | 2026-12-10 | WWRD.MI | RIDUCI | 50% | 50% → 0% | 24.5850 |
 | 2026-12-11 | 2026-12-10 | WSPX.MI | RIDUCI | 50% | 50% → 0% | 39.5250 |
 | 2026-12-11 | 2026-12-10 | SWDA.MI | RIDUCI | 50% | 50% → 0% | 124.5300 |
 | 2026-12-11 | 2026-12-10 | ISAC.MI | RIDUCI | 50% | 50% → 0% | 103.9100 |
@@ -70,6 +112,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-12-09 | 2026-12-08 | MEEQ.MI | RIDUCI | 50% | 100% → 50% | 19.7800 |
 | 2026-12-09 | 2026-12-08 | IEQU.MI | RIDUCI | 50% | 100% → 50% | 12.6980 |
 | 2026-12-08 | 2026-12-07 | WELE.MI | RIDUCI | 50% | 100% → 50% | 15.1500 |
+| 2026-12-04 | 2026-12-03 | WWRD.MI | ACQUISTO | 50% | 0% → 50% | 25.6150 |
 | 2026-12-04 | 2026-12-03 | WSPX.MI | ACQUISTO | 50% | 0% → 50% | 41.3200 |
 | 2026-12-04 | 2026-12-03 | WRTY.MI | ACQUISTO | 50% | 0% → 50% | 36.7850 |
 | 2026-12-04 | 2026-12-03 | SWDA.MI | ACQUISTO | 50% | 0% → 50% | 129.8000 |
@@ -97,6 +140,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-11-24 | 2026-11-23 | IWQU.MI | RIDUCI | 50% | 50% → 0% | 79.2000 |
 | 2026-11-24 | 2026-11-23 | IEVL.MI | RIDUCI | 50% | 50% → 0% | 13.5060 |
 | 2026-11-24 | 2026-11-23 | IAPD.MI | RIDUCI | 50% | 50% → 0% | 27.1991 |
+| 2026-11-23 | 2026-11-20 | WWRD.MI | RIDUCI | 100% | 100% → 0% | 24.3250 |
 | 2026-11-23 | 2026-11-20 | WSPX.MI | RIDUCI | 100% | 100% → 0% | 39.2650 |
 | 2026-11-23 | 2026-11-20 | WS5X.MI | RIDUCI | 50% | 50% → 0% | 43.7950 |
 | 2026-11-23 | 2026-11-20 | WRTY.MI | RIDUCI | 50% | 50% → 0% | 34.5350 |
@@ -107,6 +151,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-11-20 | 2026-11-19 | ISAC.MI | RIDUCI | 50% | 50% → 0% | 103.4900 |
 | 2026-11-20 | 2026-11-19 | IEMO.MI | RIDUCI | 50% | 50% → 0% | 15.0020 |
 | 2026-11-18 | 2026-11-17 | WRTY.MI | RIDUCI | 50% | 100% → 50% | 35.5400 |
+| 2026-11-17 | 2026-11-16 | WWRD.MI | INCREMENTO | 50% | 50% → 100% | 25.4850 |
 | 2026-11-17 | 2026-11-16 | SWDA.MI | INCREMENTO | 50% | 50% → 100% | 128.7400 |
 | 2026-11-17 | 2026-11-16 | IWQU.MI | RIDUCI | 50% | 100% → 50% | 80.3800 |
 | 2026-11-17 | 2026-11-16 | ISAC.MI | ACQUISTO | 50% | 0% → 50% | 107.2600 |
@@ -186,9 +231,11 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-09-22 | 2026-09-21 | WNAS.MI | ACQUISTO | 50% | 0% → 50% | 38.8800 |
 | 2026-09-21 | 2026-09-18 | XDWH.MI | ACQUISTO | 50% | 0% → 50% | 53.8800 |
 | 2026-09-21 | 2026-09-18 | WS5X.MI | RIDUCI | 50% | 50% → 0% | 45.9650 |
+| 2026-09-18 | 2026-09-17 | WWRD.MI | ACQUISTO | 50% | 0% → 50% | 25.2750 |
 | 2026-09-18 | 2026-09-17 | WSPX.MI | INCREMENTO | 50% | 50% → 100% | 40.6450 |
 | 2026-09-18 | 2026-09-17 | SWDA.MI | INCREMENTO | 50% | 50% → 100% | 127.6900 |
 | 2026-09-18 | 2026-09-17 | CSSPX.MI | INCREMENTO | 50% | 50% → 100% | 720.0700 |
+| 2026-09-16 | 2026-09-15 | WWRD.MI | RIDUCI | 50% | 50% → 0% | 24.9750 |
 | 2026-09-16 | 2026-09-15 | SMEA.MI | RIDUCI | 50% | 50% → 0% | 103.5200 |
 | 2026-09-16 | 2026-09-15 | RBOT.MI | RIDUCI | 100% | 100% → 0% | 17.8680 |
 | 2026-09-16 | 2026-09-15 | MWEQ.MI | RIDUCI | 50% | 50% → 0% | 5.9140 |
@@ -228,6 +275,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-08-14 | 2026-08-13 | WNAS.MI | ACQUISTO | 50% | 0% → 50% | 38.1750 |
 | 2026-08-13 | 2026-08-12 | XDWH.MI | RIDUCI | 50% | 100% → 50% | 54.1200 |
 | 2026-08-13 | 2026-08-12 | QDVI.DE | ACQUISTO | 50% | 0% → 50% | 16.6020 |
+| 2026-08-12 | 2026-08-11 | WWRD.MI | RIDUCI | 50% | 100% → 50% | 25.4900 |
 | 2026-08-12 | 2026-08-11 | WSPE.MI | RIDUCI | 50% | 100% → 50% | 28.9000 |
 | 2026-08-12 | 2026-08-11 | SWDA.MI | RIDUCI | 50% | 100% → 50% | 128.7500 |
 | 2026-08-12 | 2026-08-11 | ISAC.MI | RIDUCI | 50% | 100% → 50% | 108.0800 |
@@ -243,6 +291,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-08-06 | 2026-08-05 | WSPX.MI | ACQUISTO | 50% | 0% → 50% | 40.7600 |
 | 2026-08-06 | 2026-08-05 | SJPA.MI | INCREMENTO | 50% | 50% → 100% | 71.3600 |
 | 2026-08-06 | 2026-08-05 | RBOT.MI | ACQUISTO | 50% | 0% → 50% | 18.4180 |
+| 2026-08-05 | 2026-08-04 | WWRD.MI | INCREMENTO | 50% | 50% → 100% | 25.5100 |
 | 2026-08-05 | 2026-08-04 | WSPE.MI | INCREMENTO | 50% | 50% → 100% | 29.0000 |
 | 2026-08-05 | 2026-08-04 | ISAC.MI | INCREMENTO | 50% | 50% → 100% | 108.0400 |
 | 2026-08-05 | 2026-08-04 | HMCH.MI | ACQUISTO | 50% | 0% → 50% | 6.6789 |
@@ -278,6 +327,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-06-30 | 2026-06-29 | CIBR.MI | INCREMENTO | 50% | 50% → 100% | 48.5650 |
 | 2026-06-29 | 2026-06-26 | QDVI.DE | RIDUCI | 50% | 100% → 50% | 16.8560 |
 | 2026-06-25 | 2026-06-24 | IAPD.MI | RIDUCI | 50% | 50% → 0% | 25.6032 |
+| 2026-06-24 | 2026-06-23 | WWRD.MI | RIDUCI | 50% | 100% → 50% | 24.6100 |
 | 2026-06-24 | 2026-06-23 | SWDA.MI | RIDUCI | 50% | 100% → 50% | 124.0900 |
 | 2026-06-24 | 2026-06-23 | SEME.MI | RIDUCI | 50% | 100% → 50% | 19.9700 |
 | 2026-06-24 | 2026-06-23 | RBOT.MI | RIDUCI | 50% | 100% → 50% | 18.5540 |
@@ -292,6 +342,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-06-18 | 2026-06-17 | CSSPX.MI | INCREMENTO | 50% | 50% → 100% | 699.7100 |
 | 2026-06-18 | 2026-06-17 | CSPXJ.MI | ACQUISTO | 50% | 0% → 50% | 207.5500 |
 | 2026-06-17 | 2026-06-16 | XDEV.MI | INCREMENTO | 50% | 50% → 100% | 71.8700 |
+| 2026-06-17 | 2026-06-16 | WWRD.MI | INCREMENTO | 50% | 50% → 100% | 24.6200 |
 | 2026-06-17 | 2026-06-16 | SWDA.MI | INCREMENTO | 50% | 50% → 100% | 124.1100 |
 | 2026-06-17 | 2026-06-16 | IWVL.MI | INCREMENTO | 50% | 50% → 100% | 69.6300 |
 | 2026-06-17 | 2026-06-16 | ISAC.MI | INCREMENTO | 50% | 50% → 100% | 105.2700 |
@@ -364,6 +415,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-04-13 | 2026-04-10 | INRG.MI | INCREMENTO | 50% | 50% → 100% | 9.2201 |
 | 2026-04-13 | 2026-04-10 | IAPD.MI | INCREMENTO | 50% | 50% → 100% | 25.7804 |
 | 2026-04-10 | 2026-04-09 | XDEM.MI | ACQUISTO | 50% | 0% → 50% | 73.4300 |
+| 2026-04-10 | 2026-04-09 | WWRD.MI | ACQUISTO | 50% | 0% → 50% | 22.5000 |
 | 2026-04-10 | 2026-04-09 | SEME.MI | ACQUISTO | 50% | 0% → 50% | 12.1540 |
 | 2026-04-10 | 2026-04-09 | QDVI.DE | ACQUISTO | 50% | 0% → 50% | 12.4160 |
 | 2026-04-10 | 2026-04-09 | QDVA.DE | ACQUISTO | 50% | 0% → 50% | 15.4040 |
@@ -391,6 +443,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-03-25 | 2026-03-24 | IEWQ.MI | RIDUCI | 50% | 50% → 0% | 5.8460 |
 | 2026-03-25 | 2026-03-24 | CIBR.MI | RIDUCI | 50% | 50% → 0% | 33.5850 |
 | 2026-03-23 | 2026-03-20 | XDEM.MI | RIDUCI | 50% | 50% → 0% | 66.6400 |
+| 2026-03-23 | 2026-03-20 | WWRD.MI | RIDUCI | 50% | 50% → 0% | 21.3700 |
 | 2026-03-23 | 2026-03-20 | QDVB.DE | RIDUCI | 50% | 50% → 0% | 13.9000 |
 | 2026-03-23 | 2026-03-20 | MWEQ.MI | RIDUCI | 50% | 50% → 0% | 5.1940 |
 | 2026-03-23 | 2026-03-20 | IWMO.MI | RIDUCI | 50% | 50% → 0% | 79.1100 |
@@ -402,6 +455,7 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 | 2026-03-19 | 2026-03-18 | INRG.MI | RIDUCI | 50% | 100% → 50% | 9.1674 |
 | 2026-03-18 | 2026-03-17 | XAIX.MI | ACQUISTO | 50% | 0% → 50% | 158.0100 |
 | 2026-03-18 | 2026-03-17 | IAPD.MI | INCREMENTO | 25% | 25% → 50% | 25.8675 |
+| 2026-03-17 | 2026-03-16 | WWRD.MI | ACQUISTO | 50% | 0% → 50% | 22.2950 |
 | 2026-03-17 | 2026-03-16 | WNAS.MI | INCREMENTO | 50% | 50% → 100% | 31.3100 |
 | 2026-03-17 | 2026-03-16 | SEME.MI | INCREMENTO | 50% | 50% → 100% | 11.2600 |
 | 2026-03-17 | 2026-03-16 | QDVI.DE | ACQUISTO | 50% | 0% → 50% | 11.9880 |
@@ -471,5 +525,3 @@ Le indicazioni descrivono esclusivamente la simulazione sperimentale: non sono o
 > Le percentuali sono quote del modello sul singolo ETF. Gli ETF sono simulati separatamente: la somma non rappresenta un portafoglio normalizzato al 100%.
 
 Segnale alla chiusura ed esecuzione all'apertura successiva. Simulazione dal 01/01/2026; storico precedente usato per il warm-up. Non è un registro di ordini reali.
-
-ETF non elaborati: WWRD.MI
