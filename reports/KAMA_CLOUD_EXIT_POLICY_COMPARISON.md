@@ -1,13 +1,13 @@
 # KAMA CLOUD ELASTIC 2.0 — confronto delle politiche di uscita
 
-ETF eleggibili analizzati: **39**. Ingressi invariati rispetto al modello two_25; segnali alla chiusura ed esecuzione all'apertura successiva.
+ETF eleggibili analizzati: **40**. Ingressi invariati rispetto al modello two_25; segnali alla chiusura ed esecuzione all'apertura successiva.
 Nessun costo, spread, imposta o dividendo incluso. Medie calcolate dando lo stesso peso a ciascun ETF.
 
 | Politica | ETF | CAGR medio | CAGR mediano | Rendimento totale medio | Drawdown medio | Esposizione media | Operazioni medie |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 39 | 5.72% | 5.64% | 63.59% | -17.98% | 49.29% | 193.9 |
-| Uscita totale al primo rosso | 39 | 6.25% | 6.13% | 76.23% | -18.51% | 51.15% | 176.3 |
-| 50% al primo rosso + 50% dopo 3 sedute rosse | 39 | 4.24% | 4.49% | 45.00% | -14.70% | 42.21% | 171.2 |
+| 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 40 | 5.68% | 5.51% | 62.48% | -17.69% | 49.56% | 190.2 |
+| Uscita totale al primo rosso | 40 | 6.11% | 5.99% | 74.83% | -18.22% | 51.24% | 172.9 |
+| 50% al primo rosso + 50% dopo 3 sedute rosse | 40 | 4.07% | 4.37% | 44.06% | -14.50% | 42.36% | 168.0 |
 
 ## Regole testate
 

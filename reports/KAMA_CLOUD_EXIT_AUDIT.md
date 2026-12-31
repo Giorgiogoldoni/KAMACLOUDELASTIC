@@ -4,25 +4,25 @@ Universo eleggibile del repository, variante ingressi two_25. Prezzi OHLC; segna
 
 ## Risultato complessivo
 
-- Vendite analizzate: **1826**.
+- Vendite analizzate: **1832**.
 - Uscite in utile rispetto al costo medio: **54.1%**.
 - Rendimento medio delle quantità vendute rispetto al costo medio: **1.27%**.
-- P&L realizzato cumulato: **1085.07 punti percentuali del capitale iniziale**.
+- P&L realizzato cumulato: **1080.35 punti percentuali del capitale iniziale**.
 
 ## Rendimento dell'ETF dopo l'esecuzione della vendita
 
 | Orizzonte | Vendite con dato | Rendimento medio sottostante | Vendite seguite da rialzo |
 |---|---:|---:|---:|
-| 5 sedute | 1822 | 0.20% | 57.5% |
-| 10 sedute | 1812 | 0.22% | 59.8% |
-| 20 sedute | 1808 | 0.66% | 62.7% |
+| 5 sedute | 1832 | 0.21% | 57.6% |
+| 10 sedute | 1824 | 0.25% | 60.0% |
+| 20 sedute | 1813 | 0.67% | 62.8% |
 
 ## Dettaglio per tipo di uscita
 
 | Tipo | Vendite | % uscite in utile | Rendimento medio uscita | P&L realizzato (punti capitale) |
 |---|---:|---:|---:|---:|
-| red_confirmation_exit | 1091 | 31.9% | -0.34% | -261.54 |
-| green_contraction_sell_50 | 735 | 87.1% | 3.66% | 1346.61 |
+| red_confirmation_exit | 1095 | 31.9% | -0.35% | -270.69 |
+| green_contraction_sell_50 | 737 | 87.1% | 3.67% | 1351.03 |
 
 ## Interpretazione e limiti
 
