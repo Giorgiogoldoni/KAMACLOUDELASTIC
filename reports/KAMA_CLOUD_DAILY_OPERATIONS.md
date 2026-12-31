@@ -1,6 +1,6 @@
 # KAMA Cloud Elastic — registro cronologico
 
-- Ultima data prezzi: **2026-12-30**
+- Ultima data prezzi: **2026-12-31**
 - Operazioni registrate dal 01/01/2026: **454**
 - ETF con posizione aperta: **27**
 
@@ -16,7 +16,7 @@
 
 | Posizione | ETF | Rendimento |
 |---:|---|---:|
-| 1 | MCEU.PA | -8.54% |
+| 1 | MCEU.PA | -8.57% |
 | 2 | RBOT.MI | -8.13% |
 | 3 | IEMO.MI | -6.52% |
 
@@ -40,7 +40,7 @@ Classifica basata sul rendimento totale cumulato della simulazione KAMA Cloud El
 | ISAC.MI | 50% | 110.3000 | 2026-12-30 | pass |
 | IWQU.MI | 50% | 81.8200 | 2026-12-30 | warning_gaps |
 | IWVL.MI | 50% | 70.6600 | 2026-12-30 | warning_gaps |
-| MCEU.PA | 50% | 148.2400 | 2026-12-30 | pass |
+| MCEU.PA | 50% | 148.1400 | 2026-12-31 | pass |
 | QDVB.DE | 50% | 17.4100 | 2026-12-30 | pass |
 | QDVI.DE | 50% | 16.5540 | 2026-12-30 | pass |
 | SJPA.MI | 50% | 73.7200 | 2026-12-30 | pass |

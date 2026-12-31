@@ -1,12 +1,12 @@
 # KAMA Cloud Elastic 2.0 — monitor prospettico shadow
 
-- Esecuzione UTC: 2026-12-30T22:51+00:00
-- Ultima seduta presente nei dati: **2026-12-30**
+- Esecuzione UTC: 2026-12-31T22:45+00:00
+- Ultima seduta presente nei dati: **2026-12-31**
 - File OHLCV riscritti dopo il controllo provider: **40**
-- Serie con una nuova data prezzo rispetto allo storico precedente: **40**
-- Serie con snapshot valido sull'ultima seduta disponibile nell'universo: **40**
+- Serie con una nuova data prezzo rispetto allo storico precedente: **1**
+- Serie con snapshot valido sull'ultima seduta disponibile nell'universo: **1**
 - Eventi shadow storici registrati: **57**
-- Nuovi eventi registrati in questa esecuzione: **12**
+- Nuovi eventi registrati in questa esecuzione: **0**
 
 ## Ultima data disponibile per ETF
 
@@ -30,7 +30,7 @@
 | QDVB.DE | 2026-12-30 | 2026-12-30 | 2026-12-29 | pass |
 | XDEQ.MI | 2026-12-23 | — | — | blocked_severe_gap |
 | QCEU.MI | 2026-12-30 | 2026-12-30 | 2026-12-29 | pass |
-| MCEU.PA | 2026-12-30 | 2026-12-30 | 2026-12-29 | pass |
+| MCEU.PA | 2026-12-31 | 2026-12-31 | 2026-12-30 | pass |
 | QDVI.DE | 2026-12-30 | 2026-12-30 | 2026-12-29 | pass |
 | VCEU.MI | 2026-12-30 | 2026-12-30 | 2026-12-29 | pass |
 | VHYA.MI | 2026-12-23 | — | — | insufficient_history |
