@@ -1,9 +1,9 @@
 # KAMA Cloud Elastic 2.0 — monitor prospettico shadow
 
-- Esecuzione UTC: 2026-12-31T22:45+00:00
+- Esecuzione UTC: 2027-01-01T22:50+00:00
 - Ultima seduta presente nei dati: **2026-12-31**
 - File OHLCV riscritti dopo il controllo provider: **40**
-- Serie con una nuova data prezzo rispetto allo storico precedente: **1**
+- Serie con una nuova data prezzo rispetto allo storico precedente: **0**
 - Serie con snapshot valido sull'ultima seduta disponibile nell'universo: **1**
 - Eventi shadow storici registrati: **57**
 - Nuovi eventi registrati in questa esecuzione: **0**
