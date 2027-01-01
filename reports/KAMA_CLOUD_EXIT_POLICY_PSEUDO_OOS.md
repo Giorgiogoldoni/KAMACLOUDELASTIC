@@ -7,7 +7,7 @@ Split per ETF: primo 70% delle barre per warm-up, ultimo 30% come test. Il porta
 | Politica | ETF | CAGR medio | CAGR mediano | Rendimento totale medio | Drawdown medio | Esposizione media | Operazioni medie |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 31 | 7.37% | 6.59% | 24.13% | -12.03% | 48.32% | 70.5 |
-| Uscita totale al primo rosso | 31 | 7.77% | 7.23% | 25.41% | -13.36% | 49.64% | 65.0 |
+| Uscita totale al primo rosso | 31 | 7.77% | 7.23% | 25.41% | -13.36% | 49.65% | 65.0 |
 | 50% al primo rosso + 50% dopo 3 sedute rosse | 31 | 5.78% | 4.14% | 17.66% | -11.31% | 41.69% | 63.0 |
 
 ## Risultati per ETF
@@ -53,9 +53,9 @@ Split per ETF: primo 70% delle barre per warm-up, ultimo 30% come test. Il porta
 | IWVL.MI | 2023-08-24–2026-12-29 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 7.23% | 26.32% | -10.96% | 52.10% | 65 |
 | IWVL.MI | 2023-08-24–2026-12-29 | Uscita totale al primo rosso | 8.07% | 29.67% | -10.96% | 52.34% | 68 |
 | IWVL.MI | 2023-08-24–2026-12-29 | 50% al primo rosso + 50% dopo 3 sedute rosse | 6.12% | 22.02% | -6.86% | 44.97% | 62 |
-| MCEU.PA | 2023-10-16–2026-12-29 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 8.73% | 30.77% | -12.57% | 53.52% | 54 |
-| MCEU.PA | 2023-10-16–2026-12-29 | Uscita totale al primo rosso | 9.56% | 33.96% | -6.99% | 52.14% | 51 |
-| MCEU.PA | 2023-10-16–2026-12-29 | 50% al primo rosso + 50% dopo 3 sedute rosse | 2.67% | 8.80% | -10.45% | 46.57% | 48 |
+| MCEU.PA | 2023-10-16–2026-12-30 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 8.72% | 30.72% | -12.57% | 53.51% | 54 |
+| MCEU.PA | 2023-10-16–2026-12-30 | Uscita totale al primo rosso | 9.52% | 33.87% | -6.99% | 52.20% | 51 |
+| MCEU.PA | 2023-10-16–2026-12-30 | 50% al primo rosso + 50% dopo 3 sedute rosse | 2.66% | 8.77% | -10.45% | 46.58% | 48 |
 | QCEU.MI | 2024-05-08–2026-12-29 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 3.53% | 9.59% | -7.61% | 43.32% | 55 |
 | QCEU.MI | 2024-05-08–2026-12-29 | Uscita totale al primo rosso | 4.37% | 11.96% | -8.01% | 46.70% | 52 |
 | QCEU.MI | 2024-05-08–2026-12-29 | 50% al primo rosso + 50% dopo 3 sedute rosse | 1.29% | 3.44% | -6.74% | 35.85% | 52 |

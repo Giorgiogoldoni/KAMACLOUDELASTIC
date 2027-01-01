@@ -7,7 +7,7 @@ Nessun costo, spread, imposta o dividendo incluso. Medie calcolate dando lo stes
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 25% al primo rosso + 25% dopo 3 sedute + residuo su pendenza/accelerazione | 40 | 5.68% | 5.51% | 62.48% | -17.69% | 49.56% | 190.2 |
 | Uscita totale al primo rosso | 40 | 6.11% | 5.99% | 74.83% | -18.22% | 51.24% | 172.9 |
-| 50% al primo rosso + 50% dopo 3 sedute rosse | 40 | 4.07% | 4.37% | 44.06% | -14.50% | 42.36% | 168.0 |
+| 50% al primo rosso + 50% dopo 3 sedute rosse | 40 | 4.07% | 4.37% | 44.05% | -14.50% | 42.36% | 168.0 |
 
 ## Regole testate
 
